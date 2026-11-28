@@ -102,6 +102,12 @@ E2E_URL=http://127.0.0.1:8080 E2E_RENDERER=2d npm run test:e2e   # parcours en 2
 E2E_URL=http://127.0.0.1:8080 node tests/e2e/renderer-fallback.mjs
 ```
 
+## Habillage narratif (héritage du premier GuildOps, P2)
+Registre des 12 personnages et tableau des contrats (welcome jouable + 20 missions d'origine non jouables), accessibles depuis le journal ; 4 habitants décoratifs hors plateau. Données statiques, aucun endpoint ni migration. Provenance, portraits non repris et preuves : `docs/heritage-narratif.md`.
+```sh
+E2E_URL=http://127.0.0.1:8080 node tests/e2e/heritage.mjs
+```
+
 ## Organisation
 src/domain.mjs : transitions métier partagées ; src/metrics.mjs : compteurs HTTP ; src/postgres.mjs : stockage transactionnel ; src/seed.mjs : jeu de démo et reset ; src/server.mjs : adaptateur HTTP ; migrations/ : schéma ; public/ : rendu Canvas provisoire.
 Les jetons sont stockés sous forme de hash ; les actions sont sérialisées par verrou joueur et les résultats idempotents enregistrés dans la même transaction. Le schéma initial ne gère qu'une quête ; il évoluera avec la prochaine tranche de gameplay.

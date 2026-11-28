@@ -4,7 +4,7 @@
 // modèles ne sont pas chargés, et définitivement si le chargement échoue : le jeu ne dépend pas des GLB.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { PATH_TILES, toScene } from './scene-model.js';
+import { PATH_TILES, RESIDENTS, toScene } from './scene-model.js';
 
 const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb' };
 // Maître de guilde : même modèle que l'aventurier, palette recolorée (case de palette -> couleur).
@@ -55,7 +55,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
   sun.shadow.camera.updateProjectionMatrix();
   scene.add(sun, sun.target);
 
-  let size = 0, bounds = null, actors = null, frame = null, lastRenderMs = 0, renders = 0, lost = false;
+  let size = 0, bounds = null, actors = null, residents = [], frame = null, lastRenderMs = 0, renders = 0, lost = false;
 
   function label(text) {
     const c = document.createElement('canvas');
@@ -128,15 +128,20 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     try {
       const [adventurer, crate] = await Promise.all([loader.loadAsync(MODELS.adventurer), loader.loadAsync(MODELS.crate)]);
       if (destroyed || lost) return;
+      // Variantes du même modèle : seule la palette change (pas de modèle unique par personnage).
+      const variant = swatches => {
+        const v = prepare(adventurer.scene.clone(true));
+        v.traverse(o => {
+          if (o.isMesh && o.material.map) {
+            o.material = o.material.clone();
+            o.material.map = recolored(o.material.map, swatches);
+          }
+        });
+        return v;
+      };
       swapBody(actors.player, prepare(adventurer.scene));
-      const master = prepare(adventurer.scene.clone(true));
-      master.traverse(o => {
-        if (o.isMesh && o.material.map) {
-          o.material = o.material.clone();
-          o.material.map = recolored(o.material.map, MASTER_SWATCHES);
-        }
-      });
-      swapBody(actors.npc, master);
+      swapBody(actors.npc, variant(MASTER_SWATCHES));
+      for (const r of residents) swapBody(r, variant({ 4: r.tunic[0], 5: r.tunic[1], 6: r.tunic[2] }));
       // Caisses de décor devant la guilde, hors des cases jouables (aucune collision).
       for (const [x, y, z, r] of [[1.95, 0, -1.3, 0.35], [6.05, 0, -1.35, -0.2], [6.1, 0.56, -1.38, 0.25]]) {
         const c = prepare(crate.scene.clone(true));
@@ -200,6 +205,16 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     // Les étiquettes peuvent atteindre ~2,8 au-dessus de n'importe quelle case du plateau.
     bounds.push(new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(n - 0.5, 2.8, n - 0.5)));
     actors = { npc: character(palette.npc, { hat: true }), player: character(palette.player) };
+    // Habitants décoratifs, hors plateau : placés une fois, jamais déplacés ni interactifs.
+    residents = RESIDENTS.map(r => {
+      const a = character(r.tunic[0]);
+      const p = toScene(r.x, r.y);
+      a.group.position.set(p.x, 0, p.z);
+      a.tunic = r.tunic;
+      setLabel(a, r.label, 1.7);
+      bounds.push(new THREE.Box3(new THREE.Vector3(p.x - 0.4, 0, p.z - 0.4), new THREE.Vector3(p.x + 0.4, 2.2, p.z + 0.4)));
+      return a;
+    });
     fit();
     loadModels();
   }
@@ -265,7 +280,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       draw();
     },
     resize,
-    stats: () => ({ lastRenderMs, renders, models, dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+    stats: () => ({ lastRenderMs, renders, models, residents: residents.length, dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     destroy() {
       destroyed = true;
       observer.disconnect();

@@ -6,6 +6,10 @@ let token = localStorage.getItem('guildops-token'), player, world, pos, busy = f
 mountRenderer({ canvas: $('world'), preference: parseRendererPreference(location.search), note: $('renderer-note') })
   .then(v => { view = v; window.__guildopsRender = v; if (world && player) draw(); });
 const status = message => { $('status').textContent = message; };
+// Habillage narratif facultatif : s'il ne charge pas, les boutons restent masqués et le jeu continue.
+import('./lore/lore-ui.js')
+  .then(m => m.mountLore({ registryButton: $('open-registry'), boardButton: $('open-board'), guildmasterNote: $('guildmaster-note'), questStatus: () => player?.quest }))
+  .catch(e => console.warn('[GuildOps] Habillage narratif indisponible :', e?.message || e));
 async function api(path, options = {}) {
   const headers = { ...options.headers };
   if (token) headers.Authorization = 'Bearer ' + token;
