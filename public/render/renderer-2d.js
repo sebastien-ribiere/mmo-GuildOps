@@ -1,5 +1,7 @@
 // Renderer 2D Canvas : dessin d'origine du prototype M1b, extrait sans changement visuel.
 // Fallback de livraison : ne dépend ni de WebGL ni de Three.js.
+// Ajout : habitants décoratifs hors plateau (RESIDENTS), dessinés comme les autres personnages.
+import { RESIDENTS } from './scene-model.js';
 export function createRenderer2D(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D indisponible');
@@ -23,7 +25,8 @@ export function createRenderer2D(canvas) {
     render(frame) {
       ctx.clearRect(0, 0, 800, 520);
       for (let x = 0; x < frame.size; x++) for (let y = 0; y < frame.size; y++) tile(x, y);
-      const actors = [{ ...frame.npc, color: '#b47745' }, { ...frame.player, color: '#527bc0' }];
+      const actors = [{ ...frame.npc, color: '#b47745' }, { ...frame.player, color: '#527bc0' },
+        ...RESIDENTS.map(r => ({ x: r.x, y: r.y, label: r.label, color: r.tunic[0] }))];
       actors.sort((a, b) => a.x + a.y - b.x - b.y).forEach(a => character(a.x, a.y, a.color, a.label));
     },
     resize() {},
