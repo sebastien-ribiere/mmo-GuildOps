@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { PLACE_TUNICS, RESIDENTS, toScene } from './scene-model.js';
 import { BUILDINGS, TILES, tilesOf } from './village-map.js';
 
-const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb', hat: '/models/PR_MayorHat.glb' };
+const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb', hat: '/models/PR_MayorHat.glb', bridge: '/models/PR_Bridge.glb' };
 // Maître de guilde : même modèle que l'aventurier, palette recolorée (case de palette -> couleur).
 // Tunique or #C99A50 (fiche de direction artistique), cheveux gris pour un personnage plus âgé.
 const MASTER_SWATCHES = { 2: '#B8B2A6', 3: '#8A857B', 4: '#C99A50', 5: '#9C7436', 6: '#6E5126' };
@@ -32,6 +32,10 @@ const palette = {
 };
 // Chapeau du maire sur la tête : base du bord à 1,12 u (tête de l'aventurier : 1,22 u cheveux compris).
 const HAT_ON_HEAD = 1.12;
+// Pont de la mare (« Le pont qui grince ») : la cible est son pied sud ; l'ouvrage (3,66 u) part vers le
+// nord au-dessus de l'eau. Planche desserrée : soulevée tant que CE joueur n'a pas resserré les fixations.
+const BRIDGE_CENTER_DZ = -1.72;
+const PLANK_LOOSE = { rx: 0.55, dy: 0.07 };
 
 export function createRenderer3D(canvas, { onContextLost } = {}) {
   // Lève une exception si WebGL2 est indisponible : mount.js bascule alors en 2D.
@@ -70,6 +74,9 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
   let variantOf = null;                      // fabrique de variantes du modèle aventurier, une fois chargé
   let hatModel = null, hatState = 'pending';  // PR_MayorHat.glb, chargé à part : son absence ne touche pas les personnages
   const hats = [];                           // supports de chapeau (arbre, maire) : contenu primitif ou GLB
+  let bridgeModel = null, bridgeState = 'pending';   // PR_Bridge.glb, chargé à part, comme le chapeau
+  const bridges = [];                        // ponts posés (primitives tant que le GLB n'est pas là)
+  let crateModel = null;                     // PR_Crate.glb une fois chargé (réutilisé par le dépôt de bois)
 
   function label(text) {
     const c = document.createElement('canvas');
@@ -164,11 +171,13 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
         c.position.set(x, y, z); c.rotation.y = r;
         scene.add(c);
       }
+      crateModel = crate.scene;
       // Caisses de la carte (atelier, dépôt) : le modèle validé remplace la primitive provisoire.
       for (const old of crates) {
         const c = prepare(crate.scene.clone(true));
-        c.position.copy(old.position); c.rotation.y = old.rotation.y;
-        scene.remove(old); old.geometry.dispose(); scene.add(c);
+        c.position.copy(old.position); c.rotation.y = old.rotation.y; c.scale.copy(old.scale);
+        const parent = old.parent || scene;
+        parent.remove(old); old.geometry.dispose(); parent.add(c);
       }
       models = 'loaded';
     } catch (error) {
@@ -186,7 +195,71 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       hatState = 'failed';
       console.warn('Chapeau 3D indisponible, primitive conservée :', error?.message || error);
     }
+    try {
+      const bridge = await loader.loadAsync(MODELS.bridge);
+      if (destroyed || lost) return;
+      bridgeModel = prepare(bridge.scene);
+      for (const b of bridges) fillBridge(b);
+      bridgeState = 'loaded';
+    } catch (error) {
+      bridgeState = 'failed';
+      console.warn('Pont 3D indisponible, primitives conservées :', error?.message || error);
+    }
     draw();
+  }
+
+  // Pont : modèle validé (pipeline Blender) s'il est chargé, sinon primitives de même gabarit
+  // (tablier 0,72 × 3,6 u, main courante à 0,4 u au-dessus des planches). La planche desserrée est
+  // un objet à part dans les deux cas (« PR_Bridge_Plank » dans le GLB).
+  function bridgePrimitive() {
+    const g = new THREE.Group();
+    for (const z of [-1.71, 1.71]) g.add(mesh(box(0.82, 0.07, 0.3), palette.stoneLight, { y: 0.035, z }));
+    for (const x of [-0.24, 0.24]) g.add(mesh(box(0.08, 0.08, 3.6), palette.timber, { x, y: 0.2 }));
+    for (const z of [-1.2, -0.55, 0.55, 1.2]) g.add(mesh(box(0.68, 0.045, 0.5), palette.crate, { y: 0.28, z }));
+    for (const x of [-0.325, 0.325]) {
+      for (const z of [-1.68, -0.84, 0, 0.84, 1.68]) g.add(mesh(box(0.07, 0.5, 0.07), palette.timber, { x, y: 0.45, z }));
+      g.add(mesh(box(0.065, 0.055, 3.5), palette.npc, { x, y: 0.7 }));
+    }
+    const plank = mesh(box(0.68, 0.045, 0.24), palette.gold, { y: 0.3 });
+    plank.name = 'PR_Bridge_Plank';
+    g.add(plank);
+    return g;
+  }
+  function fillBridge(b) {
+    b.holder.clear();
+    b.holder.add(bridgeModel ? bridgeModel.clone(true) : bridgePrimitive());
+    b.plank = b.holder.getObjectByName('PR_Bridge_Plank');
+    b.plankRest = { rx: b.plank.rotation.x, y: b.plank.position.y };
+    setPlank(b);
+  }
+  function setPlank(b) {
+    b.plank.rotation.x = b.plankRest.rx + (b.loose ? PLANK_LOOSE.rx : 0);
+    b.plank.position.y = b.plankRest.y + (b.loose ? PLANK_LOOSE.dy : 0);
+  }
+  function questBridge() {
+    const g = new THREE.Group();
+    const holder = new THREE.Group();
+    holder.position.z = BRIDGE_CENTER_DZ;
+    g.add(holder);
+    scene.add(g);
+    const b = { holder, loose: true };
+    fillBridge(b); bridges.push(b);
+    return { group: g, body: holder, label: null, bridge: b };
+  }
+  // Dépôt de bois : pile de planches en primitives et caisse de fixations (PR_Crate réutilisé, réduit).
+  function woodpile() {
+    const g = new THREE.Group();
+    const body = new THREE.Group();
+    for (let layer = 0; layer < 3; layer++) for (let i = 0; i < 3 - layer; i++)
+      body.add(mesh(box(0.2, 0.09, 0.78), layer % 2 ? palette.crate : palette.timber, { x: -0.22 + i * 0.21 + layer * 0.1, y: 0.045 + layer * 0.09, z: 0.05 }));
+    g.add(body);
+    scene.add(g);
+    const crate = crateModel ? prepare(crateModel.clone(true)) : mesh(box(0.62, 0.56, 0.62), palette.crate, { y: 0.28 });
+    crate.scale.setScalar(0.55); crate.position.set(0.24, 0, -0.18); crate.rotation.y = 0.3;
+    g.add(crate);
+    // Primitive : remplacée par le GLB s'il arrive plus tard (même mécanisme que les caisses de la carte).
+    if (!crateModel) crates.push(crate);
+    return { group: g, body, label: null };
   }
 
   // Chapeau du maire : modèle validé (pipeline Blender) s'il est chargé, sinon primitives de même
@@ -254,7 +327,8 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     return { group: g, body, eye, label: null };
   }
   function placeActor(p) {
-    const a = p.kind === 'golem' ? golem() : p.kind === 'tree' ? questTree() : character(PLACE_TUNICS[p.id]?.[0] || palette.npc);
+    const build = { golem, tree: questTree, bridge: questBridge, woodpile }[p.kind];
+    const a = build ? build() : character(PLACE_TUNICS[p.id]?.[0] || palette.npc);
     a.kind = p.kind;
     // Maire : chapeau sur la tête, montré seulement quand CE joueur le lui a rendu (frame.done).
     if (p.id === 'maire') a.hat = hatHolder(a.group, { y: HAT_ON_HEAD / 1.25, scale: 1 / 1.25 });
@@ -262,7 +336,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     const marker = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.47, 32).rotateX(-Math.PI / 2),
       new THREE.MeshStandardMaterial({ color: palette.marker, emissive: palette.marker, emissiveIntensity: 0.7, side: THREE.DoubleSide }));
     marker.position.y = 0.04;
-    marker.scale.setScalar(p.kind === 'golem' || p.kind === 'tree' ? 1 : 1 / 1.25);   // le groupe personnage est à l'échelle 1,25
+    marker.scale.setScalar(build ? 1 : 1 / 1.25);   // le groupe personnage est à l'échelle 1,25
     marker.visible = false;
     a.group.add(marker);
     a.marker = marker;
@@ -283,8 +357,11 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     }
     // Chapeau : dans l'arbre tant que ce joueur ne l'a pas décroché ; sur la tête du maire une fois rendu.
     if (a.hat) { a.done = p.done === true; a.hat.visible = p.kind === 'tree' ? !a.done : a.done; }
-    const text = p.repaired ? p.label + ' (réparé)' : p.kind === 'tree' && !p.done ? p.label + ' (chapeau)' : p.label;
-    setLabel(a, (p.marker ? '! ' : '') + text, a.kind === 'golem' ? 1.75 : a.kind === 'tree' ? 1.85 : 2.05);
+    // Pont : planche soulevée (grince) tant que ce joueur n'a pas resserré les fixations.
+    if (a.bridge) { a.done = p.done === true; a.bridge.loose = !a.done; setPlank(a.bridge); }
+    const text = p.repaired ? p.label + ' (réparé)' : p.kind === 'tree' && !p.done ? p.label + ' (chapeau)'
+      : p.kind === 'bridge' && !p.done ? p.label + ' (grince)' : p.label;
+    setLabel(a, (p.marker ? '! ' : '') + text, { golem: 1.75, tree: 1.85, bridge: 1.2, woodpile: 1.2 }[a.kind] || 2.05);
   }
 
   function setLabel(actor, text, height) {
@@ -564,8 +641,8 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       draw();
     },
     resize,
-    stats: () => ({ lastRenderMs, renders, models, hat: hatState, residents: residents.length, size, camera: view?.target ? { x: view.target.x, z: view.target.z } : null,
-      places: [...places].map(([id, a]) => ({ id, marker: a.marker.visible, repaired: Boolean(a.repaired), ...(a.hat ? { hat: a.hat.visible } : {}) })), dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+    stats: () => ({ lastRenderMs, renders, models, hat: hatState, bridge: bridgeState, residents: residents.length, size, camera: view?.target ? { x: view.target.x, z: view.target.z } : null,
+      places: [...places].map(([id, a]) => ({ id, marker: a.marker.visible, repaired: Boolean(a.repaired), ...(a.hat ? { hat: a.hat.visible } : {}), ...(a.bridge ? { creak: a.bridge.loose } : {}) })), dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     destroy() {
       destroyed = true;
       observer.disconnect();

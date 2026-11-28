@@ -21,7 +21,13 @@ export const demoPlayers = Object.freeze([
   { id: '00000000-0000-4000-8000-000000000006', name: 'Demo Chapeau', token: 'demo-token-chapeau', quest: 'complete',
     inventory: { [world.quest.reward]: 1, 'chapeau-maire': 1 }, progress: { 'chapeau-du-maire': { status: 'active', step: 3 } } },
   { id: '00000000-0000-4000-8000-000000000007', name: 'Demo Chapeau Rendu', token: 'demo-token-chapeau-rendu', quest: 'complete',
-    inventory: { [world.quest.reward]: 1, 'badge-chapelier': 1 }, progress: { 'chapeau-du-maire': { status: 'complete', step: 4 } } }
+    inventory: { [world.quest.reward]: 1, 'badge-chapelier': 1 }, progress: { 'chapeau-du-maire': { status: 'complete', step: 4 } } },
+  // « Le pont qui grince » : lot de fixations en poche, pont à resserrer ; puis contrat terminé. Les sept
+  // joueurs ci-dessus restent identiques (aucun contrat pont).
+  { id: '00000000-0000-4000-8000-000000000008', name: 'Demo Pont', token: 'demo-token-pont', quest: 'complete',
+    inventory: { [world.quest.reward]: 1, 'lot-fixations': 1 }, progress: { 'pont-qui-grince': { status: 'active', step: 3 } } },
+  { id: '00000000-0000-4000-8000-000000000009', name: 'Demo Pont Silencieux', token: 'demo-token-pont-silencieux', quest: 'complete',
+    inventory: { [world.quest.reward]: 1, 'badge-pont': 1 }, progress: { 'pont-qui-grince': { status: 'complete', step: 4 } } }
 ]);
 const hash = token => createHash('sha256').update(token).digest('hex');
 

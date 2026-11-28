@@ -21,9 +21,9 @@ test('Seed : reset déterministe et réutilisable', { skip: !url }, async t => {
   t.after(() => game.close());
   assert.equal(await resetToSeed(url), demoPlayers.length);
   const first = await dump();
-  assert.equal(first.players.length, 7);
+  assert.equal(first.players.length, 9);
   assert.equal(first.interactions, 0);
-  assert.equal(first.progress.length, 4);
+  assert.equal(first.progress.length, 6);
 
   // Les jetons de démo ouvrent les sessions attendues.
   assert.equal((await game.get('demo-token-nouveau')).quest, 'available');
@@ -39,12 +39,19 @@ test('Seed : reset déterministe et réutilisable', { skip: !url }, async t => {
   assert.equal((await game.get('demo-token-chapeau')).quests['golem-de-maintenance'].status, 'available');
   assert.deepEqual((await game.get('demo-token-chapeau-rendu')).inventory, { 'badge-guilde': 1, 'badge-chapelier': 1 });
   assert.equal((await game.get('demo-token-termine')).quests['chapeau-du-maire'].status, 'available');
+  // « Le pont qui grince » : milieu (lot en poche, pont à resserrer) et fin ; aucun effet sur les autres contrats.
+  assert.deepEqual((await game.get('demo-token-pont')).quests['pont-qui-grince'], { status: 'active', step: 3, total: 4 });
+  assert.equal((await game.get('demo-token-pont')).inventory['lot-fixations'], 1);
+  assert.equal((await game.get('demo-token-pont')).quests['chapeau-du-maire'].status, 'available');
+  assert.deepEqual((await game.get('demo-token-pont-silencieux')).inventory, { 'badge-guilde': 1, 'badge-pont': 1 });
+  assert.equal((await game.get('demo-token-chapeau')).quests['pont-qui-grince'].status, 'available');
 
   // Du jeu réel pollue la base, un joueur hors seed est créé : le reset rétablit l'état exact.
   await game.action('demo-token-nouveau', 'k1', 'accept', 'welcome');
   await game.action('demo-token-nouveau', 'k2', 'talk', 'guildmaster');
   await game.action('demo-token-golem', 'k3', 'use', 'golem-mairie');
   await game.action('demo-token-chapeau', 'k4', 'use', 'maire');
+  await game.action('demo-token-pont', 'k5', 'use', 'pont');
   await game.create('Intrus');
   assert.notDeepEqual(await dump(), first);
   await resetToSeed(url);
