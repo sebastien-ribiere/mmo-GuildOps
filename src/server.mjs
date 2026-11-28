@@ -5,8 +5,18 @@ import { resolve } from 'node:path';
 import { createGame, GameError, world } from './domain.mjs';
 import { createPostgresGame } from './postgres.mjs';
 
-const assets = new Map([['/', ['index.html','text/html; charset=utf-8']], ['/app.js',['app.js','text/javascript; charset=utf-8']], ['/style.css',['style.css','text/css; charset=utf-8']]]);
 const root = new URL('../public/', import.meta.url);
+// Three.js est servi depuis node_modules (version figée par package-lock.json) : aucun CDN.
+const three = new URL('./', import.meta.resolve('three'));
+const js = 'text/javascript; charset=utf-8';
+// Liste blanche explicite : aucun service générique de répertoire.
+const assets = new Map([
+  ['/', [new URL('index.html', root), 'text/html; charset=utf-8']],
+  ['/app.js', [new URL('app.js', root), js]],
+  ['/style.css', [new URL('style.css', root), 'text/css; charset=utf-8']],
+  ...['scene-model.js', 'renderer-2d.js', 'renderer-3d.js', 'mount.js'].map(f => ['/render/' + f, [new URL('render/' + f, root), js]]),
+  ...['three.module.js', 'three.core.js'].map(f => ['/vendor/three/' + f, [new URL(f, three), js]])
+]);
 function json(res, status, data) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(data));
@@ -45,7 +55,7 @@ export function makeServer(game = createGame()) {
       }
       if (method === 'GET' && assets.has(path)) {
         const [file, type] = assets.get(path);
-        const content = await readFile(new URL(file, root));
+        const content = await readFile(file);
         res.writeHead(200, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' });
         return res.end(content);
       }

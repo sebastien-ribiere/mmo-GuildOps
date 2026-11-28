@@ -57,6 +57,13 @@ node scripts/probe.mjs --base http://127.0.0.1:8080 --interval-ms 1000 --duratio
 - La sonde enregistre un échec comme une mesure (`status 0` et la cause), distingue `healthz` / `readyz` / jeu, et recrée son jeton si besoin. Elle donne des **comptes bruts** : définir le SLI et le calcul est le travail du TP07.
 - Une exécution ne prouve rien : répéter. Sorties dans `artifacts/` (ignoré par git).
 
+## Rendu 3D isométrique (spike P2, branche non fusionnée)
+Rendu Three.js servi localement (aucun CDN), avec repli automatique sur le 2D d'origine si WebGL est indisponible. `?renderer=2d` force le 2D. Détails, résultats et liste des assets : [docs/rendu-3d.md](docs/rendu-3d.md).
+```sh
+E2E_URL=http://127.0.0.1:8080 E2E_RENDERER=2d npm run test:e2e   # parcours en 2D (défaut : 3d)
+E2E_URL=http://127.0.0.1:8080 node tests/e2e/renderer-fallback.mjs
+```
+
 ## Organisation
 src/domain.mjs : transitions métier partagées ; src/postgres.mjs : stockage transactionnel ; src/seed.mjs : jeu de démo et reset ; src/server.mjs : adaptateur HTTP ; migrations/ : schéma ; public/ : rendu Canvas provisoire.
 Les jetons sont stockés sous forme de hash ; les actions sont sérialisées par verrou joueur et les résultats idempotents enregistrés dans la même transaction. Le schéma initial ne gère qu'une quête ; il évoluera avec la prochaine tranche de gameplay.

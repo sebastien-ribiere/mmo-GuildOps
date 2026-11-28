@@ -1,6 +1,10 @@
+import { mountRenderer } from './render/mount.js';
+import { frameFrom, parseRendererPreference } from './render/scene-model.js';
 const $ = id => document.getElementById(id);
-let token = localStorage.getItem('guildops-token'), player, world, pos, busy = false;
-const ctx = $('world').getContext('2d');
+let token = localStorage.getItem('guildops-token'), player, world, pos, busy = false, view = null;
+// La couche de rendu est isolée : elle reçoit une frame dérivée de l'état, jamais l'inverse.
+mountRenderer({ canvas: $('world'), preference: parseRendererPreference(location.search), note: $('renderer-note') })
+  .then(v => { view = v; window.__guildopsRender = v; if (world && player) draw(); });
 const status = message => { $('status').textContent = message; };
 async function api(path, options = {}) {
   const headers = { ...options.headers };
@@ -11,25 +15,7 @@ async function api(path, options = {}) {
   if (!res.ok) { const error = new Error(data.error || 'Erreur API'); error.status = res.status; throw error; }
   return data;
 }
-function iso(x,y) { return [400 + (x-y)*36, 82 + (x+y)*18]; }
-function tile(x,y) {
-  const [a,b] = iso(x,y);
-  ctx.beginPath();ctx.moveTo(a,b-18);ctx.lineTo(a+36,b);ctx.lineTo(a,b+18);ctx.lineTo(a-36,b);ctx.closePath();
-  ctx.fillStyle=(x+y)%2?'#577b50':'#63865a';ctx.fill();ctx.strokeStyle='#415d40';ctx.stroke();
-}
-function character(x,y,color,label) {
-  const [a,b]=iso(x,y);
-  ctx.fillStyle='#293934';ctx.fillRect(a-12,b-3,24,6);
-  ctx.fillStyle=color;ctx.fillRect(a-9,b-35,18,29);
-  ctx.fillStyle='#e9c39a';ctx.fillRect(a-7,b-48,14,14);
-  ctx.fillStyle='#f7e4b8';ctx.font='14px system-ui';ctx.textAlign='center';ctx.fillText(label,a,b-55);
-}
-function draw() {
-  ctx.clearRect(0,0,800,520);
-  for(let x=0;x<world.size;x++) for(let y=0;y<world.size;y++) tile(x,y);
-  const actors=[{...world.npc,color:'#b47745',label:'Maître de guilde'},{...pos,color:'#527bc0',label:player.name}];
-  actors.sort((a,b)=>a.x+a.y-b.x-b.y).forEach(a=>character(a.x,a.y,a.color,a.label));
-}
+function draw() { view?.render(frameFrom(world,pos,player)); }
 function near() { return Math.abs(pos.x-world.npc.x)+Math.abs(pos.y-world.npc.y)<=1; }
 function render() {
   $('login').hidden=true;$('play').hidden=false;
