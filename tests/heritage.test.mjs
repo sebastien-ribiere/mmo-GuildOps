@@ -31,15 +31,16 @@ test('héritage : 20 contrats en lecture seule, sans règle chiffrée ni quête 
   for (const f of Object.values(SOURCE.files)) assert.match(f.sha256, /^[0-9a-f]{64}$/);
 });
 
-test('héritage : habitants décoratifs connus, hors plateau, loin du PNJ et de l’apparition', () => {
+test('héritage : les douze membres sont au village (maître de guilde, Gérard, dix habitants sur la carte)', () => {
   const ids = new Set(HEROES.map(h => h.id));
-  assert.deepEqual(RESIDENTS.map(r => r.id), ['jean-michel-sre', 'zelie-cloudops', 'gaston-finops'], 'Gérard est passé sur le plateau (docs/18)');
-  assert.ok(world.places.some(p => p.id === 'gerard-dev' && ids.has(p.id)));
+  assert.ok(world.places.some(p => p.id === 'gerard-dev' && ids.has(p.id)), 'Gérard reste une cible de quête (docs/18)');
+  const present = ['prudence-productowner', 'gerard-dev', ...RESIDENTS.map(r => r.id)];
+  assert.deepEqual([...new Set(present)].sort(), [...ids].sort(), 'chaque membre a exactement une place');
   for (const r of RESIDENTS) {
-    assert.ok(ids.has(r.id), r.id);
-    const inside = r.x > -0.5 && r.y > -0.5 && r.x < world.size - 0.5 && r.y < world.size - 0.5;
-    assert.ok(!inside, r.id + ' ne doit occuper aucune case jouable');
+    assert.ok(Number.isInteger(r.x) && Number.isInteger(r.y), r.id + ' sur une case entière');
+    assert.ok(r.x >= 0 && r.y >= 0 && r.x < world.size && r.y < world.size, r.id + ' sur la carte');
     assert.equal(r.tunic.length, 3);
+    assert.ok(r.spot, r.id + ' : lieu affiché');
   }
 });
 
@@ -47,7 +48,7 @@ test('HTTP : modules narratifs servis en liste blanche, welcome inchangé, seul 
   const server = makeServer(); server.listen(0, '127.0.0.1'); await once(server, 'listening');
   t.after(() => new Promise(resolve => server.close(resolve)));
   const base = 'http://127.0.0.1:' + server.address().port;
-  for (const path of ['/lore/heritage.js', '/lore/lore-ui.js']) {
+  for (const path of ['/lore/heritage.js', '/lore/lore-ui.js', '/lore/encounters.js']) {
     const res = await fetch(base + path);
     assert.equal(res.status, 200, path);
     assert.match(res.headers.get('content-type'), /^text\/javascript/, path);

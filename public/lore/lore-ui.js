@@ -4,12 +4,14 @@
 // Chargé en import dynamique par app.js : un échec ici ne touche jamais le parcours de quête.
 // Présentation (docs/20, docs/21) : fiches et filtres par état réel, blasons, pictogrammes du sprite local.
 import { CATEGORIES, CONTRACTS, HEROES, SOURCE } from './heritage.js';
-import { RESIDENTS } from '../render/scene-model.js';
+import { ENCOUNTERS } from './encounters.js';
+import { RESIDENTS, SPOTS } from '../render/village-map.js';
 
-// Personnages visibles dans le village : habitants décoratifs + Prudence au poste du maître de guilde.
+// Les douze membres sont dans le village (public/render/village-map.js) : Prudence au poste du maître
+// de guilde, Gérard cible de quête (world.places), les dix autres habitants sur la carte.
 export const GUILDMASTER_ID = 'prudence-productowner';
-const inVillage = new Set([GUILDMASTER_ID, ...RESIDENTS.map(r => r.id)]);
-// Cibles de quête placées sur le plateau par le serveur (world.places) dont l'ID est celui d'un membre.
+const spotOf = new Map([[GUILDMASTER_ID, SPOTS.guildmaster], ['gerard-dev', SPOTS['gerard-dev']], ...RESIDENTS.map(r => [r.id, r.spot])]);
+// Cibles de quête placées sur la carte par le serveur (world.places) dont l'ID est celui d'un membre.
 const onBoard = new Set(['gerard-dev']);
 const QUEST_STATUS = { available: 'Disponible', active: 'En cours', complete: 'Terminée' };
 const MISSION_STATUS = { locked: 'Verrouillé — termine d’abord l’accueil', available: 'Disponible', active: 'En cours', complete: 'Terminé' };
@@ -52,7 +54,8 @@ function dialog(id, title, iconName, intro, ...body) {
 
 function registry() {
   const list = el('ul', { class: 'lore-heroes' }, ...HEROES.map(h => {
-    const presence = h.id === GUILDMASTER_ID ? 'Maître de guilde' : onBoard.has(h.id) ? 'Au village · cible de quête' : inVillage.has(h.id) ? 'Au village' : null;
+    const spot = spotOf.get(h.id);
+    const presence = h.id === GUILDMASTER_ID ? 'Maître de guilde · ' + spot : onBoard.has(h.id) ? 'Cible de quête · ' + spot : spot ? 'Au village · ' + spot : null;
     return el('li', { class: 'lore-hero', 'data-hero': h.id },
       el('span', { class: 'crest lore-crest', 'aria-hidden': 'true', textContent: initials(h.name), style: `--crest-hue:${hue(h.id)}` }),
       el('div', {},
@@ -64,7 +67,7 @@ function registry() {
         presence ? el('span', { class: 'chip presence', 'data-state': 'complete', textContent: presence }) : null));
   }));
   return dialog('lore-registry', 'Registre de la guilde', 'i-banner',
-    'Les douze membres de la guilde. Gérard Dev attend les aventuriers sur la place ; les autres habitants du village sont un décor et ne proposent pas encore d’interaction.', list);
+    'Les douze membres de la guilde vivent au village : rejoins-les à pied pour les saluer ou leur parler. Gérard Dev, à l’atelier de maintenance, intervient dans le contrat du golem.', list);
 }
 
 // Fiche de contrat : titre, description d'origine, catégorie et statut réel ; « À venir » sans bouton.
@@ -80,7 +83,7 @@ function card(id, title, description, category, live) {
 
 function board(questStatus, missions, onAccept, busy) {
   const playable = new Map(missions().map(m => [m.id, m]));
-  const welcome = card('welcome', 'Bienvenue à la guilde', 'Présente-toi au maître de guilde au centre du village.', 'Accueil', true);
+  const welcome = card('welcome', 'Bienvenue à la guilde', 'Présente-toi au maître de guilde, devant le hall de la guilde.', 'Accueil', true);
   const live = new Map();
   const liveList = el('ul', { class: 'contract-list', 'aria-label': 'Contrats jouables' }, welcome.li);
   const upcomingList = el('ul', { class: 'contract-list', 'aria-label': 'Contrats à venir' });
@@ -159,6 +162,12 @@ export function mountLore({ registryButton, boardButton, guildmasterNote, questS
   guildmasterNote.hidden = false;
   return {
     refresh: () => contracts?.refresh(),
-    hero: id => HEROES.find(h => h.id === (id === 'guildmaster' ? GUILDMASTER_ID : id)) || null
+    // Fiche + textes de rencontre : talk = [réplique d'origine, réplique additionnelle].
+    hero: id => {
+      const h = HEROES.find(h => h.id === (id === 'guildmaster' ? GUILDMASTER_ID : id));
+      if (!h) return null;
+      const e = ENCOUNTERS[h.id] || {};
+      return { ...h, description: e.description || h.role, greet: e.greet || 'Bonjour.', talk: [h.line, e.more].filter(Boolean), after: e.after || {} };
+    }
   };
 }

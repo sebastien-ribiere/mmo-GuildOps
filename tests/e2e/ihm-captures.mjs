@@ -114,7 +114,7 @@ for (const [w, h] of [[1366, 768], [1920, 1080]]) {
     await interact(page, 'Inspecter le golem');
     await statusMatches(page, /mécanisme bloqué/);
     await shot(page, tag + '-05-golem-inspecte');
-    await press(page, keys('D L L L L'));
+    await press(page, keys('D R R R R R'));   // (6,5) → (11,6), à côté de Gérard (atelier)
     await interact(page, 'Parler à Gérard');
     await statusMatches(page, /Voilà le truc/);
     await shot(page, tag + '-06-piece-recue-inventaire');
@@ -123,7 +123,7 @@ for (const [w, h] of [[1366, 768], [1920, 1080]]) {
     await shot(page, tag + '-07-registre');
     await closeDialog(page);
     // Panne d'API simulée côté navigateur : l'action échoue, l'état confirmé reste affiché.
-    await press(page, keys('R R R R U'));
+    await press(page, keys('L L L L'));       // (11,6) → (7,6), à côté du golem
     await page.route('**/api/**', r => r.abort());
     await interact(page, 'Réparer le golem');
     await statusMatches(page, /^Action non confirmée/);

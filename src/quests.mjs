@@ -5,10 +5,11 @@
 // (consume, grant). Toute autre forme est refusée au chargement du module.
 // La quête d'accueil « welcome » reste gérée à part (players.quest), contrat M1b inchangé.
 
-// Cibles placées sur la grille 9x9. Positions choisies hors du trajet historique
-// (1,1) → (3,1) → (3,4) vers le maître de guilde (4,4) et hors du chemin décoratif.
+// Cibles placées sur la carte (public/render/village-map.js). Positions hors du trajet historique
+// (1,1) → (3,1) → (3,4) vers le maître de guilde (4,4). Gérard travaille à l'atelier de
+// maintenance, près du golem (fiche docs/personnages/gerard-dev.md) ; le golem n'a pas bougé.
 export const PLACES = Object.freeze([
-  { id: 'gerard-dev', name: 'Gérard Dev', label: 'Gérard', kind: 'npc', x: 1, y: 6 },
+  { id: 'gerard-dev', name: 'Gérard Dev', label: 'Gérard', kind: 'npc', x: 11, y: 5 },
   // repairedBy : apparence « réparé » pour le joueur qui a terminé cette quête (état personnel, pas partagé).
   { id: 'golem-mairie', name: 'Golem de la mairie', label: 'Golem', kind: 'golem', x: 7, y: 5, repairedBy: 'golem-de-maintenance' }
 ].map(p => Object.freeze(p)));

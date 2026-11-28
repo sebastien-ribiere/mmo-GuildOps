@@ -9,10 +9,10 @@ Contrat : dépôt formateur, `docs/18-quetes-jouables-v01.md` (branche `docs/que
 |---|---|---|
 | 0 | Accepter au tableau des contrats (ou bouton du journal), welcome terminée | contrat `active`, étape 1/3 |
 | 1 | `inspect` `golem-mairie` (case 7,5) | diagnostic « mécanisme bloqué », objectif Gérard |
-| 2 | `talk` `gerard-dev` (case 1,6) | `piece-golem` × 1, réplique « J'ai trouvé le problème. Il manque un truc. Voilà le truc. » |
+| 2 | `talk` `gerard-dev` (case 11,5, atelier de maintenance — déplacé par le village étendu, voir docs/village-etendu.md) | `piece-golem` × 1, réplique « J'ai trouvé le problème. Il manque un truc. Voilà le truc. » |
 | 3 | `use` `golem-mairie` | pièce consommée (ligne d'inventaire retirée), `badge-maintenance` × 1, contrat `complete` |
 
-Le golem apparaît réparé (œil vert, droit, « Golem (réparé) ») **pour le joueur qui a terminé** seulement ; aucun état partagé. Gérard quitte les habitants décoratifs hors plateau pour la case (1,6) ; ses textes du registre sont inchangés. Positions choisies hors du trajet historique (1,1)→(3,4) et du chemin décoratif (vérifié par test).
+Le golem apparaît réparé (œil vert, droit, « Golem (réparé) ») **pour le joueur qui a terminé** seulement ; aucun état partagé. Gérard a quitté les habitants décoratifs hors plateau pour la case (1,6), puis, avec le village étendu, pour l'atelier de maintenance (11,5) ; ses textes du registre sont inchangés. Positions choisies hors du trajet historique (1,1)→(3,4) et du chemin décoratif (vérifié par test).
 
 ## Choix de conception
 - **Une source de vérité** : `src/quests.mjs` (définitions validées au démarrage : actions `inspect`/`talk`/`use`, effets `consume`/`grant`, objets connus, prérequis existants). Le client les reçoit par `GET /api/world` (`places`, `quests`, `items`) et l'état par le snapshot joueur (`quests`). Pas de DSL ni de script.
