@@ -108,7 +108,7 @@ async function tour(renderer) {
     writeFileSync(`${out}/${renderer}-resultats.json`, JSON.stringify(rows, null, 2));
     if (renderer === '3d') {
       const stats = await page.evaluate(() => window.__guildopsRender.stats());
-      assert.equal(stats.residents, 10);
+      assert.equal(stats.residents, 9);   // Alice est devenue cible de quête (« Le chapeau du maire »)
       assert.equal(stats.size, world.size);
     }
   } finally { await browser.close(); }

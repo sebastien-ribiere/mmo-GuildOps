@@ -8,11 +8,11 @@ import { ENCOUNTERS } from './encounters.js';
 import { RESIDENTS, SPOTS } from '../render/village-map.js';
 
 // Les douze membres sont dans le village (public/render/village-map.js) : Prudence au poste du maître
-// de guilde, Gérard cible de quête (world.places), les dix autres habitants sur la carte.
+// de guilde, Gérard et Alice cibles de quête (world.places), les neuf autres habitants sur la carte.
 export const GUILDMASTER_ID = 'prudence-productowner';
-const spotOf = new Map([[GUILDMASTER_ID, SPOTS.guildmaster], ['gerard-dev', SPOTS['gerard-dev']], ...RESIDENTS.map(r => [r.id, r.spot])]);
 // Cibles de quête placées sur la carte par le serveur (world.places) dont l'ID est celui d'un membre.
-const onBoard = new Set(['gerard-dev']);
+const onBoard = new Set(['gerard-dev', 'alice-ux']);
+const spotOf = new Map([[GUILDMASTER_ID, SPOTS.guildmaster], ...[...onBoard].map(id => [id, SPOTS[id]]), ...RESIDENTS.map(r => [r.id, r.spot])]);
 const QUEST_STATUS = { available: 'Disponible', active: 'En cours', complete: 'Terminée' };
 const MISSION_STATUS = { locked: 'Verrouillé — termine d’abord l’accueil', available: 'Disponible', active: 'En cours', complete: 'Terminé' };
 const FILTERS = [['all', 'Tous'], ['available', 'Disponibles'], ['active', 'En cours'], ['complete', 'Terminés'], ['upcoming', 'À venir']];
@@ -167,7 +167,7 @@ export function mountLore({ registryButton, boardButton, guildmasterNote, questS
       const h = HEROES.find(h => h.id === (id === 'guildmaster' ? GUILDMASTER_ID : id));
       if (!h) return null;
       const e = ENCOUNTERS[h.id] || {};
-      return { ...h, description: e.description || h.role, greet: e.greet || 'Bonjour.', talk: [h.line, e.more].filter(Boolean), after: e.after || {} };
+      return { ...h, description: e.description || h.role, greet: e.greet || 'Bonjour.', talk: [h.line, e.more].filter(Boolean), after: e.after || {}, during: e.during || {} };
     }
   };
 }

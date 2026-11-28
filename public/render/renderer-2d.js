@@ -52,12 +52,20 @@ export function createRenderer2D(canvas) {
     ctx.fillStyle = 'rgba(23,35,43,0.72)'; ctx.fillRect(Math.round(a - w / 2), b - 14, Math.round(w), 19);
     ctx.fillStyle = color; ctx.fillText(label, a, b);
   }
-  function character(x, y, color, label) {
+  function character(x, y, color, label, { hat = false } = {}) {
     const [a, b] = iso(x, y);
     ctx.fillStyle = '#293934'; ctx.fillRect(a - 12, b - 3, 24, 6);
     ctx.fillStyle = color; ctx.fillRect(a - 9, b - 35, 18, 29);
     ctx.fillStyle = '#e9c39a'; ctx.fillRect(a - 7, b - 48, 14, 14);
-    ctx.fillStyle = '#f7e4b8'; ctx.font = '14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(label, a, b - 55);
+    if (hat) mayorHat(a, b - 47);
+    ctx.fillStyle = '#f7e4b8'; ctx.font = '14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(label, a, b - (hat ? 66 : 55));
+  }
+  // Chapeau du maire (« Le chapeau du maire ») : feutre prune, bande dorée, plume ; (a, b) = milieu du bord.
+  function mayorHat(a, b) {
+    ctx.fillStyle = '#4d1f29'; ctx.fillRect(a - 12, b - 3, 24, 4);               // bord
+    ctx.fillStyle = '#6b2e3a'; ctx.fillRect(a - 7, b - 12, 14, 9);               // calotte
+    ctx.fillStyle = '#d8ae65'; ctx.fillRect(a - 7, b - 6, 14, 3);                // bande
+    ctx.fillStyle = '#f2e4c9'; ctx.fillRect(a + 5, b - 17, 3, 9);                // plume
   }
   // Golem : bloc de pierre, œil rouge (en panne, penché) ou vert (réparé pour ce joueur, droit).
   function golem(x, y, label, repaired) {
@@ -71,7 +79,15 @@ export function createRenderer2D(canvas) {
   }
   function marker(x, y, kind) {
     const [a, b] = iso(x, y);
-    ctx.fillStyle = '#ffd34d'; ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'center'; ctx.fillText('!', a, b - (kind === 'golem' ? 88 : 72));
+    ctx.fillStyle = '#ffd34d'; ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'center'; ctx.fillText('!', a, b - (kind === 'golem' || kind === 'tree' ? 88 : 72));
+  }
+  // Arbre cible de quête : arbre du décor, chapeau dans les branches basses tant que CE joueur ne l'a pas pris.
+  function questTree(p) {
+    tree(p.x, p.y);
+    const [a, b] = iso(p.x, p.y);
+    if (!p.done) mayorHat(a + 9, b - 24);
+    ctx.fillStyle = '#f7e4b8'; ctx.font = '14px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(p.done ? p.label : p.label + ' (chapeau)', a, b - 72);
   }
   function tree(x, y) {
     const [a, b] = iso(x, y), dark = (x * 7 + y * 3) % 3 === 0;
@@ -149,7 +165,9 @@ export function createRenderer2D(canvas) {
         { d: frame.npc.x + frame.npc.y, draw: () => character(frame.npc.x, frame.npc.y, '#b47745', frame.npc.label) },
         { d: frame.player.x + frame.player.y + 0.1, draw: () => character(frame.player.x, frame.player.y, '#527bc0', frame.player.label) },
         ...RESIDENTS.filter(inMap).map(r => ({ d: r.x + r.y, draw: () => character(r.x, r.y, r.tunic[0], r.label) })),
-        ...places.map(p => ({ d: p.x + p.y, draw: () => (p.kind === 'golem' ? golem(p.x, p.y, p.label, p.repaired) : character(p.x, p.y, PLACE_TUNICS[p.id]?.[0] || '#8a6a4a', p.label)) }))
+        ...places.map(p => ({ d: p.x + p.y, draw: () => (p.kind === 'golem' ? golem(p.x, p.y, p.label, p.repaired)
+          : p.kind === 'tree' ? questTree(p)
+          : character(p.x, p.y, PLACE_TUNICS[p.id]?.[0] || '#8a6a4a', p.label, { hat: p.done === true && p.id === 'maire' })) }))
       ];
       items.sort((a, b) => a.d - b.d).forEach(i => i.draw());
       for (const p of places) if (p.marker) marker(p.x, p.y, p.kind);

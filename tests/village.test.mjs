@@ -10,9 +10,12 @@ import { BUILDINGS, MAP_ROWS, MAP_SIZE, RESIDENTS, SPOTS, TILES, isSolid, shorte
 const key = p => p.x + ',' + p.y;
 // Occupants (cases bloquées) : maître de guilde, cibles de quête (Gérard, golem), habitants.
 const occupants = [{ id: 'guildmaster', ...world.npc }, ...world.places, ...RESIDENTS];
+// Membres de la guilde (fiches) ; le maire est un PNJ secondaire (docs/19), compté à part.
+const heroIds = new Set(HEROES.map(h => h.id));
 const people = [{ id: 'guildmaster', hero: 'prudence-productowner', x: world.npc.x, y: world.npc.y },
-  ...world.places.filter(p => p.kind === 'npc').map(p => ({ id: p.id, hero: p.id, x: p.x, y: p.y })),
+  ...world.places.filter(p => p.kind === 'npc' && heroIds.has(p.id)).map(p => ({ id: p.id, hero: p.id, x: p.x, y: p.y })),
   ...RESIDENTS.map(r => ({ id: r.id, hero: r.id, x: r.x, y: r.y }))];
+const secondary = world.places.filter(p => p.kind === 'npc' && !heroIds.has(p.id));
 const blocked = new Set(occupants.map(key));
 const nextTo = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
 
@@ -47,7 +50,7 @@ test('douze membres : un par fiche, chacun rejoint à pied depuis l’apparition
 });
 
 test('aucune case n’est voisine de deux personnages ou d’un personnage et d’une cible de quête', () => {
-  const targets = [...people, ...world.places.filter(p => p.kind !== 'npc')];
+  const targets = [...people, ...secondary, ...world.places.filter(p => p.kind !== 'npc')];
   for (let x = 0; x < MAP_SIZE; x++) for (let y = 0; y < MAP_SIZE; y++) {
     if (isSolid(x, y) || blocked.has(x + ',' + y)) continue;
     const near = targets.filter(t => nextTo({ x, y }, t)).map(t => t.id);
@@ -78,5 +81,5 @@ test('rencontres : salutation, description et réplique additionnelle pour chacu
     assert.ok(e.greet.length <= 90, id + ' : salutation brève');
     assert.notEqual(e.more, HEROES.find(h => h.id === id).line, id + ' : la réplique d’origine n’est pas dupliquée');
   }
-  for (const id of ['guildmaster', 'gerard-dev', 'golem-mairie']) assert.ok(SPOTS[id], id);
+  for (const id of ['guildmaster', ...world.places.map(p => p.id)]) assert.ok(SPOTS[id], id);
 });

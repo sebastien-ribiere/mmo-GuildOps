@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "schema_note": "Même format que PR_Crate/asset-manifest.json (champs docs/16 : bounds, origine, orientation, triangles, matériaux, octets, versions, provenance, validation).",
+  "art_direction_brief": "../art-direction-brief.md",
+  "assets": [
+    {
+      "id": "mayor-hat",
+      "asset_name": "PR_MayorHat",
+      "role": "objet de quête « Le chapeau du maire » : dans l'arbre (avant décrochage), sur la tête du maire (après livraison), état personnel du joueur",
+      "path": "export/PR_MayorHat.glb",
+      "integrated_as": "mmo-GuildOps public/models/PR_MayorHat.glb (branche feat/quete-chapeau-du-maire)",
+      "status": "review",
+      "status_note": "en attente de validation humaine ; repli primitif de même gabarit dans renderer-3d.js si le GLB manque",
+      "technical": {
+        "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+        "bytes": 15240,
+        "sha256": "91fac69cc98245d53dcc168dd2ada8c029cc085ec69e9b54fdc2a01c4c35ce88",
+        "nodes": ["PR_MayorHat"],
+        "meshes": 1, "primitives": 1, "draw_calls": 1, "cameras": 0, "lights": 0, "animations": 0,
+        "triangles": 185,
+        "triangle_budget": 300,
+        "triangles_by_part": {"bord (flanc, dessus, dessous)": 80, "calotte (flanc, dessus pincé)": 48, "bande dorée et liseré": 48, "plume": 9},
+        "shading": "plat",
+        "unit": "1 u = 1 case logique",
+        "dimensions_blender_zup": [0.5, 0.5, 0.278],
+        "bounds_blender_zup_reimport": {"min": [-0.25, -0.25, 0.0], "max": [0.25, 0.25, 0.278]},
+        "anchor": "bottom-center (origine au centre du dessous du bord)",
+        "orientation": {"blender": "Z haut, face avant -Y", "gltf_threejs": "Y haut, face avant +Z (conversion par l'exporteur)", "front_marker": "plume à droite, vers l'arrière", "node_transform": "identité"},
+        "collision": "aucune exportée",
+        "material": {
+          "name": "M_PR_MayorHat_Felt", "model": "PBR metallic-roughness, mat", "roughness": 0.9, "metallic": 0.0,
+          "base_color_texture": "T_PR_MayorHat_Palette, PNG sRGB 64x64 embarqué, 4x4 cases (8 utilisées)",
+          "sampler": "NEAREST (Closest dans Blender), comme PR_Crate et CH_Adventurer"
+        },
+        "palette": {"0": "#6B2E3A feutre", "1": "#4D1F29 bord", "2": "#D8AE65 bande (or des tokens IHM docs/20)", "3": "#B08A48 liseré", "4": "#F2E4C9 plume (parchemin docs/20)", "5": "#C9BA9F tige", "6": "#3A161E dessous du bord", "7": "#7A3746 dessus de la calotte"}
+      },
+      "validation": {
+        "roundtrip": "review/roundtrip.json : réimport dans une scène Blender vierge, 1 maillage, 0 caméra, 0 lumière, 1 matériau, origine au sol centrée, transformation identité, 185 triangles — ok",
+        "captures": ["captures/PR_MayorHat_front.png", "captures/PR_MayorHat_right.png", "captures/PR_MayorHat_back.png", "captures/PR_MayorHat_iso.png", "captures/PR_MayorHat_review_sheet.png"],
+        "runtime": "captures navigateur mmo-GuildOps docs/preuves-chapeau/ (3D avec GLB, 3D sans GLB = primitives, 2D)",
+        "human_review": "à faire (formateur)"
+      },
+      "provenance": {
+        "author": "généré par script bpy original (build/build_hat.py), aucun asset tiers, aucune image de référence, aucun générateur IA 3D",
+        "license": "propriété du projet, comme PR_Crate et CH_Adventurer",
+        "tools": {"blender": "4.0.2 (distribution Linux), --background --factory-startup", "numpy": "1.26.4 isolé dans assets-3d/.pydeps (exporteur glTF)", "renderer_review": "Cycles CPU 32 échantillons, sans débruiteur (non compilé dans cette distribution)"},
+        "reproduce": ["blender --background --factory-startup --python build/build_hat.py", "blender --background --factory-startup --python build/review_hat.py"]
+      }
+    }
+  ]
+}

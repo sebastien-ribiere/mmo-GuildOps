@@ -11,7 +11,7 @@ const welcome = (g, t) => { g.action(t, 'w1', 'accept', 'welcome'); g.action(t, 
 
 test('définitions : forme contrôlée, cibles sur la grille, hors trajet historique', () => {
   assert.equal(validateQuests(), true);
-  assert.deepEqual(QUESTS.map(q => q.id), [GOLEM], 'une seule quête à étapes dans cette tranche');
+  assert.deepEqual(QUESTS.map(q => q.id), [GOLEM, 'chapeau-du-maire'], 'golem, puis le chapeau du maire (une quête par PR)');
   assert.deepEqual(QUESTS[0].steps.map(s => s.action + ':' + s.target), ['inspect:golem-mairie', 'talk:gerard-dev', 'use:golem-mairie']);
   const historic = [[1, 1], [2, 1], [3, 1], [3, 2], [3, 3], [3, 4], [4, 4]];   // apparition → maître de guilde (E2E)
   for (const p of PLACES) {
@@ -101,7 +101,7 @@ test('HTTP : contrat welcome inchangé, golem par routes additives, refus explic
   const base = 'http://127.0.0.1:' + server.address().port;
   const w = await (await fetch(base + '/api/world')).json();
   for (const k of ['size', 'spawn', 'npc', 'quest']) assert.deepEqual(w[k], JSON.parse(JSON.stringify(world[k])), 'champ historique ' + k);
-  assert.deepEqual(w.places.map(p => p.id), ['gerard-dev', 'golem-mairie']);
+  assert.deepEqual(w.places.map(p => p.id), ['gerard-dev', 'golem-mairie', 'alice-ux', 'arbre-chapeau', 'maire']);
   assert.equal(w.quests[0].steps[1].objective, 'Demande une pièce de rechange à Gérard Dev.');
   assert.equal(w.quests[0].steps[0].message, undefined, 'messages de résultat non exposés d’avance');
 

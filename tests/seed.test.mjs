@@ -21,9 +21,9 @@ test('Seed : reset déterministe et réutilisable', { skip: !url }, async t => {
   t.after(() => game.close());
   assert.equal(await resetToSeed(url), demoPlayers.length);
   const first = await dump();
-  assert.equal(first.players.length, 5);
+  assert.equal(first.players.length, 7);
   assert.equal(first.interactions, 0);
-  assert.equal(first.progress.length, 2);
+  assert.equal(first.progress.length, 4);
 
   // Les jetons de démo ouvrent les sessions attendues.
   assert.equal((await game.get('demo-token-nouveau')).quest, 'available');
@@ -33,11 +33,18 @@ test('Seed : reset déterministe et réutilisable', { skip: !url }, async t => {
   assert.deepEqual((await game.get('demo-token-golem')).quests['golem-de-maintenance'], { status: 'active', step: 2, total: 3 });
   assert.equal((await game.get('demo-token-golem')).inventory['piece-golem'], 1);
   assert.deepEqual((await game.get('demo-token-golem-repare')).inventory, { 'badge-guilde': 1, 'badge-maintenance': 1 });
+  // « Le chapeau du maire » : milieu (chapeau en poche, à remettre) et fin ; aucun effet sur le golem.
+  assert.deepEqual((await game.get('demo-token-chapeau')).quests['chapeau-du-maire'], { status: 'active', step: 3, total: 4 });
+  assert.equal((await game.get('demo-token-chapeau')).inventory['chapeau-maire'], 1);
+  assert.equal((await game.get('demo-token-chapeau')).quests['golem-de-maintenance'].status, 'available');
+  assert.deepEqual((await game.get('demo-token-chapeau-rendu')).inventory, { 'badge-guilde': 1, 'badge-chapelier': 1 });
+  assert.equal((await game.get('demo-token-termine')).quests['chapeau-du-maire'].status, 'available');
 
   // Du jeu réel pollue la base, un joueur hors seed est créé : le reset rétablit l'état exact.
   await game.action('demo-token-nouveau', 'k1', 'accept', 'welcome');
   await game.action('demo-token-nouveau', 'k2', 'talk', 'guildmaster');
   await game.action('demo-token-golem', 'k3', 'use', 'golem-mairie');
+  await game.action('demo-token-chapeau', 'k4', 'use', 'maire');
   await game.create('Intrus');
   assert.notDeepEqual(await dump(), first);
   await resetToSeed(url);

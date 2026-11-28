@@ -31,10 +31,12 @@ test('héritage : 20 contrats en lecture seule, sans règle chiffrée ni quête 
   for (const f of Object.values(SOURCE.files)) assert.match(f.sha256, /^[0-9a-f]{64}$/);
 });
 
-test('héritage : les douze membres sont au village (maître de guilde, Gérard, dix habitants sur la carte)', () => {
+test('héritage : les douze membres sont au village (maître de guilde, Gérard et Alice cibles, neuf habitants)', () => {
   const ids = new Set(HEROES.map(h => h.id));
   assert.ok(world.places.some(p => p.id === 'gerard-dev' && ids.has(p.id)), 'Gérard reste une cible de quête (docs/18)');
-  const present = ['prudence-productowner', 'gerard-dev', ...RESIDENTS.map(r => r.id)];
+  assert.ok(world.places.some(p => p.id === 'alice-ux' && ids.has(p.id)), 'Alice est cible de « Le chapeau du maire »');
+  const present = ['prudence-productowner', ...world.places.filter(p => ids.has(p.id)).map(p => p.id), ...RESIDENTS.map(r => r.id)];
+  assert.equal(present.length, 12, 'aucun membre en double');
   assert.deepEqual([...new Set(present)].sort(), [...ids].sort(), 'chaque membre a exactement une place');
   for (const r of RESIDENTS) {
     assert.ok(Number.isInteger(r.x) && Number.isInteger(r.y), r.id + ' sur une case entière');
@@ -44,7 +46,7 @@ test('héritage : les douze membres sont au village (maître de guilde, Gérard,
   }
 });
 
-test('HTTP : modules narratifs servis en liste blanche, welcome inchangé, seul le golem exposé en plus', async t => {
+test('HTTP : modules narratifs servis en liste blanche, welcome inchangé, seules les quêtes implémentées exposées', async t => {
   const server = makeServer(); server.listen(0, '127.0.0.1'); await once(server, 'listening');
   t.after(() => new Promise(resolve => server.close(resolve)));
   const base = 'http://127.0.0.1:' + server.address().port;
@@ -56,6 +58,7 @@ test('HTTP : modules narratifs servis en liste blanche, welcome inchangé, seul 
   for (const path of ['/lore/', '/lore/../src/domain.mjs', '/lore/heritage.json']) assert.equal((await fetch(base + path)).status, 404, path);
   const created = await (await fetch(base + '/api/players', { method: 'POST', body: JSON.stringify({ name: 'Archiviste' }) })).json();
   const quests = await (await fetch(base + '/api/quests', { headers: { Authorization: 'Bearer ' + created.token } })).json();
-  assert.deepEqual(quests.map(q => q.id), ['welcome', 'golem-de-maintenance'], 'seul le contrat implémenté est exposé (docs/18)');
-  assert.ok(CONTRACTS.some(c => c.id === quests[1].id && c.title === quests[1].title && c.description === quests[1].description), 'titre et description d’origine');
+  assert.deepEqual(quests.map(q => q.id), ['welcome', 'golem-de-maintenance', 'chapeau-du-maire'], 'seuls les contrats implémentés sont exposés (docs/18, docs/19)');
+  for (const q of quests.slice(1))
+    assert.ok(CONTRACTS.some(c => c.id === q.id && c.title === q.title && c.description === q.description), q.id + ' : titre et description d’origine');
 });

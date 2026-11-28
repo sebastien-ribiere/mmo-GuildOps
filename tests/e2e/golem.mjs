@@ -51,7 +51,8 @@ async function interact(page, label) {
   await page.waitForFunction(l => { const b = document.getElementById('interact'); return !b.disabled && b.textContent === l; }, label);
   await page.click('#interact');
 }
-const places = page => page.evaluate(() => window.__guildopsRender.stats()?.places);
+// Cibles du golem seulement (la carte en porte d'autres, dont celles du chapeau du maire).
+const places = page => page.evaluate(() => window.__guildopsRender.stats()?.places?.filter(p => p.id === 'gerard-dev' || p.id === 'golem-mairie'));
 
 async function journey(page, tag, { expect3d = false } = {}) {
   await page.fill('#name', 'Mécano ' + Date.now());
@@ -66,12 +67,12 @@ async function journey(page, tag, { expect3d = false } = {}) {
   await page.click('#talk');
   await page.waitForFunction(() => document.getElementById('quest').textContent === 'Quête terminée');
   assert.equal(await text(page, '#inventory'), 'badge-guilde × 1');
-  // Acceptation au tableau des contrats : état réel, un seul bouton (sur le golem).
+  // Acceptation au tableau des contrats : état réel, un bouton par contrat jouable (golem, chapeau du maire).
   await page.click('#open-board');
   const board = page.locator('#lore-board');
   await board.waitFor({ state: 'visible' });
-  assert.equal(await board.locator('.contract-list button').count(), 1);
-  assert.equal(await board.locator('.lore-unavailable').count(), 19);
+  assert.equal(await board.locator('.contract-list button').count(), 2);
+  assert.equal(await board.locator('.lore-unavailable').count(), 18);
   assert.match(await text(page, '#lore-board [data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Disponible/);
   await board.locator('[data-contract="golem-de-maintenance"] button').click();
   await statusIs(page, /Contrat accepté/);
@@ -153,7 +154,7 @@ async function repair(page, tag, { expect3d = false } = {}) {
   assert.match(await mission(page), /Terminé/);
   await page.click('#open-board');
   assert.match(await text(page, '#lore-board [data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Terminé/);
-  assert.equal(await page.locator('#lore-board .contract-list button').count(), 0);
+  assert.equal(await page.locator('#lore-board .contract-list button').count(), 1, 'reste le chapeau du maire, disponible');
   await page.keyboard.press('Escape');
   await page.screenshot({ path: `${out}/${tag}-5-apres-rechargement.png` });
 }

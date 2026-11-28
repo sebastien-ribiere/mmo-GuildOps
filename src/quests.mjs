@@ -11,12 +11,21 @@
 export const PLACES = Object.freeze([
   { id: 'gerard-dev', name: 'Gérard Dev', label: 'Gérard', kind: 'npc', x: 11, y: 5 },
   // repairedBy : apparence « réparé » pour le joueur qui a terminé cette quête (état personnel, pas partagé).
-  { id: 'golem-mairie', name: 'Golem de la mairie', label: 'Golem', kind: 'golem', x: 7, y: 5, repairedBy: 'golem-de-maintenance' }
+  { id: 'golem-mairie', name: 'Golem de la mairie', label: 'Golem', kind: 'golem', x: 7, y: 5, repairedBy: 'golem-de-maintenance' },
+  // « Le chapeau du maire » (fiche docs/quetes/chapeau-du-maire.md) : Alice quitte les habitants décoratifs
+  // pour devenir cible de quête, à sa place habituelle (banc d'entretien) ; l'arbre et le maire sont près
+  // de l'apparition, hors du trajet historique, et le maire hors de l'ombre visuelle de l'atelier en 3D. `doneAt` : apparence personnelle, vraie quand CE joueur a
+  // atteint l'étape `step` (ou terminé) — chapeau absent de l'arbre, puis de retour sur la tête du maire.
+  { id: 'alice-ux', name: 'Alice UX', label: 'Alice', kind: 'npc', x: 8, y: 12 },
+  { id: 'arbre-chapeau', name: 'Arbre au chapeau', label: 'Arbre', kind: 'tree', x: 8, y: 1, doneAt: { quest: 'chapeau-du-maire', step: 3 } },
+  { id: 'maire', name: 'Le maire', label: 'Maire', kind: 'npc', x: 9, y: 3, doneAt: { quest: 'chapeau-du-maire', step: 4 } }
 ].map(p => Object.freeze(p)));
 
 export const ITEMS = Object.freeze({
   'piece-golem': 'Pièce de rechange du golem',
-  'badge-maintenance': 'Insigne de maintenance'
+  'badge-maintenance': 'Insigne de maintenance',
+  'chapeau-maire': 'Chapeau du maire',
+  'badge-chapelier': 'Insigne du chapelier'
 });
 
 // Titre et description repris du catalogue d'origine (GuildOps e26a63c, quest-catalogue.v0.1.json) ;
@@ -43,6 +52,34 @@ export const QUESTS = Object.freeze([
         effects: { consume: { 'piece-golem': 1 }, grant: { 'badge-maintenance': 1 } },
         message: 'Le golem redémarre et range enfin autre chose. Insigne de maintenance reçu !' }
     ]
+  },
+  // Fiche formateur docs/quetes/chapeau-du-maire.md (vague 1). Aucun nouveau type d'action :
+  // parler (talk), repérer (inspect), collecter puis livrer (use + grant / consume), comme le golem.
+  // Réplique d'Alice : proposée par la fiche. Les autres textes sont nouveaux (à relire).
+  {
+    id: 'chapeau-du-maire',
+    title: 'Le chapeau du maire',
+    description: 'Le chapeau du maire est dans un arbre. Le maire aussi, un peu.',
+    requires: ['welcome'],
+    reward: 'badge-chapelier',
+    accepted: 'Contrat accepté. Alice, sur la place du tournoi, sait ce que veut le maire.',
+    done: 'Le maire a retrouvé son chapeau, et l’arbre est resté entier.',
+    steps: [
+      { action: 'talk', target: 'alice-ux', label: 'Interroger Alice',
+        objective: 'Interroge Alice sur la demande du maire.',
+        message: 'Alice : « Il veut son chapeau. Il n\'a rien demandé pour l\'arbre. » Le chapeau est coincé dans un arbre, au nord du village, à deux pas du hall.' },
+      { action: 'inspect', target: 'arbre-chapeau', label: 'Repérer le chapeau',
+        objective: 'Repère le chapeau dans l’arbre, près du maire.',
+        message: 'Le chapeau pend à une branche basse : on peut le décrocher depuis le sol, sans grimper.' },
+      { action: 'use', target: 'arbre-chapeau', label: 'Décrocher le chapeau',
+        objective: 'Décroche le chapeau du maire.',
+        effects: { grant: { 'chapeau-maire': 1 } },
+        message: 'Chapeau du maire récupéré, à peine froissé.' },
+      { action: 'use', target: 'maire', label: 'Remettre le chapeau',
+        objective: 'Remets son chapeau au maire.',
+        effects: { consume: { 'chapeau-maire': 1 }, grant: { 'badge-chapelier': 1 } },
+        message: 'Le maire remet son chapeau comme si de rien n’était. Insigne du chapelier reçu !' }
+    ]
   }
 ]);
 
@@ -63,6 +100,10 @@ export function validateQuests(quests = QUESTS, places = PLACES) {
         for (const [item, n] of Object.entries(items)) if (!ITEMS[item] || !Number.isInteger(n) || n < 1) throw new Error(q.id + ' : objet invalide ' + item);
       }
     }
+  }
+  for (const p of places) if (p.doneAt) {
+    const q = quests.find(x => x.id === p.doneAt.quest);
+    if (!q || !Number.isInteger(p.doneAt.step) || p.doneAt.step < 1 || p.doneAt.step > q.steps.length) throw new Error(p.id + ' : doneAt invalide');
   }
   return true;
 }

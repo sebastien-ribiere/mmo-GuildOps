@@ -1,0 +1,30 @@
+{
+  "objects": 1,
+  "meshes": 1,
+  "cameras": 0,
+  "lights": 0,
+  "triangles": 185,
+  "materials": 1,
+  "material": "M_PR_MayorHat_Felt",
+  "texture": [
+    64,
+    64
+  ],
+  "interpolation": "Closest",
+  "bounds_blender_zup": {
+    "min": [
+      -0.25,
+      -0.25,
+      0.0
+    ],
+    "max": [
+      0.25,
+      0.25,
+      0.278
+    ]
+  },
+  "origin_on_ground_centered": true,
+  "transform_identity": true,
+  "bytes": 15240,
+  "ok": true
+}
