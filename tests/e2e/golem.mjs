@@ -16,9 +16,10 @@ const out = 'artifacts/e2e/golem';
 mkdirSync(out, { recursive: true });
 const keys = s => s.split(' ').map(k => ({ R: 'ArrowRight', L: 'ArrowLeft', U: 'ArrowUp', D: 'ArrowDown' })[k]);
 const toNpc = keys('R R D D D');            // (1,1) → (3,4), trajet historique
-const toGolem = keys('D R R R');            // (3,4) → (6,5), à côté du golem (7,5)
-const toGerard = keys('D L L L L');         // (6,5) → (2,6), à côté de Gérard (1,6)
-const backToGolem = keys('R R R R U');      // (2,6) → (6,5)
+// Village étendu : Gérard travaille à l'atelier de maintenance (11,5) ; on lui parle depuis (11,6),
+// sur la grand-rue, et on inspecte / répare le golem (7,5) depuis (7,6).
+const toGerard = keys('R R R R');           // (7,6) → (11,6), à côté de Gérard (11,5)
+const backToGolem = keys('L L L L');        // (11,6) → (7,6), à côté du golem
 
 async function ready() {
   for (let i = 0; i < 60; i++) {
@@ -82,14 +83,13 @@ async function journey(page, tag, { expect3d = false } = {}) {
   if (expect3d) assert.deepEqual((await places(page)).map(p => p.marker), [false, true], 'repère sur le golem');
 
   // Refus serveur visible (mauvaise étape) : Gérard avant l'inspection.
-  await press(page, keys('D D L'));         // (3,4) → (2,6) en passant par (3,5),(3,6)
+  await press(page, keys('D D R R R R R R R R'));   // (3,4) → (3,6) puis la grand-rue jusqu'à (11,6)
   await interact(page, 'Parler à Gérard');
   await statusIs(page, /^Action refusée : Pas maintenant/);
   // Après un refus, le client relit l'état confirmé ; les déplacements reprennent ensuite.
   await page.waitForFunction(() => !document.getElementById('interact').disabled);
   assert.equal(await text(page, '#inventory'), 'badge-guilde × 1');
-  await press(page, keys('R U'));           // retour en (3,5)… puis vers le golem
-  await press(page, keys('R R R'));         // (6,5)
+  await press(page, backToGolem);           // (11,6) → (7,6)
   await interact(page, 'Inspecter le golem');
   await statusIs(page, /mécanisme bloqué/);
   assert.match(await mission(page), /Gérard Dev\.\s+Étape 2 \/ 3/);
@@ -97,6 +97,15 @@ async function journey(page, tag, { expect3d = false } = {}) {
   await page.screenshot({ path: `${out}/${tag}-2-golem-inspecte.png` });
 
   await press(page, toGerard);
+  // Village étendu : Saluer et Parler (dialogue) n'avancent pas la quête, même à la bonne étape ;
+  // la conversation rappelle l'action de contrat, qui reste le bouton #interact (étape serveur).
+  await page.click('#greet');
+  assert.match(await text(page, '#encounter-line'), /marteau est en production/);
+  await page.click('#talk');
+  assert.match(await text(page, '#encounter-desc'), /Artisan des réparations rapides/);
+  assert.match(await text(page, '#encounter-quest'), /Golem de maintenance.*Parler à Gérard/);
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1', 'saluer / parler : aucun objet');
+  assert.match(await mission(page), /Étape 2 \/ 3/, 'saluer / parler : étape inchangée');
   await interact(page, 'Parler à Gérard');
   await statusIs(page, /Voilà le truc/);
   assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, piece-golem × 1');
@@ -118,7 +127,7 @@ async function outage(page) {
   await page.waitForFunction(() => document.getElementById('status').textContent === 'Session retrouvée.');
   assert.match(await mission(page), /Étape 3 \/ 3/, 'reprise au milieu de la quête');
   assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, piece-golem × 1');
-  await press(page, keys('R R R R R D D D D'));   // position non persistée : (1,1) → (6,5)
+  await press(page, keys('R R R R R D D D D D R'));   // position non persistée : (1,1) → (6,6) → (7,6), sous le golem
 }
 async function repair(page, tag, { expect3d = false } = {}) {
   await interact(page, 'Réparer le golem');
@@ -127,6 +136,12 @@ async function repair(page, tag, { expect3d = false } = {}) {
   assert.match(await mission(page), /Golem de maintenance — Terminé/);
   if (expect3d) assert.deepEqual(await places(page), [{ id: 'gerard-dev', marker: false, repaired: false }, { id: 'golem-mairie', marker: false, repaired: true }]);
   await page.screenshot({ path: `${out}/${tag}-4-golem-repare.png` });
+  // Après la quête : Gérard a une réplique contextuelle, sans nouvelle récompense.
+  await press(page, toGerard);
+  await page.click('#talk');
+  assert.match(await text(page, '#encounter-line'), /c’était le truc/);
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, badge-maintenance × 1');
+  await press(page, backToGolem);
   // Double clic sur une étape déjà faite : refus, pas de second insigne.
   await interact(page, 'Inspecter le golem');
   await statusIs(page, /déjà terminé/);

@@ -16,9 +16,9 @@ const assets = new Map([
   ['/', [new URL('index.html', root), 'text/html; charset=utf-8']],
   ['/app.js', [new URL('app.js', root), js]],
   ['/style.css', [new URL('style.css', root), 'text/css; charset=utf-8']],
-  ...['scene-model.js', 'renderer-2d.js', 'renderer-3d.js', 'mount.js'].map(f => ['/render/' + f, [new URL('render/' + f, root), js]]),
+  ...['scene-model.js', 'village-map.js', 'renderer-2d.js', 'renderer-3d.js', 'mount.js'].map(f => ['/render/' + f, [new URL('render/' + f, root), js]]),
   // Habillage narratif statique (docs/17 du dépôt formateur) : données et interface en lecture seule.
-  ...['heritage.js', 'lore-ui.js'].map(f => ['/lore/' + f, [new URL('lore/' + f, root), js]]),
+  ...['heritage.js', 'lore-ui.js', 'encounters.js'].map(f => ['/lore/' + f, [new URL('lore/' + f, root), js]]),
   ...['three.module.js', 'three.core.js'].map(f => ['/vendor/three/' + f, [new URL(f, three), js]]),
   // Chargeur glTF de Three.js (même version figée) et ses deux dépendances relatives.
   ...['loaders/GLTFLoader.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js']

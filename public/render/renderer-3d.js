@@ -4,7 +4,8 @@
 // modèles ne sont pas chargés, et définitivement si le chargement échoue : le jeu ne dépend pas des GLB.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { PATH_TILES, PLACE_TUNICS, RESIDENTS, toScene } from './scene-model.js';
+import { PLACE_TUNICS, RESIDENTS, toScene } from './scene-model.js';
+import { BUILDINGS, TILES, tilesOf } from './village-map.js';
 
 const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb' };
 // Maître de guilde : même modèle que l'aventurier, palette recolorée (case de palette -> couleur).
@@ -16,12 +17,16 @@ const ASPECT = 800 / 520;                     // même gabarit que le canvas 2D 
 const ELEVATION = Math.atan(1 / Math.SQRT2);  // ≈ 35,26° : isométrie géométrique
 const AZIMUTH = Math.PI / 4;                  // 45° : l'axe x logique part vers la droite, y vers la gauche, comme en 2D
 const MAX_DPR = 2;
+// Caméra qui suit le joueur : cadrage fixe d'environ VIEW cases (comme l'ancien plateau 9x9 avec son
+// décor), centre borné pour ne jamais montrer plus d'une case de vide au-delà de la carte.
+const VIEW = 11;
 
 const palette = {
   background: '#273f42', grassA: '#63865a', grassB: '#577b50', soil: '#4a3b2c', path: '#b99c66',
   player: '#527bc0', npc: '#b47745', npcHat: '#7a4a26', skin: '#e9c39a',
   wall: '#d9c49b', timber: '#6b4a2e', roof: '#8e3b2e', door: '#3a2a1e', banner: '#b47745',
-  trunk: '#6b4a2e', leaves: '#3f6b3a',
+  trunk: '#6b4a2e', leaves: '#3f6b3a', leavesDark: '#355c31', water: '#3f7f9a', iron: '#4a4f55', ember: '#ff9a3c',
+  gold: '#d8ae65', plaster: '#cdb68a', crate: '#9b7447', awningA: '#a4473a', awningB: '#e8d9b5', crystal: '#9fb8ff', frog: '#5fa04a',
   stone: '#7d7a72', stoneLight: '#9a968c', eyeBroken: '#ff5a4a', eyeRepaired: '#7dff8a', marker: '#ffd34d'
 };
 
@@ -50,13 +55,14 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
   scene.add(new THREE.HemisphereLight('#fff4dc', '#3b5a3a', 1.8));
   const sun = new THREE.DirectionalLight('#ffe2b0', 2.4);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 });
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 40 });
   sun.shadow.bias = -0.0005;
   sun.shadow.camera.updateProjectionMatrix();
   scene.add(sun, sun.target);
 
   let size = 0, bounds = null, actors = null, residents = [], frame = null, lastRenderMs = 0, renders = 0, lost = false;
+  let view = null, crates = [];               // décalages du cadrage (repère caméra) ; caisses à remplacer par le GLB
   const places = new Map();                  // cibles de quête (docs/18), créées à la première frame qui les décrit
   let variantOf = null;                      // fabrique de variantes du modèle aventurier, une fois chargé
 
@@ -153,6 +159,12 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
         c.position.set(x, y, z); c.rotation.y = r;
         scene.add(c);
       }
+      // Caisses de la carte (atelier, dépôt) : le modèle validé remplace la primitive provisoire.
+      for (const old of crates) {
+        const c = prepare(crate.scene.clone(true));
+        c.position.copy(old.position); c.rotation.y = old.rotation.y;
+        scene.remove(old); old.geometry.dispose(); scene.add(c);
+      }
       models = 'loaded';
     } catch (error) {
       models = 'failed';
@@ -209,7 +221,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       a.body.rotation.z = p.repaired ? 0 : 0.22;
       a.repaired = p.repaired;
     }
-    setLabel(a, (p.marker ? '! ' : '') + (p.repaired ? p.label + ' (réparé)' : p.label), a.kind === 'golem' ? 1.75 : 1.7);
+    setLabel(a, (p.marker ? '! ' : '') + (p.repaired ? p.label + ' (réparé)' : p.label), a.kind === 'golem' ? 1.75 : 2.05);
   }
 
   function setLabel(actor, text, height) {
@@ -220,26 +232,162 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     actor.group.add(actor.label);
   }
 
-  function tree(x, z) {
-    scene.add(mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 8), palette.trunk, { x, y: 0.25, z }));
-    scene.add(mesh(new THREE.ConeGeometry(0.55, 1.1, 8), palette.leaves, { x, y: 1.0, z }));
+  // Plusieurs exemplaires d'une même primitive en un seul appel de dessin (tuiles, arbres, eau).
+  function instanced(geometry, color, positions, { cast = false, rotate = false } = {}) {
+    if (!positions.length) return null;
+    const m = new THREE.InstancedMesh(geometry, mat(color), positions.length);
+    const o = new THREE.Object3D();
+    positions.forEach(([x, y, z], i) => {
+      o.position.set(x, y, z); o.rotation.y = rotate ? (i * 1.7) % Math.PI : 0; o.updateMatrix(); m.setMatrixAt(i, o.matrix);
+    });
+    m.castShadow = cast; m.receiveShadow = true;
+    m.computeBoundingSphere();
+    scene.add(m);
+    return m;
+  }
+  const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  function prop(c, x, z) {
+    const g = new THREE.Group();
+    g.position.set(x, 0, z);
+    const add = (geometry, color, at) => { const m = mesh(geometry, color, at); g.add(m); return m; };
+    switch (c) {
+      case 'k':   // enclume de l'atelier
+        add(box(0.34, 0.3, 0.3), palette.timber, { y: 0.15 });
+        add(box(0.56, 0.16, 0.26), palette.iron, { y: 0.38 });
+        add(new THREE.ConeGeometry(0.1, 0.22, 6).rotateZ(-Math.PI / 2), palette.iron, { x: 0.36, y: 0.39 });
+        break;
+      case 'x': {   // caisse (primitive provisoire, remplacée par le GLB s'il charge)
+        const m = mesh(box(0.62, 0.56, 0.62), palette.crate, { x, y: 0.28, z });
+        m.rotation.y = (x * 7 + z * 3) % 1;
+        scene.add(m); crates.push(m);
+        return;
+      }
+      case 'f': {   // forge à automates de Jean-Michel : foyer rougeoyant et roue dentée
+        add(box(0.7, 0.55, 0.6), palette.stone, { y: 0.27 });
+        const fire = add(box(0.42, 0.06, 0.36), palette.ember, { y: 0.57 });
+        fire.material = new THREE.MeshStandardMaterial({ color: palette.ember, emissive: palette.ember, emissiveIntensity: 1.1 });
+        add(new THREE.CylinderGeometry(0.06, 0.08, 0.9, 8), palette.stoneLight, { x: -0.22, y: 1.0, z: -0.18 });
+        add(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 10).rotateX(Math.PI / 2), palette.gold, { x: 0.12, y: 0.82, z: 0.2 });
+        break;
+      }
+      case 'p':   // tableau de réception du dépôt et gros bouton rouge de Borborygme
+        for (const s of [-1, 1]) add(box(0.07, 1.0, 0.07), palette.timber, { x: s * 0.3, y: 0.5 });
+        add(box(0.7, 0.5, 0.05), palette.wall, { y: 0.78, z: 0.03 });
+        add(box(0.16, 0.12, 0.02), palette.roof, { x: -0.14, y: 0.84, z: 0.07 });
+        add(box(0.16, 0.12, 0.02), palette.awningB, { x: 0.14, y: 0.72, z: 0.07 });
+        add(new THREE.CylinderGeometry(0.1, 0.12, 0.08, 12), '#d33a2c', { x: 0.36, y: 0.04, z: 0.3 });
+        break;
+      case 'P':   // poteau indicateur (Archibald) : flèches vers les lieux du village
+        add(box(0.09, 1.3, 0.09), palette.timber, { y: 0.65 });
+        add(box(0.62, 0.13, 0.04), palette.wall, { x: 0.18, y: 1.12 }).rotation.y = 0.5;
+        add(box(0.62, 0.13, 0.04), palette.wall, { x: -0.15, y: 0.9 }).rotation.y = -0.7;
+        break;
+      case 'w':   // puits
+        add(new THREE.CylinderGeometry(0.38, 0.4, 0.42, 14, 1, true), palette.stoneLight, { y: 0.21 });
+        add(new THREE.CylinderGeometry(0.33, 0.33, 0.04, 14), palette.water, { y: 0.3 });
+        for (const s of [-1, 1]) add(box(0.07, 0.9, 0.07), palette.timber, { x: s * 0.36, y: 0.6 });
+        add(new THREE.ConeGeometry(0.55, 0.32, 4).rotateY(Math.PI / 4), palette.roof, { y: 1.18 });
+        break;
+      case 'o': {   // table de cartes et boule de cristal (Léon)
+        add(box(0.7, 0.06, 0.5), palette.timber, { y: 0.5 });
+        for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(box(0.06, 0.5, 0.06), palette.timber, { x: a * 0.28, y: 0.25, z: b * 0.18 });
+        add(box(0.42, 0.01, 0.3), palette.awningB, { x: -0.08, y: 0.535 });
+        const ball = add(new THREE.SphereGeometry(0.12, 14, 10), palette.crystal, { x: 0.22, y: 0.65 });
+        ball.material = new THREE.MeshStandardMaterial({ color: palette.crystal, emissive: '#5b6fd0', emissiveIntensity: 0.6, roughness: 0.2 });
+        break;
+      }
+      case 'l':   // cloche des cérémonies (Clovis)
+        add(box(0.09, 1.25, 0.09), palette.timber, { x: -0.2, y: 0.62 });
+        add(box(0.5, 0.07, 0.07), palette.timber, { y: 1.22 });
+        add(new THREE.CylinderGeometry(0.08, 0.17, 0.24, 12), palette.gold, { x: 0.1, y: 1.05 });
+        break;
+      case 'b':   // banc d'entretien (Alice)
+        add(box(0.8, 0.06, 0.3), palette.timber, { y: 0.34 });
+        for (const s of [-1, 1]) add(box(0.06, 0.32, 0.26), palette.trunk, { x: s * 0.32, y: 0.16 });
+        break;
+      case 'm':   // étal du marché : comptoir et auvent rayé
+        add(box(0.84, 0.5, 0.46), palette.timber, { y: 0.25, z: 0.12 });
+        for (const s of [-1, 1]) add(box(0.06, 1.2, 0.06), palette.trunk, { x: s * 0.38, y: 0.6, z: -0.16 });
+        for (let i = 0; i < 4; i++) add(box(0.22, 0.05, 0.6), i % 2 ? palette.awningB : palette.awningA, { x: -0.33 + i * 0.22, y: 1.18, z: 0.02 }).rotation.x = 0.25;
+        add(box(0.2, 0.12, 0.16), palette.gold, { x: -0.2, y: 0.56, z: 0.12 });
+        break;
+      case 's':   // table d'essais de Merlinda : grimoire et grenouille témoin
+        add(box(0.66, 0.06, 0.46), palette.timber, { y: 0.48 });
+        for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(box(0.06, 0.48, 0.06), palette.timber, { x: a * 0.27, y: 0.24, z: b * 0.17 });
+        add(box(0.26, 0.07, 0.2), '#6b4f8f', { x: -0.12, y: 0.55 });
+        add(box(0.12, 0.08, 0.1), palette.frog, { x: 0.18, y: 0.55, z: 0.06 });
+        break;
+      case 'g':   // pilier de la porte sud, fanion de la guilde
+        add(box(0.5, 1.5, 0.5), palette.stone, { y: 0.75 });
+        add(box(0.58, 0.12, 0.58), palette.stoneLight, { y: 1.52 });
+        add(box(0.3, 0.5, 0.03), palette.banner, { y: 1.0, z: 0.27 });
+        break;
+      case 'F':   // palissade
+        for (const dx of [-0.3, 0, 0.3]) add(box(0.14, 0.9 + Math.abs(dx) * 0.2, 0.14), palette.timber, { x: dx, y: 0.45 });
+        add(box(0.98, 0.08, 0.06), palette.trunk, { y: 0.6, z: 0.08 });
+        break;
+      default: return;
+    }
+    scene.add(g);
+  }
+  // Atelier de maintenance (nouveau bâtiment) : façade au sud, roue dentée en enseigne au-dessus de
+  // la porte, cheminée qui fume, étiquette lisible. Aucun intérieur : son emprise est solide.
+  function workshop(b) {
+    const { x, y, w, h } = b.footprint;
+    const g = new THREE.Group();
+    g.position.set(x + (w - 1) / 2, 0, y + (h - 1) / 2);
+    const W = w - 0.15, D = h - 0.15;
+    g.add(mesh(box(W, 1.45, D), palette.plaster, { y: 0.72 }));
+    g.add(mesh(box(W + 0.08, 0.3, D + 0.08), palette.stone, { y: 0.15 }));
+    g.add(mesh(box(W + 0.1, 0.12, D + 0.1), palette.timber, { y: 1.45 }));
+    for (const s of [-1, 1]) g.add(mesh(box(0.12, 1.45, 0.12), palette.timber, { x: s * W / 2, y: 0.72, z: D / 2 }));
+    const gable = new THREE.Shape([new THREE.Vector2(-D / 2 - 0.15, 0), new THREE.Vector2(D / 2 + 0.15, 0), new THREE.Vector2(0, 0.95)]);
+    const roof = new THREE.ExtrudeGeometry(gable, { depth: W + 0.3, bevelEnabled: false }).translate(0, 0, -(W + 0.3) / 2).rotateY(Math.PI / 2);
+    g.add(mesh(roof, '#5a5f66', { y: 1.5 }));
+    g.add(mesh(box(0.34, 0.9, 0.34), palette.stone, { x: W / 2 - 0.5, y: 2.2, z: -0.3 }));
+    g.add(mesh(box(0.4, 0.1, 0.4), palette.iron, { x: W / 2 - 0.5, y: 2.68, z: -0.3 }));
+    const front = D / 2 + 0.03, doorX = b.door.x - g.position.x;
+    g.add(mesh(box(0.9, 1.05, 0.06), palette.door, { x: doorX, y: 0.55, z: front }));
+    g.add(mesh(box(1.0, 0.1, 0.08), palette.timber, { x: doorX, y: 1.1, z: front + 0.01 }));
+    for (const s of [-1, 1]) g.add(mesh(box(0.42, 0.34, 0.05), '#f5cf79', { x: doorX + s * 0.95, y: 0.9, z: front }));
+    // Enseigne : roue dentée dorée suspendue à une potence, lisible depuis la grand-rue.
+    g.add(mesh(box(0.06, 0.06, 0.6), palette.iron, { x: doorX, y: 1.7, z: front + 0.27 }));
+    const gear = new THREE.Group();
+    gear.add(mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.07, 16).rotateX(Math.PI / 2), palette.gold));
+    gear.add(mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.09, 10).rotateX(Math.PI / 2), palette.iron));
+    for (let i = 0; i < 8; i++) {
+      const t = mesh(box(0.12, 0.13, 0.07), palette.gold, { x: Math.cos(i * Math.PI / 4) * 0.34, y: Math.sin(i * Math.PI / 4) * 0.34 });
+      t.rotation.z = i * Math.PI / 4; gear.add(t);
+    }
+    gear.position.set(doorX, 1.32, front + 0.52);
+    g.add(gear);
+    scene.add(g);
+    const sign = label(b.name);
+    sign.position.set(g.position.x, 3.25, g.position.z);
+    scene.add(sign);
+    return g;
   }
 
   function buildWorld(n) {
     size = n;
-    // Socle sous le plateau : visible entre les cases, il matérialise la grille de déplacement.
+    // Socle sous la carte : visible entre les cases, il matérialise la grille de déplacement.
     scene.add(mesh(new THREE.BoxGeometry(n + 0.4, 0.5, n + 0.4), palette.soil, { x: (n - 1) / 2, y: -0.37, z: (n - 1) / 2, cast: false }));
+    // Le décor est lu dans la carte du village ; une carte plus petite (ancienne API) garde son socle.
+    const inMap = t => t.x < n && t.y < n;
+    const all = tilesOf(Object.keys(TILES).join('')).filter(inMap);
+    const ground = all.filter(t => t.c !== 'W');
     const tileGeometry = new THREE.BoxGeometry(0.94, 0.2, 0.94);
-    for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
-      const p = toScene(x, y);
-      scene.add(mesh(tileGeometry, (x + y) % 2 ? palette.grassB : palette.grassA, { x: p.x, y: -0.1, z: p.z, cast: false }));
-    }
-    const pathGeometry = new THREE.BoxGeometry(0.94, 0.03, 0.94);
-    for (const t of PATH_TILES) {
-      const p = toScene(t.x, t.y);
-      scene.add(mesh(pathGeometry, palette.path, { x: p.x, y: 0.015, z: p.z, cast: false }));
-    }
-    // Façade de la guilde, hors plateau (au fond) : aucune case jouable n'est masquée ni bloquée.
+    instanced(tileGeometry, palette.grassA, ground.filter(t => (t.x + t.y) % 2 === 0).map(t => [t.x, -0.1, t.y]));
+    instanced(tileGeometry, palette.grassB, ground.filter(t => (t.x + t.y) % 2 === 1).map(t => [t.x, -0.1, t.y]));
+    instanced(new THREE.BoxGeometry(0.94, 0.03, 0.94), palette.path, all.filter(t => t.c === '=').map(t => [t.x, 0.015, t.y]));
+    instanced(new THREE.BoxGeometry(1, 0.12, 1), palette.water, all.filter(t => t.c === 'W').map(t => [t.x, -0.14, t.y]));
+    const trees = all.filter(t => t.c === 'T');
+    instanced(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 8), palette.trunk, trees.map(t => [t.x, 0.25, t.y]), { cast: true });
+    instanced(new THREE.ConeGeometry(0.5, 1.05, 8), palette.leaves, trees.filter((t, i) => i % 3).map(t => [t.x, 1.0, t.y]), { cast: true, rotate: true });
+    instanced(new THREE.ConeGeometry(0.45, 1.3, 7), palette.leavesDark, trees.filter((t, i) => !(i % 3)).map(t => [t.x, 1.1, t.y]), { cast: true, rotate: true });
+    for (const t of all) prop(t.c, t.x, t.y);
+    for (const b of BUILDINGS) if (b.footprint && b.footprint.x + b.footprint.w <= n) workshop(b);
+    // Façade de la guilde, hors carte (au fond) : aucune case jouable n'est masquée ni bloquée.
     const hall = new THREE.Group();
     hall.position.set(4, 0, -1.7);
     hall.add(mesh(new THREE.BoxGeometry(3.2, 1.5, 1.1), palette.wall, { y: 0.75 }));
@@ -251,42 +399,44 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     hall.add(mesh(new THREE.BoxGeometry(0.42, 0.7, 0.04), palette.banner, { x: -1.0, y: 0.95, z: 0.57 }));
     hall.add(mesh(new THREE.BoxGeometry(0.42, 0.7, 0.04), palette.banner, { x: 1.0, y: 0.95, z: 0.57 }));
     scene.add(hall);
-    tree(-1.6, 6.5); tree(-1.4, 1.2); tree(n + 0.6, 1.8); tree(n + 0.4, 6.2);
-
-    const c = (n - 1) / 2;
-    sun.position.set(c - 5, 12, c + 2); sun.target.position.set(c, 0, c);
-    // Cadrage sur le décor réellement construit (plateau, façade, arbres) + hauteur des étiquettes.
-    bounds = [];
-    scene.traverse(o => { if (o.isMesh) bounds.push(new THREE.Box3().setFromObject(o)); });
-    // Les étiquettes peuvent atteindre ~2,8 au-dessus de n'importe quelle case du plateau.
-    bounds.push(new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(n - 0.5, 2.8, n - 0.5)));
+    const hallSign = label(BUILDINGS[0].name);
+    hallSign.position.set(4, 2.75, -1.7);
+    scene.add(hallSign);
+    // Lisière hors carte : quelques arbres qui cadrent les bords (décor, sans collision).
+    for (const [x, z] of [[-1.6, 6.5], [-1.4, 1.2], [-1.5, 12.5], [-1.3, 17.2], [n + 0.6, 8.2], [n + 0.4, 13.5], [8.5, -1.6], [15.5, -1.5]]) {
+      scene.add(mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 8), palette.trunk, { x, y: 0.25, z }));
+      scene.add(mesh(new THREE.ConeGeometry(0.55, 1.1, 8), palette.leaves, { x, y: 1.0, z }));
+    }
     actors = { npc: character(palette.npc, { hat: true }), player: character(palette.player) };
-    // Habitants décoratifs, hors plateau : placés une fois, jamais déplacés ni interactifs.
-    residents = RESIDENTS.map(r => {
+    // Habitants : sur la carte, placés une fois, jamais déplacés ; dialogue géré par le contrôleur.
+    residents = RESIDENTS.filter(inMap).map(r => {
       const a = character(r.tunic[0]);
       const p = toScene(r.x, r.y);
       a.group.position.set(p.x, 0, p.z);
       a.tunic = r.tunic;
-      setLabel(a, r.label, 1.7);
-      bounds.push(new THREE.Box3(new THREE.Vector3(p.x - 0.4, 0, p.z - 0.4), new THREE.Vector3(p.x + 0.4, 2.2, p.z + 0.4)));
+      setLabel(a, r.label, 2.05);   // même hauteur que le maître de guilde : lisible au contact du joueur
       return a;
     });
+    bounds = true;
     fit();
     loadModels();
   }
 
-  // Caméra fixe : azimut 45°, élévation ≈ 35,26°, cadrage ajusté pour contenir le diorama.
+  // Caméra fixe en orientation (azimut 45°, élévation ≈ 35,26°, pas de rotation) ; cadrage d'une
+  // fenêtre de VIEW cases calculé une fois, puis translaté pour suivre le joueur (follow).
   function fit() {
     if (!bounds) return;
-    const c = (size - 1) / 2, d = 30;
-    camera.position.set(
-      c + d * Math.cos(ELEVATION) * Math.sin(AZIMUTH), d * Math.sin(ELEVATION), c + d * Math.cos(ELEVATION) * Math.cos(AZIMUTH));
+    const span = Math.min(VIEW, size), c = (span - 1) / 2, d = 30;
+    const dir = new THREE.Vector3(Math.cos(ELEVATION) * Math.sin(AZIMUTH), Math.sin(ELEVATION), Math.cos(ELEVATION) * Math.cos(AZIMUTH));
+    camera.position.set(c, 0, c).addScaledVector(dir, d);
     camera.lookAt(c, 0, c);
     camera.updateMatrixWorld();
-    const view = camera.matrixWorldInverse, v = new THREE.Vector3();
+    const viewMatrix = camera.matrixWorldInverse, v = new THREE.Vector3();
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const b of bounds) for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
-      v.set(x, y, z).applyMatrix4(view);
+    // Fenêtre : span x span cases, hauteur des étiquettes (~2,8) incluse.
+    const b = new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(span - 0.5, 2.8, span - 0.5));
+    for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+      v.set(x, y, z).applyMatrix4(viewMatrix);
       minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x); minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
     }
     let w = maxX - minX, h = maxY - minY;
@@ -295,6 +445,19 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     if (w / h > ASPECT) h = w / ASPECT; else w = h * ASPECT;
     Object.assign(camera, { left: cx - w / 2, right: cx + w / 2, top: cy + h / 2, bottom: cy - h / 2 });
     camera.updateProjectionMatrix();
+    view = { dir, d, half: c };
+    follow(frame?.player || { x: c, y: c });
+  }
+  // Centre visé = joueur, borné aux limites de la carte (le hall reste visible depuis l'apparition).
+  function follow(p) {
+    if (!view) return;
+    const lo = Math.min(view.half - 1, (size - 1) / 2), hi = Math.max(size - 1 - view.half + 0.5, lo);
+    const t = new THREE.Vector3(THREE.MathUtils.clamp(p.x, lo, hi), 0, THREE.MathUtils.clamp(p.y, lo, hi));
+    camera.position.copy(t).addScaledVector(view.dir, view.d);
+    camera.lookAt(t);
+    camera.updateMatrixWorld();
+    sun.position.set(t.x - 5, 12, t.z + 2); sun.target.position.copy(t); sun.target.updateMatrixWorld();
+    view.target = t;
   }
 
   function draw() {
@@ -334,10 +497,11 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
         setLabel(actors[key], next[key].label, height);
       }
       for (const p of next.places || []) updatePlace(p);
+      follow(next.player);
       draw();
     },
     resize,
-    stats: () => ({ lastRenderMs, renders, models, residents: residents.length,
+    stats: () => ({ lastRenderMs, renders, models, residents: residents.length, size, camera: view?.target ? { x: view.target.x, z: view.target.z } : null,
       places: [...places].map(([id, a]) => ({ id, marker: a.marker.visible, repaired: Boolean(a.repaired) })), dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     destroy() {
       destroyed = true;

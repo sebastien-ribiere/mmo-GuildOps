@@ -130,6 +130,11 @@ kbd { display: inline-block; min-width: 1.5em; padding: 0 3px; margin-right: 2px
 .encounter-line { color: var(--text); font-style: italic; font-size: .95rem; }
 .encounter-line:empty { display: none; }
 .encounter[data-kind="none"] .encounter-line { font-style: normal; color: var(--muted); }
+.encounter-desc { color: var(--muted); font-size: .9rem; }
+.encounter-desc:empty, .encounter-quest:empty { display: none; }
+.encounter-line[data-mode="prompt"] { font-style: normal; color: var(--muted); }
+.encounter-quest { color: var(--gold); font-size: .88rem; }
+.encounter[data-kind="building"] .encounter-line { font-style: normal; }
 .status-slot #status { font-size: .92rem; color: var(--warn); }
 .status-slot #status:empty { display: none; }
 #status[data-tone="ok"] { color: var(--ok); }
@@ -155,6 +160,7 @@ kbd { display: inline-block; min-width: 1.5em; padding: 0 3px; margin-right: 2px
 .crest-sm.crest { padding-bottom: 6px; }
 .crest[data-kind="none"] { background: linear-gradient(160deg, #3b4f58, #26363e); color: var(--gold); }
 .crest[data-kind="golem"] { background: linear-gradient(160deg, #7d7a72, #4d4b46); }
+.crest[data-kind="building"] { background: linear-gradient(160deg, #8a6a4a, #523e29); color: #f0d49a; }
 
 /* ---------- Journal et sac ---------- */
 .journal { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 14px; border-radius: var(--r-lg);

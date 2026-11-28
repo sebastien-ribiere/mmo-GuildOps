@@ -32,8 +32,8 @@ test('rendu : la frame reflète l’état du contrôleur sans le modifier', () =
   const pos = { x: 2, y: 3 }, player = { name: 'Miette', quest: 'available', inventory: {} };
   const before = JSON.stringify({ pos, player });
   const frame = frameFrom(world, pos, player);
-  assert.deepEqual(frame, { size: 9, npc: { x: 4, y: 4, label: 'Maître de guilde' }, player: { x: 2, y: 3, label: 'Miette' },
-    places: [{ id: 'gerard-dev', kind: 'npc', x: 1, y: 6, label: 'Gérard', marker: false, repaired: false },
+  assert.deepEqual(frame, { size: 20, npc: { x: 4, y: 4, label: 'Maître de guilde' }, player: { x: 2, y: 3, label: 'Miette' },
+    places: [{ id: 'gerard-dev', kind: 'npc', x: 11, y: 5, label: 'Gérard', marker: false, repaired: false },
       { id: 'golem-mairie', kind: 'golem', x: 7, y: 5, label: 'Golem', marker: false, repaired: false }] });
   assert.equal(JSON.stringify({ pos, player }), before);
   // Ancienne forme de /api/world (sans places) : la frame reste valide.
@@ -56,7 +56,7 @@ test('HTTP : modules de rendu et Three.js servis localement, liste blanche stric
   const html = await (await fetch(base + '/')).text();
   assert.match(html, /"three":"\/vendor\/three\/three\.module\.js"/);
   assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org)/, 'aucune ressource distante dans la page');
-  for (const path of ['/render/scene-model.js', '/render/renderer-2d.js', '/render/renderer-3d.js', '/render/mount.js', '/vendor/three/three.module.js', '/vendor/three/three.core.js']) {
+  for (const path of ['/render/scene-model.js', '/render/village-map.js', '/render/renderer-2d.js', '/render/renderer-3d.js', '/render/mount.js', '/vendor/three/three.module.js', '/vendor/three/three.core.js']) {
     const res = await fetch(base + path);
     assert.equal(res.status, 200, path);
     assert.match(res.headers.get('content-type'), /^text\/javascript/, path);

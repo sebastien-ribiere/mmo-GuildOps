@@ -1,9 +1,13 @@
 import { mountRenderer } from './render/mount.js';
 import { frameFrom, parseRendererPreference } from './render/scene-model.js';
+import { BUILDINGS, RESIDENTS, SPOTS, isSolid } from './render/village-map.js';
 const $ = id => document.getElementById(id);
 let token = localStorage.getItem('guildops-token'), player, world, pos, busy = false, view = null;
 // État d'affichage seulement (jamais envoyé au serveur) : quête suivie dans le journal et lien API perdu.
 let followed = null, linkDown = false;
+// Rencontre en cours (affichage local, jamais envoyé) : { id, mode: 'greet'|'talk', i } ; remise à zéro
+// quand le joueur change d'interlocuteur. Saluer et Parler aux habitants n'appellent pas le serveur.
+let chat = null;
 // La couche de rendu est isolée : elle reçoit une frame dérivée de l'état, jamais l'inverse.
 mountRenderer({ canvas: $('world'), preference: parseRendererPreference(location.search), note: $('renderer-note') })
   .then(v => { view = v; window.__guildopsRender = v; if (world && player) draw(); });
@@ -32,6 +36,17 @@ function draw() { view?.render(frameFrom(world,pos,player)); }
 // Le serveur valide en revanche session, prérequis, ordre des étapes, cible et inventaire.
 const adjacent = t => Math.abs(pos.x-t.x)+Math.abs(pos.y-t.y)<=1;
 function near() { return adjacent(world.npc); }
+// Personnage à portée (case voisine) : maître de guilde, cible de quête « npc » (Gérard) ou habitant.
+// La carte garantit qu'aucune case libre n'est voisine de deux personnages (tests/village.test.mjs).
+function facing() {
+  if (near()) return { id:'guildmaster', heroId:'guildmaster', kind:'guildmaster', label:world.npc.name };
+  const place=(world.places||[]).find(p=>p.kind==='npc'&&adjacent(p));
+  if (place) return { id:place.id, heroId:place.id, kind:'place', label:place.name };
+  const r=RESIDENTS.find(adjacent);
+  return r ? { id:r.id, heroId:r.id, kind:'resident', label:r.label } : null;
+}
+// Enseigne d'un bâtiment lisible depuis son seuil (aucune action, pas d'intérieur).
+const buildingHere = () => BUILDINGS.find(b=>b.front.some(f=>f.x===pos.x&&f.y===pos.y)) || null;
 // Quêtes à étapes : définitions servies par le serveur (world.quests), état réel du snapshot joueur.
 function missions() {
   return (world?.quests||[]).map(q=>({ ...q, state: player?.quests?.[q.id] || { status:'locked', step:0, total:q.steps.length } }));
@@ -72,6 +87,7 @@ function crest(node, { id, name, kind = 'hero', iconName }) {
 }
 const placeById = id => (world.places||[]).find(p=>p.id===id);
 const targetName = id => id==='guildmaster' ? world.npc.name : placeById(id)?.name || id;
+const targetSpot = id => SPOTS[id] ? ' ('+SPOTS[id]+')' : '';
 
 // Quête suivie : choix local, sinon la première mission active, puis l'accueil, puis un contrat disponible.
 function followedId() {
@@ -95,12 +111,12 @@ function renderWelcome(isFollowed) {
   // Résumé textuel historique (#quest) : conservé tel quel pour les tests et le TP, lu par les scripts.
   $('quest').textContent=({available:'Bienvenue à la guilde — disponible',active:'Parle au maître de guilde',complete:'Quête terminée'})[q];
   const objective=$('welcome-objective');
-  objective.replaceChildren(el('span','label','Objectif : '), ({available:'Rejoins le maître de guilde au centre du village et accepte sa quête.',
+  objective.replaceChildren(el('span','label','Objectif : '), ({available:'Rejoins le maître de guilde devant le hall de la guilde et accepte sa quête.',
     active:'Parle au maître de guilde.', complete:'Tu es membre de la guilde.'})[q]);
   const reward=world.quest?.reward;
   $('welcome-target').replaceChildren(...(q==='complete'
     ? [icon('i-check'), 'Récompense reçue : '+itemName(reward)]
-    : [icon('i-target'), 'Cible : '+world.npc.name+', au centre du village']));
+    : [icon('i-target'), 'Cible : '+world.npc.name+', devant le hall de la guilde']));
   $('welcome-reward').hidden=q==='complete'||!reward;
   $('welcome-reward').replaceChildren(icon(ITEM_ICONS[reward]||'i-pouch'), 'Récompense : '+itemName(reward));
   followButton(card.querySelector('.follow-btn'), 'welcome', isFollowed);
@@ -154,39 +170,74 @@ function renderInventory() {
 }
 
 // Carte de rencontre : qui est à portée, sa réplique, l'action réellement possible et pourquoi sinon.
+// Personnage voisin : nom et rôle, puis deux actions — Saluer (réponse brève, locale) et Parler
+// (description + réplique). Le dialogue de quête reste celui du serveur : #talk pour le maître de
+// guilde, #interact (étape réelle) pour Gérard. Une salutation n'envoie aucune requête.
+function questLineFor(id) {
+  for (const m of missions()) {
+    const step=m.state.status==='active'&&m.steps[m.state.step];
+    if (step&&step.target===id) return 'Contrat « '+m.title+' » : '+step.objective+' Utilise « '+step.label+' ».';
+  }
+  return '';
+}
+function talkLines(hero) {
+  const done=Object.entries(hero.after||{}).filter(([q])=>player.quests?.[q]?.status==='complete').map(([,l])=>l);
+  return [...done, ...hero.talk];
+}
 function renderEncounter(followedQuest) {
-  const box=$('encounter'), c=contextual(), nearMaster=near();
+  const box=$('encounter'), c=contextual(), nearMaster=near(), who=facing();
   const hint=$('action-hint'); hint.textContent=''; delete hint.dataset.tone;
+  if (chat && chat.id!==who?.id) chat=null;
+  const hero=who ? lore?.hero(who.heroId) : null;
   $('accept').hidden=!(nearMaster && player.quest==='available');
-  $('talk').hidden=!nearMaster;
-  $('interact').hidden=nearMaster;
+  $('greet').hidden=!(who && hero);
+  $('talk').hidden=!(nearMaster || (who && hero));
+  $('interact').hidden=nearMaster || Boolean(who && !c) || Boolean(!who && !c && buildingHere());
   $('accept').disabled=busy||!near()||player.quest!=='available';
-  $('talk').disabled=busy||!near();
+  $('talk').disabled=nearMaster&&busy;
   $('interact').textContent=c?c.label:'Interagir';
   $('interact').disabled=busy||!c;
-  if (nearMaster) {
-    const hero=lore?.hero('guildmaster');
+  const desc=$('encounter-desc'), quest=$('encounter-quest');
+  desc.textContent=''; quest.textContent='';
+  const line=$('encounter-line'); delete line.dataset.mode;
+  if (who) {
     box.dataset.kind='hero';
-    crest($('encounter-crest'), { id: hero?.id||'guildmaster', name: hero?.name||world.npc.name });
-    $('encounter-name').textContent=hero?.name||world.npc.name;
-    $('encounter-role').textContent=hero ? 'Maître de guilde · '+hero.mmoRole : '';
-    $('encounter-line').textContent=hero ? '« '+hero.line+' »' : '';
+    crest($('encounter-crest'), { id: hero?.id||who.id, name: hero?.name||who.label });
+    $('encounter-name').textContent=hero?.name||who.label;
+    $('encounter-role').textContent=hero ? (who.kind==='guildmaster' ? 'Maître de guilde · '+hero.mmoRole : hero.mmoRole+' · '+hero.role) : '';
+    if (!hero) line.textContent='';
+    else if (chat?.mode==='greet') { line.dataset.mode='greet'; line.textContent='« '+hero.greet+' »'; }
+    else if (chat?.mode==='talk') {
+      const lines=talkLines(hero);
+      desc.textContent=hero.description;
+      line.dataset.mode='talk'; line.textContent='« '+lines[chat.i%lines.length]+' »';
+      quest.textContent=questLineFor(who.id);
+    } else { line.dataset.mode='prompt'; line.textContent='À portée : salue '+hero.name.split(' ')[0]+' ou parle-lui.'; }
+    if (c && !c.current) { hint.textContent='Ce n’est pas l’étape en cours : le serveur la refusera.'; hint.dataset.tone='warn'; }
   } else if (c) {
-    const hero=lore?.hero(c.place.id), golem=c.place.kind==='golem';
+    const golem=c.place.kind==='golem';
     const repaired=golem && c.place.repairedBy && player.quests?.[c.place.repairedBy]?.status==='complete';
     box.dataset.kind=golem?'golem':'hero';
     crest($('encounter-crest'), { id:c.place.id, name:c.place.name, kind:golem?'golem':'hero', iconName:golem?'i-gear':null });
-    $('encounter-name').textContent=hero?.name||c.place.name;
-    $('encounter-role').textContent=golem ? (repaired?'Réparé':'En panne') : hero ? hero.mmoRole+' · '+hero.role : '';
-    $('encounter-line').textContent=golem ? (repaired?'Il range enfin autre chose.':'Il boucle sur la même tâche depuis mardi.') : hero ? '« '+hero.line+' »' : '';
+    $('encounter-name').textContent=c.place.name;
+    $('encounter-role').textContent=golem ? (repaired?'Réparé':'En panne') : '';
+    line.textContent=golem ? (repaired?'Il range enfin autre chose.':'Il boucle sur la même tâche depuis mardi.') : '';
     // Action hors de l'étape en cours : on ne la présente pas comme valide ; le serveur tranchera.
     if (!c.current) { hint.textContent='Ce n’est pas l’étape en cours : le serveur la refusera.'; hint.dataset.tone='warn'; }
+  } else if (buildingHere()) {
+    const b=buildingHere();
+    box.dataset.kind='building';
+    crest($('encounter-crest'), { id:b.id, kind:'building', iconName:'i-gear' });
+    $('encounter-name').textContent=b.name;
+    $('encounter-role').textContent=b.role;
+    line.textContent=b.line;
+    hint.textContent='Bâtiment de la guilde : pas d’intérieur à visiter.';
   } else {
     box.dataset.kind='none';
     crest($('encounter-crest'), { id:'none', kind:'none', iconName:'i-compass' });
     $('encounter-name').textContent='Aucune cible à portée';
     $('encounter-role').textContent='';
-    $('encounter-line').textContent=nextHint(followedQuest);
+    line.textContent=nextHint(followedQuest);
     hint.textContent='Approche-toi d’une cible pour agir.';
   }
   $('busy-note').hidden=!busy;
@@ -194,9 +245,9 @@ function renderEncounter(followedQuest) {
 }
 // Prochaine cible de la quête suivie, d'après l'état réel ; pas de chemin ni de position inventés.
 function nextHint(id) {
-  if (id==='welcome') return player.quest==='complete' ? 'Explore le village ou consulte le tableau des contrats.' : 'Prochaine cible : '+world.npc.name+', au centre du village.';
+  if (id==='welcome') return player.quest==='complete' ? 'Explore le village ou consulte le tableau des contrats.' : 'Prochaine cible : '+world.npc.name+', devant le hall de la guilde.';
   const m=missions().find(x=>x.id===id);
-  if (m?.state.status==='active') { const step=m.steps[m.state.step]; return 'Prochaine cible : '+targetName(step.target)+' — « '+step.label+' ».'; }
+  if (m?.state.status==='active') { const step=m.steps[m.state.step]; return 'Prochaine cible : '+targetName(step.target)+targetSpot(step.target)+' — « '+step.label+' ».'; }
   if (m?.state.status==='available') return 'Un contrat t’attend au tableau des contrats.';
   return 'Explore le village ou consulte le tableau des contrats.';
 }
@@ -225,7 +276,8 @@ function move(dx,dy) {
   if (!player||busy) return;
   const x=pos.x+dx,y=pos.y+dy;
   if(x<0||y<0||x>=world.size||y>=world.size||(x===world.npc.x&&y===world.npc.y)) return;
-  if((world.places||[]).some(p=>p.x===x&&p.y===y)) return;
+  // Décor solide de la carte (bâtiments, arbres, mare, palissade…), cibles de quête et habitants.
+  if(isSolid(x,y)||(world.places||[]).some(p=>p.x===x&&p.y===y)||RESIDENTS.some(r=>r.x===x&&r.y===y)) return;
   pos={x,y};render();
 }
 async function enter(p) { world=await api('/api/world');player=p;pos={...world.spawn};linkDown=false;render(); }
@@ -263,10 +315,18 @@ $('join').addEventListener('submit',async e=>{
   finally{busy=false;setJoining(false);if(player)render();}
 });
 $('accept').onclick=()=>action('/api/quests/welcome/accept');
-$('talk').onclick=()=>action('/api/interactions',{action:'talk',target:'guildmaster'});
+// Saluer : réponse locale, aucune requête, aucun effet de quête ; le joueur peut repartir aussitôt.
+$('greet').onclick=()=>{const who=facing();if(!who)return;chat={id:who.id,mode:'greet',i:0};render();};
+// Parler : description et réplique (une nouvelle à chaque appui). Pour le maître de guilde, Parler
+// reste aussi l'action serveur historique (talk guildmaster) qui seule fait avancer l'accueil.
+$('talk').onclick=()=>{
+  const who=facing();if(!who)return;
+  chat={id:who.id,mode:'talk',i:chat?.id===who.id&&chat.mode==='talk'?chat.i+1:0};
+  if(who.kind==='guildmaster') action('/api/interactions',{action:'talk',target:'guildmaster'}); else render();
+};
 $('interact').onclick=()=>{const c=contextual();if(c)action('/api/interactions',{action:c.action,target:c.place.id},{requireNear:false});};
 function forget(message) {
-  localStorage.removeItem('guildops-token');token=null;player=null;followed=null;linkDown=false;
+  localStorage.removeItem('guildops-token');token=null;player=null;followed=null;linkDown=false;chat=null;
   $('restore').hidden=true;$('join').hidden=false;screen('title');status(message);
 }
 $('logout').onclick=()=>{if(busy)return;forget('Session locale effacée.');};

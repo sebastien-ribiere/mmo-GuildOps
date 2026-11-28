@@ -1,10 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { ITEMS, PLACES, QUESTS, publicQuest, questById } from './quests.mjs';
+// Taille de la carte : source unique partagée avec le client (décor, collisions, habitants).
+import { MAP_SIZE } from '../public/render/village-map.js';
 
 // `npc` et `quest` : contrat M1b de la quête d'accueil, inchangé. `places` et `quests` : ajouts
 // additifs (docs/18) — cibles des quêtes à étapes et définitions publiques, lues par le client.
+// `size` : côté de la carte carrée, agrandie de 9 à 20 (village étendu) ; le cœur 9x9 est inchangé.
 export const world = Object.freeze({
-  size: 9, spawn: { x: 1, y: 1 },
+  size: MAP_SIZE, spawn: { x: 1, y: 1 },
   npc: { id: 'guildmaster', name: 'Maître de guilde', x: 4, y: 4 },
   quest: { id: 'welcome', title: 'Bienvenue à la guilde', reward: 'badge-guilde' },
   places: PLACES,

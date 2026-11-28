@@ -1,0 +1,314 @@
+[
+  {
+    "name": "Gérard Dev",
+    "role": "Homme à tout faire · Développement",
+    "description": "Artisan des réparations rapides. Corrige les petits problèmes à coups de marteau, sans toujours lire la demande.",
+    "greet": "Salut ! Recule un peu, le marteau est en production.",
+    "talk": [
+      "« C'est corrigé. Le mur, c'était une dépendance optionnelle. »",
+      "« J’ai trouvé le problème. Il manque un truc. Voilà le truc. »"
+    ],
+    "at": {
+      "id": "gerard-dev",
+      "name": "Gérard Dev",
+      "label": "Gérard",
+      "kind": "npc",
+      "x": 11,
+      "y": 5
+    },
+    "standFrom": {
+      "x": 12,
+      "y": 5
+    },
+    "steps": 1
+  },
+  {
+    "name": "Jean-Michel SRE",
+    "role": "Ingénieur · Site Reliability Engineer",
+    "description": "Ingénieur et diagnosticien. Observe longtemps, diagnostique puis construit un outil qui réglera les futures quêtes analogues.",
+    "greet": "Bonjour. Ne bouge pas trop, je mesure.",
+    "talk": [
+      "« J'ai presque terminé la machine qui résoudra le problème à ma place. »",
+      "« On vérifie d’abord, on automatise ensuite. »"
+    ],
+    "at": {
+      "id": "jean-michel-sre",
+      "label": "Jean-Michel",
+      "x": 15,
+      "y": 4,
+      "spot": "Atelier de maintenance, près de la forge à automates",
+      "tunic": [
+        "#6F8FA3",
+        "#55707F",
+        "#3B4F5A"
+      ]
+    },
+    "standFrom": {
+      "x": 15,
+      "y": 5
+    },
+    "steps": 3
+  },
+  {
+    "name": "Borborygme Release",
+    "role": "Livraisons · Release management",
+    "description": "Responsable des livraisons. Veut toujours livrer la quête immédiatement, surtout le dernier jour de semaine.",
+    "greet": "Salut, salut ! Pas le temps, je livre.",
+    "talk": [
+      "« La mise en production est passée. Je ne vois pas pourquoi vérifier. »",
+      "« La livraison est prête. Il reste juste à savoir ce qu’on livre. »"
+    ],
+    "at": {
+      "id": "borborygme-release",
+      "label": "Borborygme",
+      "x": 17,
+      "y": 9,
+      "spot": "Dépôt des livraisons, tableau de réception",
+      "tunic": [
+        "#B5654A",
+        "#924F39",
+        "#6C3A2A"
+      ]
+    },
+    "standFrom": {
+      "x": 16,
+      "y": 9
+    },
+    "steps": 5
+  },
+  {
+    "name": "Gaston FinOps",
+    "role": "Trésorier · Gestion financière des opérations",
+    "description": "Trésorier de la guilde. Cherche les économies partout, même là où personne n’en demandait.",
+    "greet": "Bonjour ! Saluer est gratuit. Pour l’instant.",
+    "talk": [
+      "« Deux cuivres d'économisés. Combien coûte une nouvelle mairie ? »",
+      "« Le gratuit est gratuit jusqu’à la première facture. »"
+    ],
+    "at": {
+      "id": "gaston-finops",
+      "label": "Gaston",
+      "x": 15,
+      "y": 15,
+      "spot": "Marché, comptoir entre les étals",
+      "tunic": [
+        "#5E8C4E",
+        "#4A703E",
+        "#36522D"
+      ]
+    },
+    "standFrom": {
+      "x": 15,
+      "y": 14
+    },
+    "steps": 6
+  },
+  {
+    "name": "Hermine SecOps",
+    "role": "Gardienne · Sécurité opérationnelle",
+    "description": "Gardienne et vérificatrice des autorisations. Anticipe les attaques et exige une preuve avant chaque ouverture de porte.",
+    "greet": "Halte. Bonjour. Qui t’a autorisé à me saluer ?",
+    "talk": [
+      "« J'ai sécurisé le donjon. Plus personne ne peut entrer, nous compris. »",
+      "« Qui vous a autorisé à autoriser ce passage ? »"
+    ],
+    "at": {
+      "id": "hermine-secops",
+      "label": "Hermine",
+      "x": 10,
+      "y": 18,
+      "spot": "Porte sud du village",
+      "tunic": [
+        "#8C949C",
+        "#6E757C",
+        "#50565C"
+      ]
+    },
+    "standFrom": {
+      "x": 10,
+      "y": 17
+    },
+    "steps": 8
+  },
+  {
+    "name": "Zélie CloudOps",
+    "role": "Invocatrice · Opérations cloud",
+    "description": "Invocatrice de capacité. Invoque à la demande des ressources magiques pour affronter les quêtes difficiles.",
+    "greet": "Coucou ! Je t’invoque un petit nuage de bienvenue ? Non ? Économie, alors.",
+    "talk": [
+      "« J'ai invoqué vingt nuages. La facture arrivera en trois orages. »",
+      "« Je peux invoquer un relais. Il faut juste penser à le désinvoquer. »"
+    ],
+    "at": {
+      "id": "zelie-cloudops",
+      "label": "Zélie",
+      "x": 12,
+      "y": 12,
+      "spot": "Place du tournoi",
+      "tunic": [
+        "#8DB3DE",
+        "#6A8FBA",
+        "#4C6C92"
+      ]
+    },
+    "standFrom": {
+      "x": 12,
+      "y": 13
+    },
+    "steps": 6
+  },
+  {
+    "name": "Clovis Scrum",
+    "role": "Tournoi · Facilitation et coordination d'équipe",
+    "description": "Coordinateur du tournoi et des habitants. Coordonne la guilde avec ses rituels et ses rétrospectives.",
+    "greet": "Bonjour ! Tour de table express : ça va ? Parfait, réunion terminée.",
+    "talk": [
+      "« Une courte réunion de quinze minutes. Vous avez trois heures ? »",
+      "« Douze poules, douze tâches. On va éviter douze réunions. »"
+    ],
+    "at": {
+      "id": "clovis-scrum",
+      "label": "Clovis",
+      "x": 10,
+      "y": 11,
+      "spot": "Place du tournoi, cloche des cérémonies",
+      "tunic": [
+        "#D0A83E",
+        "#AD8A2E",
+        "#866A22"
+      ]
+    },
+    "standFrom": {
+      "x": 10,
+      "y": 12
+    },
+    "steps": 3
+  },
+  {
+    "name": "Alice UX",
+    "role": "Médiatrice · Expérience utilisateur",
+    "description": "Médiatrice, enquête auprès des habitants. Écoute les clients, reformule leurs besoins et désamorce les réclamations.",
+    "greet": "Bonjour ! Comment vas-tu… vraiment ?",
+    "talk": [
+      "« Avant de sauver le dragon, qu'est-ce que « être sauvé » signifie pour lui ? »",
+      "« On m’a demandé un résultat, pas forcément votre solution. »"
+    ],
+    "at": {
+      "id": "alice-ux",
+      "label": "Alice",
+      "x": 8,
+      "y": 12,
+      "spot": "Place du tournoi, banc d’entretien",
+      "tunic": [
+        "#5FA3A8",
+        "#4A8287",
+        "#376165"
+      ]
+    },
+    "standFrom": {
+      "x": 9,
+      "y": 12
+    },
+    "steps": 1
+  },
+  {
+    "name": "Merlinda QA",
+    "role": "Magicienne · Qualité et tests",
+    "description": "Magicienne chargée de vérifier. Teste ses sortilèges avant d’engager la guilde.",
+    "greet": "Bonjour. La grenouille te salue aussi ; ça, au moins, c’est vérifié.",
+    "talk": [
+      "« Le sort fonctionne sur ma grenouille de recette. »",
+      "« Une incantation qui marche une fois n’est pas une incantation validée. »"
+    ],
+    "at": {
+      "id": "merlinda-qa",
+      "label": "Merlinda",
+      "x": 4,
+      "y": 13,
+      "spot": "Mare aux grenouilles, table d’essais",
+      "tunic": [
+        "#9A86C2",
+        "#7B68A3",
+        "#5B4C7C"
+      ]
+    },
+    "standFrom": {
+      "x": 4,
+      "y": 14
+    },
+    "steps": 7
+  },
+  {
+    "name": "Léon DataOps",
+    "role": "Devin · Données et fiabilité des pipelines",
+    "description": "Analyste des indices et des tendances. Calcule les tendances et prédit les risques des missions.",
+    "greet": "Bonjour. Une salutation : échantillon insuffisant, mais encourageant.",
+    "talk": [
+      "« Il me manque seulement 30 000 observations pour me prononcer. »",
+      "« Ce n’est pas une tendance. C’est un événement. »"
+    ],
+    "at": {
+      "id": "leon-dataops",
+      "label": "Léon",
+      "x": 3,
+      "y": 9,
+      "spot": "Puits et table de cartes",
+      "tunic": [
+        "#5B5EA6",
+        "#474A86",
+        "#343665"
+      ]
+    },
+    "standFrom": {
+      "x": 4,
+      "y": 9
+    },
+    "steps": 9
+  },
+  {
+    "name": "Archibald Platform",
+    "role": "Bâtisseur · Platform engineering",
+    "description": "Bâtisseur et standardisateur. Construit des chemins éprouvés pour les problèmes récurrents.",
+    "greet": "Bonjour ! Tu es venu par le chemin standard ? Parfait.",
+    "talk": [
+      "« Encore une quête unique ? Donne-moi un mois pour la rendre standard. »",
+      "« On ne va pas redessiner chaque pierre. »"
+    ],
+    "at": {
+      "id": "archibald-platform",
+      "label": "Archibald",
+      "x": 8,
+      "y": 8,
+      "spot": "Carrefour du poteau indicateur",
+      "tunic": [
+        "#7E9A5A",
+        "#647D46",
+        "#4A5D33"
+      ]
+    },
+    "standFrom": {
+      "x": 8,
+      "y": 9
+    },
+    "steps": 4
+  },
+  {
+    "name": "Prudence ProductOwner",
+    "role": "Maître de guilde · Contrats et accueil",
+    "description": "Maître de guilde, responsable des contrats. Évalue la valeur des quêtes pour la réputation et la trésorerie.",
+    "greet": "Bonjour. Tu passes saluer, ou tu viens m’annoncer quelque chose de vraiment terminé ?",
+    "talk": [
+      "« Très intéressante, cette princesse. Mais quelle est sa valeur métier ? »",
+      "« Un contrat à venir n’est pas un contrat livré. »"
+    ],
+    "at": {
+      "x": 4,
+      "y": 4
+    },
+    "standFrom": {
+      "x": 4,
+      "y": 5
+    },
+    "steps": 8
+  }
+]

@@ -9,7 +9,7 @@ cp .env.example .env
 # Remplacer POSTGRES_PASSWORD dans .env
 docker compose up -d --build --wait
 ```
-Ouvrir http://localhost:8080. Créer un aventurier, rejoindre le maître de guilde (flèches / ZQSD), accepter la quête et parler. Recharger la page pour retrouver la session.
+Ouvrir http://localhost:8080. Créer un aventurier, rejoindre le maître de guilde (flèches / ZQSD), accepter la quête et parler. Le village (20×20) se parcourt à pied : les douze membres de la guilde peuvent être salués ou écoutés, et l'atelier de maintenance se trouve à l'est (voir `docs/village-etendu.md`). Recharger la page pour retrouver la session.
 ```sh
 docker compose restart app
 docker compose down
@@ -35,6 +35,8 @@ E2E_URL=http://127.0.0.1:8080 npm run test:e2e              # parcours seul
 E2E_URL=http://127.0.0.1:8080 node tests/e2e/browser.mjs --compose   # + panne et recréation de l'API
 ```
 Parcours : création, déplacement clavier, quête, récompense, anti-doublon, rechargement. L'option `--compose` arrête puis recrée le conteneur `app` : ne l'utiliser que sur une pile de labo. Captures dans `artifacts/e2e/` (ignoré par git) ; exemples archivés dans `docs/preuves-e2e/`.
+
+Village étendu (atelier, douze membres, Saluer / Parler, au clavier depuis l'apparition) : `E2E_URL=http://127.0.0.1:8080 node tests/e2e/village.mjs [3d|2d]` ; preuves dans `docs/preuves-village/`.
 
 Captures d'IHM et contrôles de mise en page (débordement, texte rogné, contrôle couvert, clavier, ressources tierces) : `E2E_URL=http://127.0.0.1:8080 node tests/e2e/ihm-captures.mjs artifacts/ihm` ; preuves archivées dans `docs/preuves-ihm/`.
 

@@ -174,11 +174,14 @@
           <div id="encounter-crest" class="crest" aria-hidden="true"></div>
           <div class="encounter-text">
             <p class="encounter-head"><strong id="encounter-name">Aucune cible à portée</strong> <span id="encounter-role" class="encounter-role"></span></p>
-            <p id="encounter-line" class="encounter-line"></p>
+            <p id="encounter-desc" class="encounter-desc"></p>
+            <p id="encounter-line" class="encounter-line" aria-live="polite"></p>
+            <p id="encounter-quest" class="encounter-quest"></p>
             <div id="status-slot" class="status-slot"></div>
           </div>
           <div class="encounter-actions">
             <button id="accept" type="button" class="btn btn-primary"><svg class="icon"><use href="#i-quill"/></svg>Accepter la quête</button>
+            <button id="greet" type="button" class="btn" hidden><svg class="icon"><use href="#i-hand"/></svg>Saluer</button>
             <button id="talk" type="button" class="btn btn-primary"><svg class="icon"><use href="#i-chat"/></svg>Parler</button>
             <button id="interact" type="button" class="btn btn-primary" disabled>Interagir</button>
             <p id="action-hint" class="action-hint"></p>

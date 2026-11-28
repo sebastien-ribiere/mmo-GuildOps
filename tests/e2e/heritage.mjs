@@ -75,7 +75,7 @@ for (const renderer of ['3d', '2d']) {
       await page.waitForFunction(() => window.__guildopsRender.stats().models !== 'pending');
       const stats = await page.evaluate(() => window.__guildopsRender.stats());
       assert.equal(stats.models, 'loaded');
-      assert.equal(stats.residents, 3);   // Gérard est sur le plateau (docs/18)
+      assert.equal(stats.residents, 10);   // dix habitants sur la carte ; Gérard (cible) et Prudence à part
     }
     await page.screenshot({ path: out + '/' + renderer + '-village.png' });
     await quest(page);   // les fenêtres fermées ne gênent ni le clavier ni les boutons
