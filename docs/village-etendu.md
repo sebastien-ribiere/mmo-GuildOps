@@ -1,6 +1,6 @@
 # Village étendu : carte 20×20, atelier de maintenance, rencontres avec les douze membres
 
-Statut : proposition à relire (P2, non bloquant ; docs/12 « TP first » prévaut). Branche `feat/village-etendu`, partie de `feat/ihm-refonte-rpg` (`1e648c4`). Sources de conception : dépôt formateur `docs/10`, `docs/17`, `docs/19`, `docs/21` et `docs/personnages/*.md` (origin/main `f4a5bf7`).
+Statut : **validé par le formateur le 28/11/2026** — nouvelle carte, nouvelle IHM et interactions avec les personnages (P2, non bloquant ; docs/12 « TP first » prévaut). Branche `feat/village-etendu`, partie de `feat/ihm-refonte-rpg` (`1e648c4`). Sources de conception : dépôt formateur `docs/10`, `docs/17`, `docs/19`, `docs/21` et `docs/personnages/*.md` (origin/main `f4a5bf7`).
 
 ## Constat avant modification
 - Le plateau faisait 9×9. Seuls Prudence (maître de guilde, case 4,4) et Gérard (cible du golem, case 1,6) étaient atteignables.
@@ -71,7 +71,10 @@ Ces actions passent par la carte de rencontre existante (blason, nom, rôle, ré
 - Rendu 3D nominal : médiane de 1,1 ms par frame (inchangée), 221 appels de dessin contre 129 auparavant.
 - Captures : `docs/preuves-village/`.
 
+## Validation humaine (28/11/2026)
+Le formateur valide la carte 20×20 (dont l'atelier de maintenance), l'IHM (écran titre et interface de jeu, `feat/ihm-refonte-rpg`) et les interactions avec les personnages (Saluer, Parler, dialogues de quête).
+
 ## Reste à faire
-- Revue humaine des douze salutations et du choix du bâtiment.
-- Playtest réel (durée des trajets, lisibilité sur écran de classe), puis report du changement `world.size` dans le contrat formateur.
+- Playtest en conditions de classe (durée des trajets, lisibilité sur vidéoprojecteur).
+- Report du changement `world.size` (9 → 20) dans le contrat formateur : docs/18 mentionne encore « la grille 9x9 ».
 - Tests PostgreSQL unitaires (`TEST_DATABASE_URL`) : non rejoués, car aucune donnée persistée n'a changé.
