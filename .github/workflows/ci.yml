@@ -29,7 +29,7 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: node --check public/app.js
+      - run: for f in public/app.js public/render/*.js; do node --check "$f"; done
   compose:
     runs-on: ubuntu-latest
     env:

@@ -1,5 +1,6 @@
 // Parcours navigateur réel : création → quête → récompense → inventaire → reconnexion.
-// Usage : E2E_URL=http://127.0.0.1:8080 node tests/e2e/browser.mjs [--compose]
+// Usage : E2E_URL=http://127.0.0.1:8080 [E2E_RENDERER=3d|2d] node tests/e2e/browser.mjs [--compose]
+// E2E_RENDERER (défaut 3d) : rejoue le même parcours avec le renderer demandé (?renderer=…).
 // --compose : recrée le conteneur API et vérifie aussi le symptôme visible d'une panne d'API.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -8,8 +9,10 @@ import { chromium } from 'playwright-core';
 
 const base = process.env.E2E_URL || 'http://127.0.0.1:8080';
 const compose = process.argv.includes('--compose');
+const renderer = process.env.E2E_RENDERER || '3d';
+if (!['2d', '3d'].includes(renderer)) throw Error('E2E_RENDERER doit valoir 2d ou 3d');
 const dc = (...a) => execFileSync('docker', ['compose', ...a], { stdio: 'inherit' });
-const shots = 'artifacts/e2e';
+const shots = 'artifacts/e2e/' + renderer;
 mkdirSync(shots, { recursive: true });
 
 async function ready() {
@@ -29,7 +32,8 @@ try {
   const step = async (n, fn) => { await fn(); console.log('ok  ' + n); };
 
   await step('création du joueur', async () => {
-    await page.goto(base);
+    await page.goto(base + '/?renderer=' + renderer);
+    await page.waitForFunction(r => document.body.dataset.renderer === r, renderer);
     await page.fill('#name', 'Navigateur ' + Date.now());
     await page.click('#join button');
     await page.locator('#play').waitFor({ state: 'visible' });
@@ -85,6 +89,7 @@ try {
       await page.screenshot({ path: shots + '/5-apres-recreation-api.png', fullPage: true });
     });
   }
+  assert.equal(await page.evaluate(() => document.body.dataset.renderer), renderer, 'pas de bascule de renderer inattendue');
   assert.deepEqual(errors, [], 'erreurs JS non interceptées');
-  console.log('PASS: parcours navigateur' + (compose ? ' + panne/reprise API' : ''));
+  console.log('PASS: parcours navigateur [' + renderer + ']' + (compose ? ' + panne/reprise API' : ''));
 } finally { await browser.close(); }
