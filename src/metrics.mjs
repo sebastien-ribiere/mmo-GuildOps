@@ -2,9 +2,12 @@
 // Comptes depuis le démarrage du processus : remis à zéro à chaque redémarrage de l'API,
 // et propres à chaque réplique. Ce sont des données brutes ; le SLI se définit au TP07.
 const BUCKETS = [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5];
+import { QUESTS } from './quests.mjs';
 // Routes connues : l'étiquette reste bornée (pas de chemin libre fourni par le client).
+// Une route d'acceptation par quête DÉFINIE dans src/quests.mjs (ensemble fini, connu au démarrage).
 const ROUTES = new Set(['/healthz', '/readyz', '/metrics', '/api/world', '/api/players', '/api/players/me',
-  '/api/inventory', '/api/quests', '/api/quests/welcome/accept', '/api/interactions']);
+  '/api/inventory', '/api/quests', '/api/quests/welcome/accept', '/api/interactions',
+  ...QUESTS.map(q => `/api/quests/${q.id}/accept`)]);
 
 export function createMetrics(now = () => performance.now()) {
   const started = Date.now() / 1000;

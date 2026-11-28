@@ -4,7 +4,7 @@
 // modèles ne sont pas chargés, et définitivement si le chargement échoue : le jeu ne dépend pas des GLB.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { PATH_TILES, RESIDENTS, toScene } from './scene-model.js';
+import { PATH_TILES, PLACE_TUNICS, RESIDENTS, toScene } from './scene-model.js';
 
 const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb' };
 // Maître de guilde : même modèle que l'aventurier, palette recolorée (case de palette -> couleur).
@@ -21,7 +21,8 @@ const palette = {
   background: '#273f42', grassA: '#63865a', grassB: '#577b50', soil: '#4a3b2c', path: '#b99c66',
   player: '#527bc0', npc: '#b47745', npcHat: '#7a4a26', skin: '#e9c39a',
   wall: '#d9c49b', timber: '#6b4a2e', roof: '#8e3b2e', door: '#3a2a1e', banner: '#b47745',
-  trunk: '#6b4a2e', leaves: '#3f6b3a'
+  trunk: '#6b4a2e', leaves: '#3f6b3a',
+  stone: '#7d7a72', stoneLight: '#9a968c', eyeBroken: '#ff5a4a', eyeRepaired: '#7dff8a', marker: '#ffd34d'
 };
 
 export function createRenderer3D(canvas, { onContextLost } = {}) {
@@ -56,6 +57,8 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
   scene.add(sun, sun.target);
 
   let size = 0, bounds = null, actors = null, residents = [], frame = null, lastRenderMs = 0, renders = 0, lost = false;
+  const places = new Map();                  // cibles de quête (docs/18), créées à la première frame qui les décrit
+  let variantOf = null;                      // fabrique de variantes du modèle aventurier, une fois chargé
 
   function label(text) {
     const c = document.createElement('canvas');
@@ -139,7 +142,9 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
         });
         return v;
       };
+      variantOf = variant;
       swapBody(actors.player, prepare(adventurer.scene));
+      for (const [id, a] of places) if (a.kind === 'npc') swapBody(a, variant(tuniqueSwatches(id)));
       swapBody(actors.npc, variant(MASTER_SWATCHES));
       for (const r of residents) swapBody(r, variant({ 4: r.tunic[0], 5: r.tunic[1], 6: r.tunic[2] }));
       // Caisses de décor devant la guilde, hors des cases jouables (aucune collision).
@@ -154,6 +159,57 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       console.warn('Modèles 3D indisponibles, primitives conservées :', error?.message || error);
     }
     draw();
+  }
+
+  const tuniqueSwatches = id => { const t = PLACE_TUNICS[id] || ['#8a6a4a', '#6e5438', '#523e29']; return { 4: t[0], 5: t[1], 6: t[2] }; };
+
+  // Golem provisoire en primitives (aucun asset externe) : penché et œil rouge tant qu'il est en
+  // panne, droit et œil vert une fois réparé — état du joueur courant uniquement.
+  function golem() {
+    const g = new THREE.Group();
+    const body = new THREE.Group();
+    body.add(mesh(new THREE.BoxGeometry(0.62, 0.7, 0.44), palette.stone, { y: 0.55 }));
+    body.add(mesh(new THREE.BoxGeometry(0.4, 0.32, 0.36), palette.stoneLight, { y: 1.08 }));
+    for (const side of [-1, 1]) {
+      body.add(mesh(new THREE.BoxGeometry(0.16, 0.56, 0.18), palette.stoneLight, { x: side * 0.42, y: 0.5 }));
+      body.add(mesh(new THREE.BoxGeometry(0.2, 0.22, 0.24), palette.stone, { x: side * 0.17, y: 0.11 }));
+    }
+    const eye = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.07, 0.05),
+      new THREE.MeshStandardMaterial({ color: palette.eyeBroken, emissive: palette.eyeBroken, emissiveIntensity: 1.2 }));
+    eye.position.set(0, 1.11, 0.19);
+    body.add(eye);
+    body.rotation.y = FACE_CAMERA;
+    g.add(body);
+    scene.add(g);
+    return { group: g, body, eye, label: null };
+  }
+  function placeActor(p) {
+    const a = p.kind === 'golem' ? golem() : character(PLACE_TUNICS[p.id]?.[0] || palette.npc);
+    a.kind = p.kind;
+    // Repère au sol (anneau) : ne flotte pas devant les habitants situés derrière la cible.
+    const marker = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.47, 32).rotateX(-Math.PI / 2),
+      new THREE.MeshStandardMaterial({ color: palette.marker, emissive: palette.marker, emissiveIntensity: 0.7, side: THREE.DoubleSide }));
+    marker.position.y = 0.04;
+    marker.scale.setScalar(p.kind === 'golem' ? 1 : 1 / 1.25);   // le groupe personnage est à l'échelle 1,25
+    marker.visible = false;
+    a.group.add(marker);
+    a.marker = marker;
+    const at = toScene(p.x, p.y);
+    a.group.position.set(at.x, 0, at.z);
+    if (p.kind === 'npc' && variantOf) swapBody(a, variantOf(tuniqueSwatches(p.id)));
+    places.set(p.id, a);
+    return a;
+  }
+  function updatePlace(p) {
+    const a = places.get(p.id) || placeActor(p);
+    a.marker.visible = p.marker;
+    if (a.kind === 'golem') {
+      const color = p.repaired ? palette.eyeRepaired : palette.eyeBroken;
+      a.eye.material.color.set(color); a.eye.material.emissive.set(color);
+      a.body.rotation.z = p.repaired ? 0 : 0.22;
+      a.repaired = p.repaired;
+    }
+    setLabel(a, (p.marker ? '! ' : '') + (p.repaired ? p.label + ' (réparé)' : p.label), a.kind === 'golem' ? 1.75 : 1.7);
   }
 
   function setLabel(actor, text, height) {
@@ -277,10 +333,12 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
         g.userData.placed = true;
         setLabel(actors[key], next[key].label, height);
       }
+      for (const p of next.places || []) updatePlace(p);
       draw();
     },
     resize,
-    stats: () => ({ lastRenderMs, renders, models, residents: residents.length, dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+    stats: () => ({ lastRenderMs, renders, models, residents: residents.length,
+      places: [...places].map(([id, a]) => ({ id, marker: a.marker.visible, repaired: Boolean(a.repaired) })), dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     destroy() {
       destroyed = true;
       observer.disconnect();

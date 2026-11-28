@@ -33,6 +33,8 @@ test('héritage : 20 contrats en lecture seule, sans règle chiffrée ni quête 
 
 test('héritage : habitants décoratifs connus, hors plateau, loin du PNJ et de l’apparition', () => {
   const ids = new Set(HEROES.map(h => h.id));
+  assert.deepEqual(RESIDENTS.map(r => r.id), ['jean-michel-sre', 'zelie-cloudops', 'gaston-finops'], 'Gérard est passé sur le plateau (docs/18)');
+  assert.ok(world.places.some(p => p.id === 'gerard-dev' && ids.has(p.id)));
   for (const r of RESIDENTS) {
     assert.ok(ids.has(r.id), r.id);
     const inside = r.x > -0.5 && r.y > -0.5 && r.x < world.size - 0.5 && r.y < world.size - 0.5;
@@ -41,7 +43,7 @@ test('héritage : habitants décoratifs connus, hors plateau, loin du PNJ et de 
   }
 });
 
-test('HTTP : modules narratifs servis en liste blanche, API de quête inchangée', async t => {
+test('HTTP : modules narratifs servis en liste blanche, welcome inchangé, seul le golem exposé en plus', async t => {
   const server = makeServer(); server.listen(0, '127.0.0.1'); await once(server, 'listening');
   t.after(() => new Promise(resolve => server.close(resolve)));
   const base = 'http://127.0.0.1:' + server.address().port;
@@ -53,5 +55,6 @@ test('HTTP : modules narratifs servis en liste blanche, API de quête inchangée
   for (const path of ['/lore/', '/lore/../src/domain.mjs', '/lore/heritage.json']) assert.equal((await fetch(base + path)).status, 404, path);
   const created = await (await fetch(base + '/api/players', { method: 'POST', body: JSON.stringify({ name: 'Archiviste' }) })).json();
   const quests = await (await fetch(base + '/api/quests', { headers: { Authorization: 'Bearer ' + created.token } })).json();
-  assert.deepEqual(quests.map(q => q.id), ['welcome'], 'aucun contrat historique exposé par l’API');
+  assert.deepEqual(quests.map(q => q.id), ['welcome', 'golem-de-maintenance'], 'seul le contrat implémenté est exposé (docs/18)');
+  assert.ok(CONTRACTS.some(c => c.id === quests[1].id && c.title === quests[1].title && c.description === quests[1].description), 'titre et description d’origine');
 });

@@ -37,7 +37,7 @@ E2E_URL=http://127.0.0.1:8080 node tests/e2e/browser.mjs --compose   # + panne e
 Parcours : création, déplacement clavier, quête, récompense, anti-doublon, rechargement. L'option `--compose` arrête puis recrée le conteneur `app` : ne l'utiliser que sur une pile de labo. Captures dans `artifacts/e2e/` (ignoré par git) ; exemples archivés dans `docs/preuves-e2e/`.
 
 ## Jeu de données de démo et reset (P0-04)
-Trois joueurs fictifs déterministes (identifiants et dates fixes) : `demo-token-nouveau` (quête disponible), `demo-token-quete` (quête active), `demo-token-termine` (quête terminée, badge). Ces jetons sont publics et valables en laboratoire uniquement.
+Cinq joueurs fictifs déterministes (identifiants et dates fixes) : `demo-token-nouveau` (quête disponible), `demo-token-quete` (quête active), `demo-token-termine` (quête terminée, badge) — inchangés — puis, pour la quête du golem, `demo-token-golem` (contrat en cours, pièce en poche, réparation à faire) et `demo-token-golem-repare` (contrat terminé, insigne). Ces jetons sont publics et valables en laboratoire uniquement.
 ```sh
 docker compose exec app node src/seed.mjs --yes     # pile Compose
 DATABASE_URL=... npm run reset                      # base locale
@@ -87,7 +87,7 @@ diff integrity-source.txt integrity-restore.txt
 # 5. Nettoyage de la pile isolée UNIQUEMENT (son propre volume)
 docker compose -p guildops-restore --env-file restore.env down -v
 ```
-`scripts/integrity.sql` relève comptes, répartition des quêtes, totaux d'inventaire par objet et une empreinte MD5 des lignes triées, dans une seule transaction en lecture seule. Une empreinte égale montre que les données sont identiques ; une empreinte différente ne dit pas quelle ligne diffère. Le choix des critères go/no-go, de la fenêtre de coupure et du retour arrière reste le travail du TP11. Ne jamais lancer `down -v` sans `-p` explicite : sans lui, c'est le volume de la pile d'origine qui est supprimé.
+`scripts/integrity.sql` relève comptes, répartition des quêtes (welcome et quêtes à étapes, par statut et étape), totaux d'inventaire par objet, versions de schéma appliquées et une empreinte MD5 des lignes triées, dans une seule transaction en lecture seule. Une empreinte égale montre que les données sont identiques ; une empreinte différente ne dit pas quelle ligne diffère. Le choix des critères go/no-go, de la fenêtre de coupure et du retour arrière reste le travail du TP11. Ne jamais lancer `down -v` sans `-p` explicite : sans lui, c'est le volume de la pile d'origine qui est supprimé.
 
 ## Repli local du TP08 : hébergeur simulé
 Quand le cloud autorisé n'est pas disponible : frontal HTTPS seul publié, API non publiée, base sur réseau interne sans sortie, conteneurs en lecture seule et sous quotas, procédure de destruction vérifiée. Ce n'est pas un cloud ; ses limites sont listées dans [deploy/hebergeur-local/README.md](deploy/hebergeur-local/README.md).
@@ -108,9 +108,20 @@ Registre des 12 personnages et tableau des contrats (welcome jouable + 20 missio
 E2E_URL=http://127.0.0.1:8080 node tests/e2e/heritage.mjs
 ```
 
+## Quête jouable « Golem de maintenance » (docs/18 formateur, tranche 1)
+Après la quête d'accueil : accepter le contrat au tableau des contrats (ou dans le journal), inspecter le golem de la mairie, demander une pièce à Gérard Dev, revenir réparer le golem, recevoir l'insigne de maintenance. Le journal affiche l'objectif courant et l'étape réelle ; un repère (« ! » et anneau en 3D) désigne la cible. Les 19 autres contrats historiques restent « À venir ».
+- Définitions pilotées par les données : `src/quests.mjs` (étapes ordonnées, actions `inspect`/`talk`/`use`, effets `consume`/`grant`), servies au client par `/api/world` et `/api/quests` : pas de copie côté client.
+- API additive : `POST /api/quests/golem-de-maintenance/accept`, étapes par `POST /api/interactions` (`{action, target}`) ; un refus (hors ordre, mauvaise cible, objet manquant, déjà fait) répond 409 sans aucune écriture. Les routes, champs et réponses welcome sont inchangés.
+- Stockage : migration additive `002_quest_progress.sql` (une ligne par joueur et quête acceptée), versions notées dans `schema_migrations` ; une base existante est mise à niveau au démarrage sans perte.
+- La proximité reste calculée par le client (convention du labo, pas une preuve de présence) ; le serveur valide session, prérequis, ordre, cible, inventaire et récompense.
+```sh
+E2E_URL=http://127.0.0.1:8080 node tests/e2e/golem.mjs [--compose]   # 3D, 2D, sans GLB, sans WebGL (+ panne d'API)
+```
+Détails et preuves : [docs/quetes-jouables.md](docs/quetes-jouables.md).
+
 ## Organisation
-src/domain.mjs : transitions métier partagées ; src/metrics.mjs : compteurs HTTP ; src/postgres.mjs : stockage transactionnel ; src/seed.mjs : jeu de démo et reset ; src/server.mjs : adaptateur HTTP ; migrations/ : schéma ; public/ : rendu Canvas provisoire.
-Les jetons sont stockés sous forme de hash ; les actions sont sérialisées par verrou joueur et les résultats idempotents enregistrés dans la même transaction. Le schéma initial ne gère qu'une quête ; il évoluera avec la prochaine tranche de gameplay.
+src/domain.mjs : transitions métier partagées ; src/quests.mjs : définitions des quêtes à étapes ; src/metrics.mjs : compteurs HTTP ; src/postgres.mjs : stockage transactionnel ; src/seed.mjs : jeu de démo et reset ; src/server.mjs : adaptateur HTTP ; migrations/ : schéma ; public/ : rendu Canvas provisoire.
+Les jetons sont stockés sous forme de hash ; les actions sont sérialisées par verrou joueur et les résultats idempotents enregistrés dans la même transaction. La quête d'accueil reste dans players.quest ; les quêtes à étapes ont leur table (quest_progress).
 
 ## Limites
-Une quête seulement, position non contrôlée serveur, pas de multijoueur temps réel, pas d'authentification production, sauvegarde logique à la demande seulement (pas de sauvegarde planifiée ni de PITR : le RPO est l’intervalle entre deux dumps), test navigateur non branché sur la CI ; métriques minimales en mémoire du processus (pas de collecteur ni de tableau de bord fournis). Dépendances verrouillées par package-lock.json (npm ci). Images Docker par tags, digests à figer avant diffusion. La disponibilité ne peut pas être déduite de la présence des healthchecks. Litmus et chaos avancé facultatifs (P3).
+Deux quêtes jouables seulement (accueil, golem), position et proximité non contrôlées serveur, pas de multijoueur temps réel, pas d'authentification production, sauvegarde logique à la demande seulement (pas de sauvegarde planifiée ni de PITR : le RPO est l’intervalle entre deux dumps), test navigateur non branché sur la CI ; métriques minimales en mémoire du processus (pas de collecteur ni de tableau de bord fournis). Dépendances verrouillées par package-lock.json (npm ci). Images Docker par tags, digests à figer avant diffusion. La disponibilité ne peut pas être déduite de la présence des healthchecks. Litmus et chaos avancé facultatifs (P3).

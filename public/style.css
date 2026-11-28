@@ -14,3 +14,5 @@
 .lore-contracts td span{color:#c9bc9c}.lore-status{white-space:nowrap}.lore-playable{color:#9fd88b;font-weight:600}
 .lore-unavailable{opacity:.72}.lore-unavailable .lore-status{color:#c9a46a}
 @media(max-width:700px){.lore-status{white-space:normal}}
+.mission{margin:4px 0 8px;padding:6px 8px;border-left:3px solid #9fd88b;background:#22343b;font-size:.92rem}.mission p{margin:2px 0}.mission-progress{color:#d8ae65;font-size:.85rem}.mission-locked{border-left-color:#977346;opacity:.8}.mission-complete{border-left-color:#d8ae65}
+.lore-contracts td button{margin:6px 0 0}
