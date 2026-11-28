@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { createGame, GameError, world } from './domain.mjs';
 import { createPostgresGame } from './postgres.mjs';
+import { createMetrics } from './metrics.mjs';
 
 const root = new URL('../public/', import.meta.url);
 // Three.js est servi depuis node_modules (version figée par package-lock.json) : aucun CDN.
@@ -31,8 +32,8 @@ async function body(req) {
   try { const value = JSON.parse(Buffer.concat(chunks).toString()); if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error(); return value; }
   catch { throw new GameError(400, 'JSON invalide'); }
 }
-export function makeServer(game = createGame()) {
-  return createServer(async (req, res) => {
+export function makeServer(game = createGame(), metrics = createMetrics()) {
+  return createServer(metrics.wrap(async (req, res) => {
     try {
       const path = new URL(req.url, 'http://localhost').pathname;
       const method = req.method;
@@ -42,6 +43,12 @@ export function makeServer(game = createGame()) {
         let ready = false;
         try { ready = await game.ready(); } catch {}
         return json(res, ready ? 200 : 503, { status: ready ? 'ok' : 'unavailable', storage: game.storage });
+      }
+      if (method === 'GET' && path === '/metrics') {
+        let ready = false;
+        try { ready = await game.ready(); } catch {}
+        res.writeHead(200, { 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8', 'Cache-Control': 'no-store' });
+        return res.end(metrics.render({ ready, storage: game.storage }));
       }
       if (method === 'GET' && path === '/api/world') return json(res, 200, world);
       if (method === 'POST' && path === '/api/players') return json(res, 201, await game.create((await body(req)).name));
@@ -64,7 +71,7 @@ export function makeServer(game = createGame()) {
       if (!res.headersSent) json(res, error.status || 500, { error: error.status ? error.message : 'Erreur serveur' });
       if (!error.status) console.error('Request failed:', error.code || error.name);
     }
-  });
+  }));
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (!process.env.DATABASE_URL && process.env.GUILDOPS_VOLATILE !== '1') {
