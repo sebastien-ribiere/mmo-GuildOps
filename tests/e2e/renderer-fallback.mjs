@@ -62,13 +62,17 @@ async function painted(page) {
 
 await session('3d-nominal', {}, async page => {
   const foreign = [], bytes = {};
-  page.on('request', r => { if (!r.url().startsWith(base)) foreign.push(r.url()); });
+  // blob: de même origine = textures embarquées des GLB décodées en mémoire, pas un appel réseau.
+  const origin = new URL(base).origin;
+  page.on('request', r => { const u = r.url(); if (!u.startsWith(origin) && !u.startsWith('blob:' + origin + '/')) foreign.push(u); });
   page.on('response', async r => { try { bytes[new URL(r.url()).pathname] = (await r.body()).length; } catch {} });
   const mountMs = await join(page);
   assert.deepEqual(foreign, [], 'aucune requête hors origine (pas de CDN)');
   assert.equal(await kind(page), '3d');
   assert.equal(await note(page), '');
   assert.ok(await painted(page), 'scène 3D non vide');
+  await page.waitForFunction(() => window.__guildopsRender.stats().models !== 'pending');
+  assert.equal(await page.evaluate(() => window.__guildopsRender.stats().models), 'loaded', 'modèles GLB chargés');
   await page.screenshot({ path: out + '/3d-1366x768-arrivee.png' });
   const gpu = await page.evaluate(() => {
     const gl = document.createElement('canvas').getContext('webgl2');
@@ -130,6 +134,18 @@ await fallback('fallback-webgl-refuse', {
 }, 'WebGL non disponible');
 await fallback('fallback-webgl-desactive-navigateur', { args: ['--disable-webgl', '--disable-3d-apis'] }, 'WebGL non disponible');
 await fallback('fallback-module-three-injoignable', { route: ['**/vendor/three/**', r => r.abort()] }, 'module 3D non chargé');
+
+// Modèles GLB injoignables : on reste en 3D avec les primitives, sans erreur JS, quête complète.
+await session('3d-modeles-injoignables', { route: ['**/models/**', r => r.abort()] }, async page => {
+  await join(page);
+  assert.equal(await kind(page), '3d');
+  await page.waitForFunction(() => window.__guildopsRender.stats().models !== 'pending');
+  assert.equal(await page.evaluate(() => window.__guildopsRender.stats().models), 'failed');
+  assert.equal(await note(page), '');
+  assert.ok(await painted(page), 'scène 3D non vide');
+  await quest(page);
+  await page.screenshot({ path: out + '/3d-modeles-injoignables.png' });
+});
 
 await session('fallback-perte-contexte-en-jeu', {}, async page => {
   await join(page);
