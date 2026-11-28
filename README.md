@@ -41,7 +41,7 @@ Village étendu (atelier, douze membres, Saluer / Parler, au clavier depuis l'ap
 Captures d'IHM et contrôles de mise en page (débordement, texte rogné, contrôle couvert, clavier, ressources tierces) : `E2E_URL=http://127.0.0.1:8080 node tests/e2e/ihm-captures.mjs artifacts/ihm` ; preuves archivées dans `docs/preuves-ihm/`.
 
 ## Jeu de données de démo et reset (P0-04)
-Cinq joueurs fictifs déterministes (identifiants et dates fixes) : `demo-token-nouveau` (quête disponible), `demo-token-quete` (quête active), `demo-token-termine` (quête terminée, badge) — inchangés — puis, pour la quête du golem, `demo-token-golem` (contrat en cours, pièce en poche, réparation à faire) et `demo-token-golem-repare` (contrat terminé, insigne). Ces jetons sont publics et valables en laboratoire uniquement.
+Sept joueurs fictifs déterministes (identifiants et dates fixes) : `demo-token-nouveau` (quête disponible), `demo-token-quete` (quête active), `demo-token-termine` (quête terminée, badge) — inchangés — puis, pour la quête du golem, `demo-token-golem` (contrat en cours, pièce en poche, réparation à faire) et `demo-token-golem-repare` (contrat terminé, insigne), puis, pour « Le chapeau du maire », `demo-token-chapeau` (chapeau en poche, à remettre au maire) et `demo-token-chapeau-rendu` (contrat terminé, insigne du chapelier). Ces jetons sont publics et valables en laboratoire uniquement.
 ```sh
 docker compose exec app node src/seed.mjs --yes     # pile Compose
 DATABASE_URL=... npm run reset                      # base locale
@@ -113,7 +113,7 @@ E2E_URL=http://127.0.0.1:8080 node tests/e2e/heritage.mjs
 ```
 
 ## Quête jouable « Golem de maintenance » (docs/18 formateur, tranche 1)
-Après la quête d'accueil : accepter le contrat au tableau des contrats (ou dans le journal), inspecter le golem de la mairie, demander une pièce à Gérard Dev, revenir réparer le golem, recevoir l'insigne de maintenance. Le journal affiche l'objectif courant et l'étape réelle ; un repère (« ! » et anneau en 3D) désigne la cible. Les 19 autres contrats historiques restent « À venir ».
+Après la quête d'accueil : accepter le contrat au tableau des contrats (ou dans le journal), inspecter le golem de la mairie, demander une pièce à Gérard Dev, revenir réparer le golem, recevoir l'insigne de maintenance. Le journal affiche l'objectif courant et l'étape réelle ; un repère (« ! » et anneau en 3D) désigne la cible. Les autres contrats historiques non implémentés restent « À venir ».
 - Définitions pilotées par les données : `src/quests.mjs` (étapes ordonnées, actions `inspect`/`talk`/`use`, effets `consume`/`grant`), servies au client par `/api/world` et `/api/quests` : pas de copie côté client.
 - API additive : `POST /api/quests/golem-de-maintenance/accept`, étapes par `POST /api/interactions` (`{action, target}`) ; un refus (hors ordre, mauvaise cible, objet manquant, déjà fait) répond 409 sans aucune écriture. Les routes, champs et réponses welcome sont inchangés.
 - Stockage : migration additive `002_quest_progress.sql` (une ligne par joueur et quête acceptée), versions notées dans `schema_migrations` ; une base existante est mise à niveau au démarrage sans perte.
@@ -123,9 +123,16 @@ E2E_URL=http://127.0.0.1:8080 node tests/e2e/golem.mjs [--compose]   # 3D, 2D, s
 ```
 Détails et preuves : [docs/quetes-jouables.md](docs/quetes-jouables.md).
 
+## Quête jouable « Le chapeau du maire » (fiche formateur docs/quetes/chapeau-du-maire.md)
+Après l'accueil, sans autre prérequis : accepter le contrat, interroger Alice UX sur la place du tournoi, repérer puis décrocher le chapeau dans l'arbre au nord du village (depuis le sol), le remettre au maire, recevoir l'insigne du chapelier. Le chapeau disparaît de l'arbre, puis réapparaît sur la tête du maire, **pour ce joueur seulement**. Même moteur, mêmes routes et même table que le golem : aucun nouveau type d'action, aucune migration. 18 contrats historiques restent « À venir ».
+```sh
+E2E_URL=http://127.0.0.1:8080 node tests/e2e/chapeau.mjs [--compose]   # 3D, 2D, sans GLB, sans WebGL (+ panne d'API)
+```
+Détails, choix et preuves : [docs/quete-chapeau-du-maire.md](docs/quete-chapeau-du-maire.md).
+
 ## Organisation
 src/domain.mjs : transitions métier partagées ; src/quests.mjs : définitions des quêtes à étapes ; src/metrics.mjs : compteurs HTTP ; src/postgres.mjs : stockage transactionnel ; src/seed.mjs : jeu de démo et reset ; src/server.mjs : adaptateur HTTP ; migrations/ : schéma ; public/ : rendu Canvas provisoire.
 Les jetons sont stockés sous forme de hash ; les actions sont sérialisées par verrou joueur et les résultats idempotents enregistrés dans la même transaction. La quête d'accueil reste dans players.quest ; les quêtes à étapes ont leur table (quest_progress).
 
 ## Limites
-Deux quêtes jouables seulement (accueil, golem), position et proximité non contrôlées serveur, pas de multijoueur temps réel, pas d'authentification production, sauvegarde logique à la demande seulement (pas de sauvegarde planifiée ni de PITR : le RPO est l’intervalle entre deux dumps), test navigateur non branché sur la CI ; métriques minimales en mémoire du processus (pas de collecteur ni de tableau de bord fournis). Dépendances verrouillées par package-lock.json (npm ci). Images Docker par tags, digests à figer avant diffusion. La disponibilité ne peut pas être déduite de la présence des healthchecks. Litmus et chaos avancé facultatifs (P3).
+Trois quêtes jouables seulement (accueil, golem, chapeau du maire), position et proximité non contrôlées serveur, pas de multijoueur temps réel, pas d'authentification production, sauvegarde logique à la demande seulement (pas de sauvegarde planifiée ni de PITR : le RPO est l’intervalle entre deux dumps), test navigateur non branché sur la CI ; métriques minimales en mémoire du processus (pas de collecteur ni de tableau de bord fournis). Dépendances verrouillées par package-lock.json (npm ci). Images Docker par tags, digests à figer avant diffusion. La disponibilité ne peut pas être déduite de la présence des healthchecks. Litmus et chaos avancé facultatifs (P3).

@@ -22,7 +22,17 @@ export { RESIDENTS };
 export const PATH_TILES = tilesOf('=');
 
 // Apparence des cibles de quête (rendu seulement ; positions et sens viennent du serveur).
-export const PLACE_TUNICS = Object.freeze({ 'gerard-dev': Object.freeze(['#A4473A', '#80372D', '#5C2820']) });
+// Alice : tunique d'habitante inchangée (bleu pétrole, fiche) ; le maire : variante bleu nuit (PNJ secondaire).
+export const PLACE_TUNICS = Object.freeze({
+  'gerard-dev': Object.freeze(['#A4473A', '#80372D', '#5C2820']),
+  'alice-ux': Object.freeze(['#5FA3A8', '#4A8287', '#376165']),
+  maire: Object.freeze(['#3E4A6B', '#2F3953', '#20283B'])
+});
+// Apparence personnelle (`doneAt` des cibles) : vraie quand CE joueur a atteint l'étape indiquée ou fini.
+export function reached(player, at) {
+  const s = player.quests?.[at.quest];
+  return s?.status === 'complete' || (s?.status === 'active' && s.step >= at.step);
+}
 
 // Cibles de l'étape courante des quêtes actives du joueur (repère « ! » au-dessus).
 export function currentTargets(world, player) {
@@ -44,7 +54,9 @@ export function frameFrom(world, pos, player) {
     places: (world.places || []).map(p => ({
       id: p.id, kind: p.kind, x: p.x, y: p.y, label: p.label || p.name,
       marker: targets.has(p.id),
-      repaired: Boolean(p.repairedBy && player.quests?.[p.repairedBy]?.status === 'complete')
+      repaired: Boolean(p.repairedBy && player.quests?.[p.repairedBy]?.status === 'complete'),
+      // Chapeau décroché (arbre) ou rendu (maire) pour ce joueur seulement ; absent des autres cibles.
+      ...(p.doneAt ? { done: reached(player, p.doneAt) } : {})
     }))
   };
 }

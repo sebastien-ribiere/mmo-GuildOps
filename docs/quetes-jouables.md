@@ -1,5 +1,7 @@
 # Quêtes jouables — tranche 1 : « Golem de maintenance »
 
+> Suite : « Le chapeau du maire », même moteur, voir [quete-chapeau-du-maire.md](quete-chapeau-du-maire.md). Le tableau compte désormais 18 contrats « À venir ».
+
 Contrat : dépôt formateur, `docs/18-quetes-jouables-v01.md` (branche `docs/quetes-jouables-v01`, commit `973d955`). P2, non bloquant ; docs/12 (TP first) prévaut. Les autres missions (Médor, Wi-Fi du dragon…) ne sont **pas** développées.
 
 **Point de reprise :** tag `tp-socle-qualifie-2026-11-28` sur `main` à `5366851` (socle qualifié, `docs/validation-socle.md`). Pour revenir à la baseline TP : `git checkout tp-socle-qualifie-2026-11-28`. Retour arrière vérifié : l'image de la baseline démarre saine sur un volume migré, sert les sessions existantes (la table ajoutée est ignorée ; une `piece-golem` en cours reste visible dans l'inventaire) et son reset vide aussi `quest_progress` par cascade.

@@ -1,6 +1,6 @@
 // Habillage narratif (docs/17 du dépôt formateur) dans un vrai navigateur, en 3D puis en 2D.
 // Usage : E2E_URL=http://127.0.0.1:8080 node tests/e2e/heritage.mjs
-// Vérifie : registre de 12 personnages, tableau de 21 contrats dont 19 non jouables sans bouton
+// Vérifie : registre de 12 personnages, tableau de 21 contrats dont 18 non jouables sans bouton
 // d'action, statut de welcome suivi, habitants décoratifs rendus, et parcours intact si le module
 // narratif est injoignable. Captures : artifacts/e2e/heritage/.
 import assert from 'node:assert/strict';
@@ -53,7 +53,7 @@ for (const renderer of ['3d', '2d']) {
     const board = page.locator('#lore-board');
     await board.waitFor({ state: 'visible' });
     assert.equal(await board.locator('[data-contract]').count(), 21);
-    assert.equal(await board.locator('.lore-unavailable').count(), 19);   // golem jouable (docs/18)
+    assert.equal(await board.locator('.lore-unavailable').count(), 18);   // golem (docs/18) et chapeau du maire jouables
     for (const s of await board.locator('.lore-unavailable .lore-status').allInnerTexts()) assert.equal(s, 'À venir — non jouable dans cette version');
     assert.equal(await board.locator('.contract-list button, .contract-list input, .contract-list a').count(), 0, 'aucune action sur les contrats');
     assert.equal(await welcomeStatus(page), 'Jouable — Disponible');
@@ -75,7 +75,7 @@ for (const renderer of ['3d', '2d']) {
       await page.waitForFunction(() => window.__guildopsRender.stats().models !== 'pending');
       const stats = await page.evaluate(() => window.__guildopsRender.stats());
       assert.equal(stats.models, 'loaded');
-      assert.equal(stats.residents, 10);   // dix habitants sur la carte ; Gérard (cible) et Prudence à part
+      assert.equal(stats.residents, 9);   // neuf habitants sur la carte ; Gérard et Alice (cibles) et Prudence à part
     }
     await page.screenshot({ path: out + '/' + renderer + '-village.png' });
     await quest(page);   // les fenêtres fermées ne gênent ni le clavier ni les boutons

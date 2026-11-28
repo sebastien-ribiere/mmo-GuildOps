@@ -1,5 +1,5 @@
 import { mountRenderer } from './render/mount.js';
-import { frameFrom, parseRendererPreference } from './render/scene-model.js';
+import { frameFrom, parseRendererPreference, reached } from './render/scene-model.js';
 import { BUILDINGS, RESIDENTS, SPOTS, isSolid } from './render/village-map.js';
 const $ = id => document.getElementById(id);
 let token = localStorage.getItem('guildops-token'), player, world, pos, busy = false, view = null;
@@ -68,7 +68,7 @@ const STATUS={locked:'Verrouillé',available:'Disponible',active:'En cours',comp
 const WELCOME={available:'Disponible',active:'En cours',complete:'Terminée'};
 // Nom affiché d'un objet : libellé serveur (world.items) ; le badge d'accueil n'y figure pas (contrat M1b).
 const LOCAL_ITEM_NAMES={'badge-guilde':'Badge de guilde'};
-const ITEM_ICONS={'badge-guilde':'i-crest','piece-golem':'i-gear','badge-maintenance':'i-medal'};
+const ITEM_ICONS={'badge-guilde':'i-crest','piece-golem':'i-gear','badge-maintenance':'i-medal','chapeau-maire':'i-hat','badge-chapelier':'i-medal'};
 const itemName = id => world?.items?.[id] || LOCAL_ITEM_NAMES[id] || id;
 const SVG='http://www.w3.org/2000/svg';
 function icon(name, cls='icon') {
@@ -182,7 +182,18 @@ function questLineFor(id) {
 }
 function talkLines(hero) {
   const done=Object.entries(hero.after||{}).filter(([q])=>player.quests?.[q]?.status==='complete').map(([,l])=>l);
-  return [...done, ...hero.talk];
+  const during=Object.entries(hero.during||{}).filter(([q])=>player.quests?.[q]?.status==='active').map(([,l])=>l);
+  return [...during, ...done, ...hero.talk];
+}
+// Cibles sans fiche de membre (golem, arbre, maire) : rôle et ligne de narration selon l'état réel du joueur.
+// Le maire est un PNJ secondaire (docs/19) : pas de biographie, pas de Saluer/Parler, seulement l'action de quête.
+function placeCard(place) {
+  const repaired=place.repairedBy && player.quests?.[place.repairedBy]?.status==='complete';
+  const done=place.doneAt && reached(player, place.doneAt);
+  if (place.kind==='golem') return { kind:'golem', iconName:'i-gear', role:repaired?'Réparé':'En panne', line:repaired?'Il range enfin autre chose.':'Il boucle sur la même tâche depuis mardi.' };
+  if (place.kind==='tree') return { kind:'golem', iconName:'i-hat', role:done?'Sans chapeau':'Un chapeau dans les branches', line:done?'Plus rien dans les branches : le chapeau a été décroché.':'Un chapeau pend à une branche basse, à portée de main.' };
+  if (place.id==='maire') return { kind:'hero', role:'Maire du village', line:done?'Chapeau sur la tête, il fait comme si de rien n’était.':'Tête nue, il surveille l’arbre d’un air digne.' };
+  return { kind:'hero', role:'', line:'' };
 }
 function renderEncounter(followedQuest) {
   const box=$('encounter'), c=contextual(), nearMaster=near(), who=facing();
@@ -204,8 +215,9 @@ function renderEncounter(followedQuest) {
     box.dataset.kind='hero';
     crest($('encounter-crest'), { id: hero?.id||who.id, name: hero?.name||who.label });
     $('encounter-name').textContent=hero?.name||who.label;
-    $('encounter-role').textContent=hero ? (who.kind==='guildmaster' ? 'Maître de guilde · '+hero.mmoRole : hero.mmoRole+' · '+hero.role) : '';
-    if (!hero) line.textContent='';
+    const card=!hero && who.kind==='place' ? placeCard(placeById(who.id)) : null;
+    $('encounter-role').textContent=hero ? (who.kind==='guildmaster' ? 'Maître de guilde · '+hero.mmoRole : hero.mmoRole+' · '+hero.role) : card?.role||'';
+    if (!hero) { line.textContent=card?.line||''; quest.textContent=questLineFor(who.id); }
     else if (chat?.mode==='greet') { line.dataset.mode='greet'; line.textContent='« '+hero.greet+' »'; }
     else if (chat?.mode==='talk') {
       const lines=talkLines(hero);
@@ -215,13 +227,12 @@ function renderEncounter(followedQuest) {
     } else { line.dataset.mode='prompt'; line.textContent='À portée : salue '+hero.name.split(' ')[0]+' ou parle-lui.'; }
     if (c && !c.current) { hint.textContent='Ce n’est pas l’étape en cours : le serveur la refusera.'; hint.dataset.tone='warn'; }
   } else if (c) {
-    const golem=c.place.kind==='golem';
-    const repaired=golem && c.place.repairedBy && player.quests?.[c.place.repairedBy]?.status==='complete';
-    box.dataset.kind=golem?'golem':'hero';
-    crest($('encounter-crest'), { id:c.place.id, name:c.place.name, kind:golem?'golem':'hero', iconName:golem?'i-gear':null });
+    const card=placeCard(c.place);
+    box.dataset.kind=card.kind;
+    crest($('encounter-crest'), { id:c.place.id, name:c.place.name, kind:card.kind, iconName:card.iconName });
     $('encounter-name').textContent=c.place.name;
-    $('encounter-role').textContent=golem ? (repaired?'Réparé':'En panne') : '';
-    line.textContent=golem ? (repaired?'Il range enfin autre chose.':'Il boucle sur la même tâche depuis mardi.') : '';
+    $('encounter-role').textContent=card.role;
+    line.textContent=card.line;
     // Action hors de l'étape en cours : on ne la présente pas comme valide ; le serveur tranchera.
     if (!c.current) { hint.textContent='Ce n’est pas l’étape en cours : le serveur la refusera.'; hint.dataset.tone='warn'; }
   } else if (buildingHere()) {

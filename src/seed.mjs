@@ -15,7 +15,13 @@ export const demoPlayers = Object.freeze([
   { id: '00000000-0000-4000-8000-000000000004', name: 'Demo Golem', token: 'demo-token-golem', quest: 'complete',
     inventory: { [world.quest.reward]: 1, 'piece-golem': 1 }, progress: { 'golem-de-maintenance': { status: 'active', step: 2 } } },
   { id: '00000000-0000-4000-8000-000000000005', name: 'Demo Golem Repare', token: 'demo-token-golem-repare', quest: 'complete',
-    inventory: { [world.quest.reward]: 1, 'badge-maintenance': 1 }, progress: { 'golem-de-maintenance': { status: 'complete', step: 3 } } }
+    inventory: { [world.quest.reward]: 1, 'badge-maintenance': 1 }, progress: { 'golem-de-maintenance': { status: 'complete', step: 3 } } },
+  // « Le chapeau du maire » : chapeau en poche, à remettre au maire ; puis contrat terminé. Les cinq
+  // joueurs ci-dessus restent identiques (aucun contrat chapeau).
+  { id: '00000000-0000-4000-8000-000000000006', name: 'Demo Chapeau', token: 'demo-token-chapeau', quest: 'complete',
+    inventory: { [world.quest.reward]: 1, 'chapeau-maire': 1 }, progress: { 'chapeau-du-maire': { status: 'active', step: 3 } } },
+  { id: '00000000-0000-4000-8000-000000000007', name: 'Demo Chapeau Rendu', token: 'demo-token-chapeau-rendu', quest: 'complete',
+    inventory: { [world.quest.reward]: 1, 'badge-chapelier': 1 }, progress: { 'chapeau-du-maire': { status: 'complete', step: 4 } } }
 ]);
 const hash = token => createHash('sha256').update(token).digest('hex');
 

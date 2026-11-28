@@ -74,7 +74,7 @@ export const BUILDINGS = Object.freeze([
 ]);
 
 // Membres de la guilde présents dans le village, hors maître de guilde (world.npc) et cibles de
-// quête (world.places, Gérard). Positions entières sur la carte ; aucune règle métier.
+// quête (world.places : Gérard, et Alice depuis « Le chapeau du maire »). Positions entières sur la carte ; aucune règle métier.
 // spot : lieu affiché (registre, carte de rencontre). Tuniques : fiches docs/personnages (3 nuances).
 export const RESIDENTS = Object.freeze([
   { id: 'jean-michel-sre', label: 'Jean-Michel', x: 15, y: 4, spot: 'Atelier de maintenance, près de la forge à automates', tunic: ['#6F8FA3', '#55707F', '#3B4F5A'] },
@@ -83,7 +83,6 @@ export const RESIDENTS = Object.freeze([
   { id: 'archibald-platform', label: 'Archibald', x: 8, y: 8, spot: 'Carrefour du poteau indicateur', tunic: ['#7E9A5A', '#647D46', '#4A5D33'] },
   { id: 'hermine-secops', label: 'Hermine', x: 10, y: 18, spot: 'Porte sud du village', tunic: ['#8C949C', '#6E757C', '#50565C'] },
   { id: 'gaston-finops', label: 'Gaston', x: 15, y: 15, spot: 'Marché, comptoir entre les étals', tunic: ['#5E8C4E', '#4A703E', '#36522D'] },
-  { id: 'alice-ux', label: 'Alice', x: 8, y: 12, spot: 'Place du tournoi, banc d’entretien', tunic: ['#5FA3A8', '#4A8287', '#376165'] },
   { id: 'leon-dataops', label: 'Léon', x: 3, y: 9, spot: 'Puits et table de cartes', tunic: ['#5B5EA6', '#474A86', '#343665'] },
   { id: 'zelie-cloudops', label: 'Zélie', x: 12, y: 12, spot: 'Place du tournoi', tunic: ['#8DB3DE', '#6A8FBA', '#4C6C92'] },
   { id: 'clovis-scrum', label: 'Clovis', x: 10, y: 11, spot: 'Place du tournoi, cloche des cérémonies', tunic: ['#D0A83E', '#AD8A2E', '#866A22'] }
@@ -93,7 +92,10 @@ export const RESIDENTS = Object.freeze([
 export const SPOTS = Object.freeze({
   guildmaster: 'Devant le hall de la guilde',
   'gerard-dev': 'Atelier de maintenance, à l’enclume',
-  'golem-mairie': 'Au bord de la grand-rue, près du hall'
+  'golem-mairie': 'Au bord de la grand-rue, près du hall',
+  'alice-ux': 'Place du tournoi, banc d’entretien',
+  'arbre-chapeau': 'Au nord du village, près du hall',
+  maire: 'Au nord du village, près de l’arbre au chapeau'
 });
 
 // Chemin le plus court en nombre de pas (BFS) en évitant `blocked` (Set de "x,y") et le décor.

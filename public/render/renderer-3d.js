@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { PLACE_TUNICS, RESIDENTS, toScene } from './scene-model.js';
 import { BUILDINGS, TILES, tilesOf } from './village-map.js';
 
-const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb' };
+const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb', hat: '/models/PR_MayorHat.glb' };
 // Maître de guilde : même modèle que l'aventurier, palette recolorée (case de palette -> couleur).
 // Tunique or #C99A50 (fiche de direction artistique), cheveux gris pour un personnage plus âgé.
 const MASTER_SWATCHES = { 2: '#B8B2A6', 3: '#8A857B', 4: '#C99A50', 5: '#9C7436', 6: '#6E5126' };
@@ -27,8 +27,11 @@ const palette = {
   wall: '#d9c49b', timber: '#6b4a2e', roof: '#8e3b2e', door: '#3a2a1e', banner: '#b47745',
   trunk: '#6b4a2e', leaves: '#3f6b3a', leavesDark: '#355c31', water: '#3f7f9a', iron: '#4a4f55', ember: '#ff9a3c',
   gold: '#d8ae65', plaster: '#cdb68a', crate: '#9b7447', awningA: '#a4473a', awningB: '#e8d9b5', crystal: '#9fb8ff', frog: '#5fa04a',
-  stone: '#7d7a72', stoneLight: '#9a968c', eyeBroken: '#ff5a4a', eyeRepaired: '#7dff8a', marker: '#ffd34d'
+  stone: '#7d7a72', stoneLight: '#9a968c', eyeBroken: '#ff5a4a', eyeRepaired: '#7dff8a', marker: '#ffd34d',
+  hatFelt: '#6b2e3a', hatBrim: '#4d1f29', hatBand: '#d8ae65', hatFeather: '#f2e4c9'
 };
+// Chapeau du maire sur la tête : base du bord à 1,12 u (tête de l'aventurier : 1,22 u cheveux compris).
+const HAT_ON_HEAD = 1.12;
 
 export function createRenderer3D(canvas, { onContextLost } = {}) {
   // Lève une exception si WebGL2 est indisponible : mount.js bascule alors en 2D.
@@ -65,6 +68,8 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
   let view = null, crates = [];               // décalages du cadrage (repère caméra) ; caisses à remplacer par le GLB
   const places = new Map();                  // cibles de quête (docs/18), créées à la première frame qui les décrit
   let variantOf = null;                      // fabrique de variantes du modèle aventurier, une fois chargé
+  let hatModel = null, hatState = 'pending';  // PR_MayorHat.glb, chargé à part : son absence ne touche pas les personnages
+  const hats = [];                           // supports de chapeau (arbre, maire) : contenu primitif ou GLB
 
   function label(text) {
     const c = document.createElement('canvas');
@@ -171,9 +176,62 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       console.warn('Modèles 3D indisponibles, primitives conservées :', error?.message || error);
     }
     draw();
+    try {
+      const hat = await loader.loadAsync(MODELS.hat);
+      if (destroyed || lost) return;
+      hatModel = prepare(hat.scene);
+      for (const h of hats) fillHat(h);
+      hatState = 'loaded';
+    } catch (error) {
+      hatState = 'failed';
+      console.warn('Chapeau 3D indisponible, primitive conservée :', error?.message || error);
+    }
+    draw();
   }
 
-  const tuniqueSwatches = id => { const t = PLACE_TUNICS[id] || ['#8a6a4a', '#6e5438', '#523e29']; return { 4: t[0], 5: t[1], 6: t[2] }; };
+  // Chapeau du maire : modèle validé (pipeline Blender) s'il est chargé, sinon primitives de même
+  // gabarit (bord Ø 0,5 u, hauteur 0,26 u, origine au centre du bord). Unités monde.
+  function hatPrimitive() {
+    const g = new THREE.Group();
+    g.add(mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.03, 16), palette.hatBrim, { y: 0.015 }));
+    g.add(mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.17, 14), palette.hatFelt, { y: 0.115 }));
+    g.add(mesh(new THREE.CylinderGeometry(0.163, 0.163, 0.04, 14), palette.hatBand, { y: 0.06 }));
+    const feather = mesh(new THREE.ConeGeometry(0.035, 0.24, 6), palette.hatFeather, { x: 0.12, y: 0.17, z: -0.05 });
+    feather.rotation.z = -0.5;
+    g.add(feather);
+    return g;
+  }
+  function fillHat(holder) {
+    holder.clear();
+    holder.add(hatModel ? hatModel.clone(true) : hatPrimitive());
+  }
+  function hatHolder(parent, { x = 0, y = 0, z = 0, scale = 1, tilt = 0 } = {}) {
+    const h = new THREE.Group();
+    h.position.set(x, y, z); h.scale.setScalar(scale); h.rotation.z = tilt;
+    fillHat(h);
+    parent.add(h); hats.push(h);
+    return h;
+  }
+  // Arbre de la quête : même silhouette que les arbres du décor, chapeau sur une branche basse.
+  function questTree() {
+    const g = new THREE.Group();
+    const body = new THREE.Group();
+    body.add(mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 8), palette.trunk, { y: 0.25 }));
+    body.add(mesh(new THREE.ConeGeometry(0.5, 1.05, 8), palette.leaves, { y: 1.0 }));
+    const branch = mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.42, 6), palette.trunk, { x: 0.22, y: 0.62, z: 0.22 });
+    branch.rotation.set(0.9, 0, -0.9);
+    body.add(branch);
+    g.add(body);
+    scene.add(g);
+    const a = { group: g, body, label: null };
+    // Accroché côté caméra (+X/+Z), dépassant du feuillage à mi-hauteur : lisible en vue isométrique.
+    a.hat = hatHolder(g, { x: 0.26, y: 0.86, z: 0.26, tilt: -0.3 });
+    return a;
+  }
+
+  // Maire (PNJ secondaire, « variante de modèle ») : cheveux bruns, pour ne pas ressembler au joueur.
+  const PLACE_HAIR = { maire: { 2: '#5A4636', 3: '#3E3026' } };
+  const tuniqueSwatches = id => { const t = PLACE_TUNICS[id] || ['#8a6a4a', '#6e5438', '#523e29']; return { ...PLACE_HAIR[id], 4: t[0], 5: t[1], 6: t[2] }; };
 
   // Golem provisoire en primitives (aucun asset externe) : penché et œil rouge tant qu'il est en
   // panne, droit et œil vert une fois réparé — état du joueur courant uniquement.
@@ -196,13 +254,15 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     return { group: g, body, eye, label: null };
   }
   function placeActor(p) {
-    const a = p.kind === 'golem' ? golem() : character(PLACE_TUNICS[p.id]?.[0] || palette.npc);
+    const a = p.kind === 'golem' ? golem() : p.kind === 'tree' ? questTree() : character(PLACE_TUNICS[p.id]?.[0] || palette.npc);
     a.kind = p.kind;
+    // Maire : chapeau sur la tête, montré seulement quand CE joueur le lui a rendu (frame.done).
+    if (p.id === 'maire') a.hat = hatHolder(a.group, { y: HAT_ON_HEAD / 1.25, scale: 1 / 1.25 });
     // Repère au sol (anneau) : ne flotte pas devant les habitants situés derrière la cible.
     const marker = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.47, 32).rotateX(-Math.PI / 2),
       new THREE.MeshStandardMaterial({ color: palette.marker, emissive: palette.marker, emissiveIntensity: 0.7, side: THREE.DoubleSide }));
     marker.position.y = 0.04;
-    marker.scale.setScalar(p.kind === 'golem' ? 1 : 1 / 1.25);   // le groupe personnage est à l'échelle 1,25
+    marker.scale.setScalar(p.kind === 'golem' || p.kind === 'tree' ? 1 : 1 / 1.25);   // le groupe personnage est à l'échelle 1,25
     marker.visible = false;
     a.group.add(marker);
     a.marker = marker;
@@ -221,7 +281,10 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       a.body.rotation.z = p.repaired ? 0 : 0.22;
       a.repaired = p.repaired;
     }
-    setLabel(a, (p.marker ? '! ' : '') + (p.repaired ? p.label + ' (réparé)' : p.label), a.kind === 'golem' ? 1.75 : 2.05);
+    // Chapeau : dans l'arbre tant que ce joueur ne l'a pas décroché ; sur la tête du maire une fois rendu.
+    if (a.hat) { a.done = p.done === true; a.hat.visible = p.kind === 'tree' ? !a.done : a.done; }
+    const text = p.repaired ? p.label + ' (réparé)' : p.kind === 'tree' && !p.done ? p.label + ' (chapeau)' : p.label;
+    setLabel(a, (p.marker ? '! ' : '') + text, a.kind === 'golem' ? 1.75 : a.kind === 'tree' ? 1.85 : 2.05);
   }
 
   function setLabel(actor, text, height) {
@@ -501,8 +564,8 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       draw();
     },
     resize,
-    stats: () => ({ lastRenderMs, renders, models, residents: residents.length, size, camera: view?.target ? { x: view.target.x, z: view.target.z } : null,
-      places: [...places].map(([id, a]) => ({ id, marker: a.marker.visible, repaired: Boolean(a.repaired) })), dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+    stats: () => ({ lastRenderMs, renders, models, hat: hatState, residents: residents.length, size, camera: view?.target ? { x: view.target.x, z: view.target.z } : null,
+      places: [...places].map(([id, a]) => ({ id, marker: a.marker.visible, repaired: Boolean(a.repaired), ...(a.hat ? { hat: a.hat.visible } : {}) })), dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     destroy() {
       destroyed = true;
       observer.disconnect();

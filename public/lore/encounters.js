@@ -1,7 +1,8 @@
 // Rencontres en jeu avec les douze membres de la guilde : « Saluer » et « Parler ».
 // Habillage narratif seulement (aucune règle métier, aucune requête serveur) : une salutation ne
 // fait jamais avancer une quête. Le dialogue de quête reste porté par le serveur (#talk du maître de
-// guilde, action contextuelle #interact pour Gérard).
+// guilde, action contextuelle #interact pour Gérard et Alice). `after` / `during` : répliques
+// contextuelles quand une quête est terminée / en cours, sans aucun effet.
 // Sources (dépôt formateur, docs/personnages/*.md) :
 //  - description = rôle MMO adapté + trait d'origine du roster (GuildOps e26a63c), repris tels quels ;
 //  - Parler affiche d'abord la réplique d'origine (heritage.js, non dupliquée ici), puis `more`,
@@ -18,7 +19,9 @@ export const ENCOUNTERS = Object.freeze({
     greet: 'Salut ! Recule un peu, le marteau est en production.',
     more: 'J’ai trouvé le problème. Il manque un truc. Voilà le truc.',
     // Réplique contextuelle après la quête, sans nouvelle récompense (fiche : « Après l'étape »).
-    after: { 'golem-de-maintenance': 'Le golem range enfin autre chose ? Normal : c’était le truc.' }
+    after: { 'golem-de-maintenance': 'Le golem range enfin autre chose ? Normal : c’était le truc.' },
+    // Pendant « Le chapeau du maire » (fiche : Gérard propose vite, Alice tempère) : aucune étape, aucun effet.
+    during: { 'chapeau-du-maire': 'Un chapeau dans un arbre ? Facile : on enlève l’arbre.' }
   },
   'jean-michel-sre': {
     description: 'Ingénieur et diagnosticien. Observe longtemps, diagnostique puis construit un outil qui réglera les futures quêtes analogues.',
@@ -53,7 +56,8 @@ export const ENCOUNTERS = Object.freeze({
   'alice-ux': {
     description: 'Médiatrice, enquête auprès des habitants. Écoute les clients, reformule leurs besoins et désamorce les réclamations.',
     greet: 'Bonjour ! Comment vas-tu… vraiment ?',
-    more: 'On m’a demandé un résultat, pas forcément votre solution.'
+    more: 'On m’a demandé un résultat, pas forcément votre solution.',
+    after: { 'chapeau-du-maire': 'Le maire a son chapeau, l’arbre a ses branches. Tout le monde a eu ce qu’il demandait.' }
   },
   'leon-dataops': {
     description: 'Analyste des indices et des tendances. Calcule les tendances et prédit les risques des missions.',
