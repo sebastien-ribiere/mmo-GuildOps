@@ -74,13 +74,12 @@ export const BUILDINGS = Object.freeze([
 ]);
 
 // Membres de la guilde présents dans le village, hors maître de guilde (world.npc) et cibles de
-// quête (world.places : Gérard, et Alice depuis « Le chapeau du maire »). Positions entières sur la carte ; aucune règle métier.
+// quête (world.places : Gérard, Alice depuis « Le chapeau du maire », Archibald depuis « Le pont qui grince »). Positions entières sur la carte ; aucune règle métier.
 // spot : lieu affiché (registre, carte de rencontre). Tuniques : fiches docs/personnages (3 nuances).
 export const RESIDENTS = Object.freeze([
   { id: 'jean-michel-sre', label: 'Jean-Michel', x: 15, y: 4, spot: 'Atelier de maintenance, près de la forge à automates', tunic: ['#6F8FA3', '#55707F', '#3B4F5A'] },
   { id: 'merlinda-qa', label: 'Merlinda', x: 4, y: 13, spot: 'Mare aux grenouilles, table d’essais', tunic: ['#9A86C2', '#7B68A3', '#5B4C7C'] },
   { id: 'borborygme-release', label: 'Borborygme', x: 17, y: 9, spot: 'Dépôt des livraisons, tableau de réception', tunic: ['#B5654A', '#924F39', '#6C3A2A'] },
-  { id: 'archibald-platform', label: 'Archibald', x: 8, y: 8, spot: 'Carrefour du poteau indicateur', tunic: ['#7E9A5A', '#647D46', '#4A5D33'] },
   { id: 'hermine-secops', label: 'Hermine', x: 10, y: 18, spot: 'Porte sud du village', tunic: ['#8C949C', '#6E757C', '#50565C'] },
   { id: 'gaston-finops', label: 'Gaston', x: 15, y: 15, spot: 'Marché, comptoir entre les étals', tunic: ['#5E8C4E', '#4A703E', '#36522D'] },
   { id: 'leon-dataops', label: 'Léon', x: 3, y: 9, spot: 'Puits et table de cartes', tunic: ['#5B5EA6', '#474A86', '#343665'] },
@@ -95,7 +94,10 @@ export const SPOTS = Object.freeze({
   'golem-mairie': 'Au bord de la grand-rue, près du hall',
   'alice-ux': 'Place du tournoi, banc d’entretien',
   'arbre-chapeau': 'Au nord du village, près du hall',
-  maire: 'Au nord du village, près de l’arbre au chapeau'
+  maire: 'Au nord du village, près de l’arbre au chapeau',
+  'archibald-platform': 'Carrefour du poteau indicateur',
+  pont: 'Sur la mare, au sud-ouest du village',
+  'depot-bois': 'Au sud-ouest, entre la mare et le chemin du marché'
 });
 
 // Chemin le plus court en nombre de pas (BFS) en évitant `blocked` (Set de "x,y") et le décor.

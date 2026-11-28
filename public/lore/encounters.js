@@ -41,7 +41,9 @@ export const ENCOUNTERS = Object.freeze({
   'archibald-platform': {
     description: 'Bâtisseur et standardisateur. Construit des chemins éprouvés pour les problèmes récurrents.',
     greet: 'Bonjour ! Tu es venu par le chemin standard ? Parfait.',
-    more: 'On ne va pas redessiner chaque pierre.'
+    more: 'On ne va pas redessiner chaque pierre.',
+    during: { 'pont-qui-grince': 'Un lot de fixations, pas un pont neuf. Le dépôt de bois est juste à côté de la mare.' },
+    after: { 'pont-qui-grince': 'Un pont silencieux de plus. Dans un mois, j’en fais un gabarit.' }
   },
   'hermine-secops': {
     description: 'Gardienne et vérificatrice des autorisations. Anticipe les attaques et exige une preuve avant chaque ouverture de porte.',

@@ -26,7 +26,9 @@ export const PATH_TILES = tilesOf('=');
 export const PLACE_TUNICS = Object.freeze({
   'gerard-dev': Object.freeze(['#A4473A', '#80372D', '#5C2820']),
   'alice-ux': Object.freeze(['#5FA3A8', '#4A8287', '#376165']),
-  maire: Object.freeze(['#3E4A6B', '#2F3953', '#20283B'])
+  maire: Object.freeze(['#3E4A6B', '#2F3953', '#20283B']),
+  // Archibald : tunique d'habitant inchangée (vert mousse).
+  'archibald-platform': Object.freeze(['#7E9A5A', '#647D46', '#4A5D33'])
 });
 // Apparence personnelle (`doneAt` des cibles) : vraie quand CE joueur a atteint l'étape indiquée ou fini.
 export function reached(player, at) {
@@ -55,7 +57,7 @@ export function frameFrom(world, pos, player) {
       id: p.id, kind: p.kind, x: p.x, y: p.y, label: p.label || p.name,
       marker: targets.has(p.id),
       repaired: Boolean(p.repairedBy && player.quests?.[p.repairedBy]?.status === 'complete'),
-      // Chapeau décroché (arbre) ou rendu (maire) pour ce joueur seulement ; absent des autres cibles.
+      // Chapeau décroché (arbre) ou rendu (maire), pont resserré : pour ce joueur seulement ; absent des autres cibles.
       ...(p.doneAt ? { done: reached(player, p.doneAt) } : {})
     }))
   };

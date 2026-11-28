@@ -41,7 +41,7 @@ Village étendu (atelier, douze membres, Saluer / Parler, au clavier depuis l'ap
 Captures d'IHM et contrôles de mise en page (débordement, texte rogné, contrôle couvert, clavier, ressources tierces) : `E2E_URL=http://127.0.0.1:8080 node tests/e2e/ihm-captures.mjs artifacts/ihm` ; preuves archivées dans `docs/preuves-ihm/`.
 
 ## Jeu de données de démo et reset (P0-04)
-Sept joueurs fictifs déterministes (identifiants et dates fixes) : `demo-token-nouveau` (quête disponible), `demo-token-quete` (quête active), `demo-token-termine` (quête terminée, badge) — inchangés — puis, pour la quête du golem, `demo-token-golem` (contrat en cours, pièce en poche, réparation à faire) et `demo-token-golem-repare` (contrat terminé, insigne), puis, pour « Le chapeau du maire », `demo-token-chapeau` (chapeau en poche, à remettre au maire) et `demo-token-chapeau-rendu` (contrat terminé, insigne du chapelier). Ces jetons sont publics et valables en laboratoire uniquement.
+Neuf joueurs fictifs déterministes (identifiants et dates fixes) : `demo-token-nouveau` (quête disponible), `demo-token-quete` (quête active), `demo-token-termine` (quête terminée, badge) — inchangés — puis, pour la quête du golem, `demo-token-golem` (contrat en cours, pièce en poche, réparation à faire) et `demo-token-golem-repare` (contrat terminé, insigne), puis, pour « Le chapeau du maire », `demo-token-chapeau` (chapeau en poche, à remettre au maire) et `demo-token-chapeau-rendu` (contrat terminé, insigne du chapelier), puis, pour « Le pont qui grince », `demo-token-pont` (lot de fixations en poche, pont à resserrer) et `demo-token-pont-silencieux` (contrat terminé, insigne du pont). Ces jetons sont publics et valables en laboratoire uniquement.
 ```sh
 docker compose exec app node src/seed.mjs --yes     # pile Compose
 DATABASE_URL=... npm run reset                      # base locale
@@ -130,9 +130,16 @@ E2E_URL=http://127.0.0.1:8080 node tests/e2e/chapeau.mjs [--compose]   # 3D, 2D,
 ```
 Détails, choix et preuves : [docs/quete-chapeau-du-maire.md](docs/quete-chapeau-du-maire.md).
 
+## Quête jouable « Le pont qui grince » (fiche formateur docs/quetes/pont-qui-grince.md)
+Après l'accueil, sans autre prérequis : accepter le contrat, inspecter le pont de la mare (sud-ouest), consulter Archibald Platform au carrefour du poteau indicateur, prendre un lot de fixations au dépôt de bois, resserrer le pont, recevoir l'insigne du pont. Réparer sans lot est refusé. Le pont cesse de grincer (planche remise à plat) **pour ce joueur seulement** ; aucune collision ne change. Même moteur, mêmes routes, même table : aucune nouvelle action, aucune migration ; la quête et ses cibles sont des données (`src/quests.mjs`), y compris la fiche de rencontre (`card`). 17 contrats historiques restent « À venir ».
+```sh
+E2E_URL=http://127.0.0.1:8080 node tests/e2e/pont.mjs [--compose]   # 3D, 2D, sans GLB, sans WebGL (+ panne d'API)
+```
+Détails, choix et preuves : [docs/quete-pont-qui-grince.md](docs/quete-pont-qui-grince.md).
+
 ## Organisation
 src/domain.mjs : transitions métier partagées ; src/quests.mjs : définitions des quêtes à étapes ; src/metrics.mjs : compteurs HTTP ; src/postgres.mjs : stockage transactionnel ; src/seed.mjs : jeu de démo et reset ; src/server.mjs : adaptateur HTTP ; migrations/ : schéma ; public/ : rendu Canvas provisoire.
 Les jetons sont stockés sous forme de hash ; les actions sont sérialisées par verrou joueur et les résultats idempotents enregistrés dans la même transaction. La quête d'accueil reste dans players.quest ; les quêtes à étapes ont leur table (quest_progress).
 
 ## Limites
-Trois quêtes jouables seulement (accueil, golem, chapeau du maire), position et proximité non contrôlées serveur, pas de multijoueur temps réel, pas d'authentification production, sauvegarde logique à la demande seulement (pas de sauvegarde planifiée ni de PITR : le RPO est l’intervalle entre deux dumps), test navigateur non branché sur la CI ; métriques minimales en mémoire du processus (pas de collecteur ni de tableau de bord fournis). Dépendances verrouillées par package-lock.json (npm ci). Images Docker par tags, digests à figer avant diffusion. La disponibilité ne peut pas être déduite de la présence des healthchecks. Litmus et chaos avancé facultatifs (P3).
+Quatre quêtes jouables seulement (accueil, golem, chapeau du maire, pont qui grince), position et proximité non contrôlées serveur, pas de multijoueur temps réel, pas d'authentification production, sauvegarde logique à la demande seulement (pas de sauvegarde planifiée ni de PITR : le RPO est l’intervalle entre deux dumps), test navigateur non branché sur la CI ; métriques minimales en mémoire du processus (pas de collecteur ni de tableau de bord fournis). Dépendances verrouillées par package-lock.json (npm ci). Images Docker par tags, digests à figer avant diffusion. La disponibilité ne peut pas être déduite de la présence des healthchecks. Litmus et chaos avancé facultatifs (P3).

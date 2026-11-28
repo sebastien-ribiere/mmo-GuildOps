@@ -1,6 +1,6 @@
 # Quêtes jouables — tranche 1 : « Golem de maintenance »
 
-> Suite : « Le chapeau du maire », même moteur, voir [quete-chapeau-du-maire.md](quete-chapeau-du-maire.md). Le tableau compte désormais 18 contrats « À venir ».
+> Suite : « Le chapeau du maire » puis « Le pont qui grince », même moteur, voir [quete-chapeau-du-maire.md](quete-chapeau-du-maire.md) et [quete-pont-qui-grince.md](quete-pont-qui-grince.md). Le tableau compte désormais 17 contrats « À venir ».
 
 Contrat : dépôt formateur, `docs/18-quetes-jouables-v01.md` (branche `docs/quetes-jouables-v01`, commit `973d955`). P2, non bloquant ; docs/12 (TP first) prévaut. Les autres missions (Médor, Wi-Fi du dragon…) ne sont **pas** développées.
 

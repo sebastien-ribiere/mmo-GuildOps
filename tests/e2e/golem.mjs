@@ -71,8 +71,8 @@ async function journey(page, tag, { expect3d = false } = {}) {
   await page.click('#open-board');
   const board = page.locator('#lore-board');
   await board.waitFor({ state: 'visible' });
-  assert.equal(await board.locator('.contract-list button').count(), 2);
-  assert.equal(await board.locator('.lore-unavailable').count(), 18);
+  assert.equal(await board.locator('.contract-list button').count(), 3);
+  assert.equal(await board.locator('.lore-unavailable').count(), 17);
   assert.match(await text(page, '#lore-board [data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Disponible/);
   await board.locator('[data-contract="golem-de-maintenance"] button').click();
   await statusIs(page, /Contrat accepté/);
@@ -154,7 +154,7 @@ async function repair(page, tag, { expect3d = false } = {}) {
   assert.match(await mission(page), /Terminé/);
   await page.click('#open-board');
   assert.match(await text(page, '#lore-board [data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Terminé/);
-  assert.equal(await page.locator('#lore-board .contract-list button').count(), 1, 'reste le chapeau du maire, disponible');
+  assert.equal(await page.locator('#lore-board .contract-list button').count(), 2, 'restent le chapeau du maire et le pont, disponibles');
   await page.keyboard.press('Escape');
   await page.screenshot({ path: `${out}/${tag}-5-apres-rechargement.png` });
 }

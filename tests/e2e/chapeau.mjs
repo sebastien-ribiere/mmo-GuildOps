@@ -95,12 +95,12 @@ async function journey(page, tag, { expect3d = false } = {}) {
   await page.waitForFunction(() => document.getElementById('quest').textContent === 'Quête terminée');
   assert.equal(await bag(page), items('badge-guilde × 1'));
 
-  // Tableau des contrats : deux contrats jouables (golem, chapeau), dix-huit « À venir ».
+  // Tableau des contrats : trois contrats jouables (golem, chapeau, pont), dix-sept « À venir ».
   await page.click('#open-board');
   const board = page.locator('#lore-board');
   await board.waitFor({ state: 'visible' });
-  assert.equal(await board.locator('.contract-list button').count(), 2);
-  assert.equal(await board.locator('.lore-unavailable').count(), 18);
+  assert.equal(await board.locator('.contract-list button').count(), 3);
+  assert.equal(await board.locator('.lore-unavailable').count(), 17);
   assert.match(await text(page, `#lore-board [data-contract="${HAT}"] .lore-status`), /Jouable — Disponible/);
   await board.locator(`[data-contract="${HAT}"] button`).click();
   await statusIs(page, /Contrat accepté\. Alice/);
@@ -213,7 +213,7 @@ async function deliver(page, tag, { expect3d = false } = {}) {
   }
   await page.click('#open-board');
   assert.match(await text(page, `#lore-board [data-contract="${HAT}"] .lore-status`), /Jouable — Terminé/);
-  assert.equal(await page.locator('#lore-board .contract-list button').count(), 1, 'reste le golem, disponible');
+  assert.equal(await page.locator('#lore-board .contract-list button').count(), 2, 'restent le golem et le pont, disponibles');
   await page.keyboard.press('Escape');
   // Après la quête : Alice a une réplique contextuelle, sans nouvelle récompense.
   await go(page, SPOT.alice);

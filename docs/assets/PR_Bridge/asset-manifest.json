@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "schema_note": "Même format que PR_MayorHat/asset-manifest.json (champs docs/16 : bounds, origine, orientation, triangles, matériaux, octets, versions, provenance, validation).",
+  "art_direction_brief": "../art-direction-brief.md",
+  "assets": [
+    {
+      "id": "bridge",
+      "asset_name": "PR_Bridge",
+      "role": "cible de quête « Le pont qui grince » : pont de la mare (2,13..16), planche desserrée soulevée tant que le joueur n'a pas resserré les fixations, à plat ensuite (état personnel)",
+      "path": "export/PR_Bridge.glb",
+      "integrated_as": "mmo-GuildOps public/models/PR_Bridge.glb (branche feat/quete-pont-qui-grince)",
+      "status": "review",
+      "status_note": "en attente de validation humaine ; repli primitif de même gabarit dans renderer-3d.js si le GLB manque",
+      "technical": {
+        "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+        "bytes": 40524,
+        "sha256": "d2d2d025f9e393e295015d7ef446ef30eb0aa93f17eb01bc8e350931fd047403",
+        "nodes": [
+          "PR_Bridge",
+          "PR_Bridge_Plank (enfant de PR_Bridge)"
+        ],
+        "meshes": 2,
+        "primitives": 2,
+        "draw_calls": 2,
+        "cameras": 0,
+        "lights": 0,
+        "animations": 0,
+        "triangles": 592,
+        "triangle_budget": 800,
+        "triangles_by_node": {
+          "PR_Bridge": 580,
+          "PR_Bridge_Plank": 12
+        },
+        "triangles_by_part": {
+          "culées (2)": 20,
+          "longerons arqués (2 × 8 segments)": 136,
+          "planches (12 statiques)": 144,
+          "poteaux (10)": 120,
+          "main courante arquée (2 × 8 segments)": 136,
+          "boulons (2)": 24,
+          "planche desserrée": 12
+        },
+        "shading": "plat",
+        "unit": "1 u = 1 case logique",
+        "dimensions_blender_zup": [
+          0.82,
+          3.66,
+          0.73
+        ],
+        "bounds_blender_zup_reimport": {
+          "min": [
+            -0.41,
+            -1.83,
+            0.0
+          ],
+          "max": [
+            0.41,
+            1.83,
+            0.73
+          ]
+        },
+        "anchor": "bottom-center (origine au sol, au centre de l'empreinte)",
+        "orientation": {
+          "blender": "Z haut, axe long Y",
+          "gltf_threejs": "Y haut, axe long Z (= axe y de la carte, nord-sud)",
+          "node_transform": "identité pour PR_Bridge ; PR_Bridge_Plank translaté en (0, 0, 0,3075) Blender, origine au centre de la planche (pivot du soulèvement)"
+        },
+        "footprint_exception": "3,66 u de long : un pont enjambe la mare. Il ne couvre que des cases d'eau (solides), sa case de pied (cible) et le bord nord ; aucune collision de jeu ne change.",
+        "collision": "aucune exportée",
+        "material": {
+          "name": "M_PR_Bridge_Wood",
+          "model": "PBR metallic-roughness, mat",
+          "roughness": 0.9,
+          "metallic": 0.0,
+          "base_color_texture": "T_PR_Bridge_Palette, PNG sRGB 64x64 embarqué, 4x4 cases (12 utilisées)",
+          "sampler": "NEAREST (Closest dans Blender), comme PR_Crate et PR_MayorHat"
+        },
+        "palette": {
+          "0": "#B07F54 dessus de planche A",
+          "1": "#9F7049 dessus de planche B",
+          "2": "#A8784F chant de planche",
+          "3": "#85593A chant sombre",
+          "4": "#6E4529 cadre",
+          "5": "#8A5C38 dessus du cadre",
+          "6": "#3B2717 joint / dessous",
+          "7": "#B98A5B biseau main courante",
+          "8": "#B6ADA0 pierre",
+          "9": "#9A9184 pierre flanc",
+          "10": "#47464B fer",
+          "11": "#B8885C dessus de la planche desserrée"
+        },
+        "palette_source": "rôles de la fiche de direction artistique (bois, cadre, joint, biseau, pierre, fer) ; seule #9A9184 (flanc de pierre) est ajoutée"
+      },
+      "runtime_state": {
+        "loose": "planche : rotation x +0,55 rad, +0,07 u (renderer-3d.js, PLANK_LOOSE)",
+        "fixed": "planche au repos (géométrie exportée)"
+      },
+      "validation": {
+        "roundtrip": "review/roundtrip.json : réimport dans une scène Blender vierge, 2 maillages (pont + planche enfant), 0 caméra, 0 lumière, 1 matériau, origine au sol centrée, transformation identité, 592 triangles — ok",
+        "captures": [
+          "captures/PR_Bridge_front.png",
+          "captures/PR_Bridge_right.png",
+          "captures/PR_Bridge_iso.png",
+          "captures/PR_Bridge_iso_grince.png",
+          "captures/PR_Bridge_review_sheet.png"
+        ],
+        "runtime": "captures navigateur mmo-GuildOps docs/preuves-pont/ (3D avec GLB, 3D sans GLB = primitives, 2D, WebGL désactivé)",
+        "human_review": "à faire (formateur)"
+      },
+      "provenance": {
+        "author": "généré par script bpy original (build/build_bridge.py), aucun asset tiers, aucune image de référence, aucun générateur IA 3D",
+        "license": "propriété du projet, comme PR_Crate, CH_Adventurer et PR_MayorHat",
+        "tools": {
+          "blender": "4.0.2 (distribution Linux), --background --factory-startup",
+          "numpy": "isolé dans assets-3d/.pydeps (exporteur glTF)",
+          "renderer_review": "Cycles CPU 32 échantillons, sans débruiteur"
+        },
+        "reproduce": [
+          "blender --background --factory-startup --python build/build_bridge.py",
+          "blender --background --factory-startup --python build/review_bridge.py"
+        ],
+        "deterministic": "deux exécutions de build_bridge.py donnent le même GLB (SHA-256 identique)"
+      }
+    }
+  ]
+}
