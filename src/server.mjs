@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { createGame, GameError, world } from './domain.mjs';
+import { QUESTS, publicQuest } from './quests.mjs';
 import { createPostgresGame } from './postgres.mjs';
 import { createMetrics } from './metrics.mjs';
 
@@ -61,8 +62,14 @@ export function makeServer(game = createGame(), metrics = createMetrics()) {
       if (method === 'POST' && path === '/api/players') return json(res, 201, await game.create((await body(req)).name));
       if (method === 'GET' && path === '/api/players/me') return json(res, 200, await game.get(token));
       if (method === 'GET' && path === '/api/inventory') return json(res, 200, (await game.get(token)).inventory);
-      if (method === 'GET' && path === '/api/quests') return json(res, 200, [{ ...world.quest, status: (await game.get(token)).quest }]);
+      if (method === 'GET' && path === '/api/quests') {
+        // welcome en tête, champs inchangés ; les quêtes à étapes suivent (ajout additif, docs/18).
+        const me = await game.get(token);
+        return json(res, 200, [{ ...world.quest, status: me.quest }, ...QUESTS.map(q => ({ ...publicQuest(q), ...me.quests[q.id] }))]);
+      }
       if (method === 'POST' && path === '/api/quests/welcome/accept') return json(res, 200, await game.action(token, req.headers['idempotency-key'], 'accept', 'welcome'));
+      const accept = method === 'POST' && path.match(/^\/api\/quests\/([a-z0-9-]{1,64})\/accept$/);
+      if (accept && QUESTS.some(q => q.id === accept[1])) return json(res, 200, await game.action(token, req.headers['idempotency-key'], 'accept', accept[1]));
       if (method === 'POST' && path === '/api/interactions') {
         const data = await body(req);
         return json(res, 200, await game.action(token, req.headers['idempotency-key'], data.action, data.target));

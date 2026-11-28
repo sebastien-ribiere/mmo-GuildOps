@@ -1,5 +1,6 @@
 // Habillage narratif (docs/17 du dépôt formateur) : registre de guilde et tableau des contrats.
-// Lecture seule, côté client, sans appel API ni état : aucune mécanique, aucune récompense.
+// Textes en lecture seule. Les contrats JOUABLES (définis par le serveur, docs/18) affichent leur état
+// réel, fourni par le contrôleur ; l'acceptation passe par le contrôleur (onAccept), jamais d'ici.
 // Chargé en import dynamique par app.js : un échec ici ne touche jamais le parcours de quête.
 import { CATEGORIES, CONTRACTS, HEROES, SOURCE } from './heritage.js';
 import { RESIDENTS } from '../render/scene-model.js';
@@ -8,6 +9,7 @@ import { RESIDENTS } from '../render/scene-model.js';
 export const GUILDMASTER_ID = 'prudence-productowner';
 const inVillage = new Set([GUILDMASTER_ID, ...RESIDENTS.map(r => r.id)]);
 const QUEST_STATUS = { available: 'Disponible', active: 'En cours', complete: 'Terminée' };
+const MISSION_STATUS = { locked: 'Verrouillé — termine d’abord l’accueil', available: 'Disponible', active: 'En cours', complete: 'Terminé' };
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -47,31 +49,58 @@ function registry() {
     'Les douze membres de la guilde. Les habitants du village sont un décor : ils ne proposent pas encore d’interaction.', list);
 }
 
-function board(questStatus) {
+function board(questStatus, missions, onAccept, busy) {
   const tbody = el('tbody');
   const welcome = el('td', { class: 'lore-status lore-playable' });
   tbody.append(el('tr', { 'data-contract': 'welcome' },
     el('td', {}, el('strong', { textContent: 'Bienvenue à la guilde' }), el('br'), el('span', { textContent: 'Présente-toi au maître de guilde au centre du village.' })),
     el('td', { textContent: 'Accueil' }), welcome));
-  for (const c of CONTRACTS) tbody.append(el('tr', { 'data-contract': c.id, class: 'lore-unavailable' },
-    el('td', {}, el('strong', { textContent: c.title }), el('br'), el('span', { textContent: c.description })),
-    el('td', { textContent: CATEGORIES[c.category] }),
-    el('td', { class: 'lore-status', textContent: 'À venir — non jouable dans cette version' })));
+  // Seuls les contrats que le serveur décrit comme jouables quittent l'état « À venir ».
+  const playable = new Map(missions().map(m => [m.id, m]));
+  const cells = new Map();
+  for (const c of CONTRACTS) {
+    const live = playable.has(c.id);
+    const status = el('td', { class: 'lore-status' + (live ? ' lore-playable' : ''), textContent: live ? '' : 'À venir — non jouable dans cette version' });
+    if (live) cells.set(c.id, status);
+    tbody.append(el('tr', { 'data-contract': c.id, class: live ? 'lore-live' : 'lore-unavailable' },
+      el('td', {}, el('strong', { textContent: c.title }), el('br'), el('span', { textContent: c.description })),
+      el('td', { textContent: CATEGORIES[c.category] }), status));
+  }
   const table = el('table', { class: 'lore-contracts' },
     el('thead', {}, el('tr', {}, el('th', { scope: 'col', textContent: 'Contrat' }), el('th', { scope: 'col', textContent: 'Catégorie' }), el('th', { scope: 'col', textContent: 'Statut' }))),
     tbody);
+  const others = CONTRACTS.length - cells.size;
   const d = dialog('lore-board', 'Tableau des contrats',
-    'Une seule quête est jouable : Bienvenue à la guilde. Les vingt autres contrats sont affichés pour l’ambiance ; ils ne peuvent être ni acceptés ni récompensés.', el('div', { class: 'lore-scroll' }, table));
-  return { dialog: d, refresh: () => { welcome.textContent = 'Jouable — ' + (QUEST_STATUS[questStatus()] || 'à découvrir'); } };
+    'Contrats jouables : Bienvenue à la guilde' + [...cells.keys()].map(id => ', ' + playable.get(id).title).join('') + '. Les ' + others + ' autres contrats sont affichés pour l’ambiance ; ils ne peuvent être ni acceptés ni récompensés.', el('div', { class: 'lore-scroll' }, table));
+  function refresh() {
+    welcome.textContent = 'Jouable — ' + (QUEST_STATUS[questStatus()] || 'à découvrir');
+    const current = new Map(missions().map(m => [m.id, m]));
+    for (const [id, cell] of cells) {
+      const m = current.get(id), s = m?.state;
+      cell.replaceChildren('Jouable — ' + (s ? MISSION_STATUS[s.status] + (s.status === 'active' ? ' (étape ' + (s.step + 1) + ' / ' + s.total + ')' : '') : 'à découvrir'));
+      if (s?.status === 'available') {
+        const b = el('button', { type: 'button', class: 'lore-accept', textContent: 'Accepter le contrat' });
+        b.disabled = busy();
+        b.onclick = () => onAccept(id);
+        cell.append(el('br'), b);
+      }
+    }
+  }
+  return { dialog: d, refresh };
 }
 
 // questStatus : () => 'available' | 'active' | 'complete' | undefined (lecture seule de l'état du contrôleur).
-export function mountLore({ registryButton, boardButton, guildmasterNote, questStatus }) {
-  const reg = registry(), contracts = board(questStatus);
+// missions : () => [{ id, title, steps, state }] — définitions serveur + état réel ; vide avant connexion.
+// Le tableau est construit à la première ouverture, quand les définitions serveur sont connues.
+export function mountLore({ registryButton, boardButton, guildmasterNote, questStatus, missions = () => [], onAccept = () => {}, busy = () => false }) {
+  const reg = registry();
+  let contracts = null;
+  const ensureBoard = () => (contracts ??= board(questStatus, missions, onAccept, busy));
   registryButton.onclick = () => reg.showModal();
-  boardButton.onclick = () => { contracts.refresh(); contracts.dialog.showModal(); };
+  boardButton.onclick = () => { const b = ensureBoard(); b.refresh(); b.dialog.showModal(); };
   registryButton.hidden = boardButton.hidden = false;
   const master = HEROES.find(h => h.id === GUILDMASTER_ID);
   guildmasterNote.textContent = 'Maître de guilde : ' + master.name + ' — « ' + master.line + ' »';
   guildmasterNote.hidden = false;
+  return { refresh: () => contracts?.refresh() };
 }

@@ -41,7 +41,7 @@ const source = {
 const out = `// FICHIER GÉNÉRÉ par scripts/heritage-import.mjs — ne pas éditer à la main.
 // Héritage narratif du premier GuildOps (docs/17 du dépôt formateur) : habillage statique,
 // sans aucune règle métier. Les rôles MMO et l'attribution des PNJ restent des propositions.
-// Aucune de ces 20 missions n'est jouable : la seule quête jouable reste « welcome » (src/domain.mjs).
+// Textes seulement. Les missions jouables sont définies côté serveur (src/quests.mjs), pas ici.
 export const SOURCE = ${JSON.stringify(source, null, 2)};
 
 export const CATEGORIES = { corvee: 'Corvée', village: 'Village', aventure: 'Aventure', notable: 'Notable', royale: 'Royale' };

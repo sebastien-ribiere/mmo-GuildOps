@@ -1,0 +1,166 @@
+// Quête « Golem de maintenance » (docs/18 formateur) dans un vrai navigateur.
+// Usage : E2E_URL=http://127.0.0.1:8080 node tests/e2e/golem.mjs [--compose]
+// Scénarios : 3D nominal, 2D forcé, 3D sans modèles GLB, WebGL désactivé (bascule 2D).
+// Chacun : accueil inchangé, acceptation au tableau, inspection, pièce chez Gérard, retour,
+// réparation, récompense, rechargement. --compose : panne d'API au milieu de la quête (symptôme
+// visible, aucun succès fictif), puis reprise après recréation du conteneur. Captures : artifacts/e2e/golem/.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+
+const base = process.env.E2E_URL || 'http://127.0.0.1:8080';
+const compose = process.argv.includes('--compose');
+const dc = (...a) => execFileSync('docker', ['compose', ...a], { stdio: 'inherit' });
+const out = 'artifacts/e2e/golem';
+mkdirSync(out, { recursive: true });
+const keys = s => s.split(' ').map(k => ({ R: 'ArrowRight', L: 'ArrowLeft', U: 'ArrowUp', D: 'ArrowDown' })[k]);
+const toNpc = keys('R R D D D');            // (1,1) → (3,4), trajet historique
+const toGolem = keys('D R R R');            // (3,4) → (6,5), à côté du golem (7,5)
+const toGerard = keys('D L L L L');         // (6,5) → (2,6), à côté de Gérard (1,6)
+const backToGolem = keys('R R R R U');      // (2,6) → (6,5)
+
+async function ready() {
+  for (let i = 0; i < 60; i++) {
+    try { if ((await fetch(base + '/readyz')).ok) return; } catch {}
+    await new Promise(r => setTimeout(r, 1000));
+  }
+  throw Error('API non prête');
+}
+async function session(name, { args = [], route, query = '' } = {}, fn) {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true, args });
+  const errors = [];
+  try {
+    const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+    if (route) await context.route(...route);
+    const page = await context.newPage();
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.goto(base + '/' + query);
+    await page.waitForFunction(() => document.body.dataset.renderer);
+    await fn(page);
+    assert.deepEqual(errors, [], name + ' : erreurs JS non interceptées');
+    console.log('ok  ' + name);
+  } finally { await browser.close(); }
+}
+const text = (page, sel) => page.locator(sel).innerText();
+const mission = page => text(page, '[data-mission="golem-de-maintenance"]');
+const press = async (page, list) => { for (const k of list) await page.keyboard.press(k); };
+const statusIs = (page, re) => page.waitForFunction(src => new RegExp(src).test(document.getElementById('status').textContent), re.source);
+async function interact(page, label) {
+  await page.waitForFunction(l => { const b = document.getElementById('interact'); return !b.disabled && b.textContent === l; }, label);
+  await page.click('#interact');
+}
+const places = page => page.evaluate(() => window.__guildopsRender.stats()?.places);
+
+async function journey(page, tag, { expect3d = false } = {}) {
+  await page.fill('#name', 'Mécano ' + Date.now());
+  await page.click('#join button');
+  await page.locator('#play').waitFor({ state: 'visible' });
+  assert.match(await mission(page), /Golem de maintenance — Verrouillé/);
+  // Accueil : mêmes boutons, mêmes textes qu'avant.
+  await press(page, toNpc);
+  await page.waitForFunction(() => !document.getElementById('accept').disabled);
+  await page.click('#accept');
+  await page.waitForFunction(() => document.getElementById('quest').textContent === 'Parle au maître de guilde');
+  await page.click('#talk');
+  await page.waitForFunction(() => document.getElementById('quest').textContent === 'Quête terminée');
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1');
+  // Acceptation au tableau des contrats : état réel, un seul bouton (sur le golem).
+  await page.click('#open-board');
+  const board = page.locator('#lore-board');
+  await board.waitFor({ state: 'visible' });
+  assert.equal(await board.locator('tbody button').count(), 1);
+  assert.equal(await board.locator('tr.lore-unavailable').count(), 19);
+  assert.match(await text(page, '#lore-board tr[data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Disponible/);
+  await board.locator('tr[data-contract="golem-de-maintenance"] button').click();
+  await statusIs(page, /Contrat accepté/);
+  assert.match(await text(page, '#lore-board tr[data-contract="golem-de-maintenance"] .lore-status'), /En cours \(étape 1 \/ 3\)/);
+  await page.screenshot({ path: `${out}/${tag}-1-contrat-accepte.png` });
+  await page.keyboard.press('Escape');
+  await board.waitFor({ state: 'hidden' });
+  assert.match(await mission(page), /Objectif : Inspecte le golem de la mairie\.\s+Étape 1 \/ 3/);
+  if (expect3d) assert.deepEqual((await places(page)).map(p => p.marker), [false, true], 'repère sur le golem');
+
+  // Refus serveur visible (mauvaise étape) : Gérard avant l'inspection.
+  await press(page, keys('D D L'));         // (3,4) → (2,6) en passant par (3,5),(3,6)
+  await interact(page, 'Parler à Gérard');
+  await statusIs(page, /^Action refusée : Pas maintenant/);
+  // Après un refus, le client relit l'état confirmé ; les déplacements reprennent ensuite.
+  await page.waitForFunction(() => !document.getElementById('interact').disabled);
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1');
+  await press(page, keys('R U'));           // retour en (3,5)… puis vers le golem
+  await press(page, keys('R R R'));         // (6,5)
+  await interact(page, 'Inspecter le golem');
+  await statusIs(page, /mécanisme bloqué/);
+  assert.match(await mission(page), /Gérard Dev\.\s+Étape 2 \/ 3/);
+  if (expect3d) assert.deepEqual((await places(page)).map(p => p.marker), [true, false], 'repère sur Gérard');
+  await page.screenshot({ path: `${out}/${tag}-2-golem-inspecte.png` });
+
+  await press(page, toGerard);
+  await interact(page, 'Parler à Gérard');
+  await statusIs(page, /Voilà le truc/);
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, piece-golem × 1');
+  assert.match(await mission(page), /Étape 3 \/ 3/);
+  await page.screenshot({ path: `${out}/${tag}-3-piece-recue.png` });
+  await press(page, backToGolem);
+}
+// Panne d'API au milieu de la quête (pièce en poche) : refus visible, état inchangé, puis reprise.
+async function outage(page) {
+  dc('stop', 'app');
+  await interact(page, 'Réparer le golem');
+  await statusIs(page, /^Action non confirmée/);
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, piece-golem × 1', 'aucun succès fictif');
+  assert.match(await mission(page), /Étape 3 \/ 3/);
+  await page.screenshot({ path: `${out}/3d-api-arretee.png` });
+  dc('up', '-d', '--force-recreate', '--no-deps', 'app');
+  await ready();
+  await page.reload();
+  await page.waitForFunction(() => document.getElementById('status').textContent === 'Session retrouvée.');
+  assert.match(await mission(page), /Étape 3 \/ 3/, 'reprise au milieu de la quête');
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, piece-golem × 1');
+  await press(page, keys('R R R R R D D D D'));   // position non persistée : (1,1) → (6,5)
+}
+async function repair(page, tag, { expect3d = false } = {}) {
+  await interact(page, 'Réparer le golem');
+  await statusIs(page, /Insigne de maintenance reçu/);
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, badge-maintenance × 1');
+  assert.match(await mission(page), /Golem de maintenance — Terminé/);
+  if (expect3d) assert.deepEqual(await places(page), [{ id: 'gerard-dev', marker: false, repaired: false }, { id: 'golem-mairie', marker: false, repaired: true }]);
+  await page.screenshot({ path: `${out}/${tag}-4-golem-repare.png` });
+  // Double clic sur une étape déjà faite : refus, pas de second insigne.
+  await interact(page, 'Inspecter le golem');
+  await statusIs(page, /déjà terminé/);
+  await page.waitForFunction(() => !document.getElementById('interact').disabled);
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, badge-maintenance × 1');
+  await page.reload();
+  await page.waitForFunction(() => document.getElementById('status').textContent === 'Session retrouvée.');
+  assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, badge-maintenance × 1');
+  assert.match(await mission(page), /Terminé/);
+  await page.click('#open-board');
+  assert.match(await text(page, '#lore-board tr[data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Terminé/);
+  assert.equal(await page.locator('#lore-board tbody button').count(), 0);
+  await page.keyboard.press('Escape');
+  await page.screenshot({ path: `${out}/${tag}-5-apres-rechargement.png` });
+}
+
+await ready();
+const scenarios = [
+  ['3d', { query: '?renderer=3d' }, { expect3d: true, kind: '3d', models: 'loaded' }],
+  ['2d', { query: '?renderer=2d' }, { kind: '2d' }],
+  ['3d-sans-glb', { query: '?renderer=3d', route: ['**/models/**', r => r.abort()] }, { expect3d: true, kind: '3d', models: 'failed' }],
+  ['webgl-desactive', { args: ['--disable-webgl', '--disable-3d-apis'] }, { kind: '2d' }]
+];
+for (const [tag, options, expected] of scenarios) {
+  await session('golem [' + tag + ']', options, async page => {
+    assert.equal(await page.evaluate(() => document.body.dataset.renderer), expected.kind);
+    await journey(page, tag, expected);
+    if (expected.models) {   // chargés après la première frame, donc après la connexion
+      await page.waitForFunction(() => window.__guildopsRender?.stats()?.models !== 'pending');
+      assert.equal((await page.evaluate(() => window.__guildopsRender.stats())).models, expected.models);
+    }
+    if (compose && tag === '3d') await outage(page);
+    await repair(page, tag, expected);
+    assert.equal(await page.evaluate(() => document.body.dataset.renderer), expected.kind, 'pas de bascule inattendue');
+  });
+}
+console.log('PASS: quête golem en 3D, 2D, sans GLB, sans WebGL' + (compose ? ' + panne/reprise API au milieu de la quête' : ''));
