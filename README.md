@@ -57,6 +57,38 @@ node scripts/probe.mjs --base http://127.0.0.1:8080 --interval-ms 1000 --duratio
 - La sonde enregistre un échec comme une mesure (`status 0` et la cause), distingue `healthz` / `readyz` / jeu, et recrée son jeton si besoin. Elle donne des **comptes bruts** : définir le SLI et le calcul est le travail du TP07.
 - Une exécution ne prouve rien : répéter. Sorties dans `artifacts/` (ignoré par git).
 
+## Métriques (TP07)
+`GET /metrics` expose des compteurs au format texte Prometheus, sans dépendance ni collecteur imposé :
+- `guildops_http_requests_total{method,route,status}` : requêtes terminées ;
+- `guildops_http_request_duration_seconds{route}` : histogramme de durée **côté serveur** (n'inclut pas le réseau ni le client) ;
+- `guildops_storage_ready{storage}` : 1 si la base répond au moment de la collecte, 0 sinon ;
+- `guildops_process_start_time_seconds` : démarrage du processus.
+```sh
+curl -s http://127.0.0.1:8080/metrics
+```
+Limites à connaître pour le TP07 : les compteurs **repartent de zéro à chaque redémarrage** de l'API et sont propres à chaque réplique ; une requête qui n'atteint jamais le serveur (API arrêtée, port fermé) n'y figure pas. La sonde (`scripts/probe.mjs`) voit ces échecs, les métriques non : les deux sources ne mesurent pas la même chose. Les étiquettes de route sont bornées (`static`, `api_other` pour le reste).
+
+## Sauvegarde, restauration isolée et intégrité (TP04 défi, TP11)
+Procédure exécutée telle quelle (voir `docs/validation-socle.md`). La restauration se fait dans une **autre pile** (nom de projet, port et volume distincts) : la pile d'origine n'est jamais touchée.
+```sh
+# 1. Sauvegarde logique (format custom) et empreinte du fichier
+docker compose exec -T db pg_dump -U guildops -d guildops --format=custom > guildops.dump
+sha256sum guildops.dump > guildops.dump.sha256
+# 2. Relevé d'intégrité de la source (lecture seule)
+docker compose exec -T db psql -U guildops -d guildops -X -q -A -t -f - < scripts/integrity.sql > integrity-source.txt
+# 3. Pile isolée : APP_PORT différent dans un second fichier d'environnement, base seule d'abord
+docker compose -p guildops-restore --env-file restore.env up -d --wait db
+sha256sum -c guildops.dump.sha256
+docker compose -p guildops-restore --env-file restore.env exec -T db pg_restore -U guildops -d guildops --no-owner --exit-on-error < guildops.dump
+docker compose -p guildops-restore --env-file restore.env up -d --wait app
+# 4. Comparaison : aucune sortie de diff = comptes, totaux d'inventaire et empreintes identiques
+docker compose -p guildops-restore --env-file restore.env exec -T db psql -U guildops -d guildops -X -q -A -t -f - < scripts/integrity.sql > integrity-restore.txt
+diff integrity-source.txt integrity-restore.txt
+# 5. Nettoyage de la pile isolée UNIQUEMENT (son propre volume)
+docker compose -p guildops-restore --env-file restore.env down -v
+```
+`scripts/integrity.sql` relève comptes, répartition des quêtes, totaux d'inventaire par objet et une empreinte MD5 des lignes triées, dans une seule transaction en lecture seule. Une empreinte égale montre que les données sont identiques ; une empreinte différente ne dit pas quelle ligne diffère. Le choix des critères go/no-go, de la fenêtre de coupure et du retour arrière reste le travail du TP11. Ne jamais lancer `down -v` sans `-p` explicite : sans lui, c'est le volume de la pile d'origine qui est supprimé.
+
 ## Rendu 3D isométrique (spike P2, branche non fusionnée)
 Rendu Three.js servi localement (aucun CDN), avec repli automatique sur le 2D d'origine si WebGL est indisponible. `?renderer=2d` force le 2D. Détails, résultats et liste des assets : [docs/rendu-3d.md](docs/rendu-3d.md).
 ```sh
@@ -65,8 +97,8 @@ E2E_URL=http://127.0.0.1:8080 node tests/e2e/renderer-fallback.mjs
 ```
 
 ## Organisation
-src/domain.mjs : transitions métier partagées ; src/postgres.mjs : stockage transactionnel ; src/seed.mjs : jeu de démo et reset ; src/server.mjs : adaptateur HTTP ; migrations/ : schéma ; public/ : rendu Canvas provisoire.
+src/domain.mjs : transitions métier partagées ; src/metrics.mjs : compteurs HTTP ; src/postgres.mjs : stockage transactionnel ; src/seed.mjs : jeu de démo et reset ; src/server.mjs : adaptateur HTTP ; migrations/ : schéma ; public/ : rendu Canvas provisoire.
 Les jetons sont stockés sous forme de hash ; les actions sont sérialisées par verrou joueur et les résultats idempotents enregistrés dans la même transaction. Le schéma initial ne gère qu'une quête ; il évoluera avec la prochaine tranche de gameplay.
 
 ## Limites
-Une quête seulement, position non contrôlée serveur, pas de multijoueur temps réel, pas d'authentification production, pas de sauvegarde/restauration qualifiée, test navigateur non branché sur la CI ; pas de métriques côté serveur (`/metrics` volontairement absent). Dépendances verrouillées par package-lock.json (npm ci). Images Docker par tags, digests à figer avant diffusion. La disponibilité ne peut pas être déduite de la présence des healthchecks. Litmus et chaos avancé facultatifs (P3).
+Une quête seulement, position non contrôlée serveur, pas de multijoueur temps réel, pas d'authentification production, sauvegarde logique à la demande seulement (pas de sauvegarde planifiée ni de PITR : le RPO est l’intervalle entre deux dumps), test navigateur non branché sur la CI ; métriques minimales en mémoire du processus (pas de collecteur ni de tableau de bord fournis). Dépendances verrouillées par package-lock.json (npm ci). Images Docker par tags, digests à figer avant diffusion. La disponibilité ne peut pas être déduite de la présence des healthchecks. Litmus et chaos avancé facultatifs (P3).
