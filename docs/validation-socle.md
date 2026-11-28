@@ -45,6 +45,15 @@ Projet `guildops-hebergeur`, port 18443, `caddy:2.10-alpine` téléchargé pour 
 
 Non couvert : aucun cloud réel n'a été utilisé (aucun compte ni coût engagé) ; les droits AWS Academy restent à vérifier par le formateur.
 
+## Intégration des assets validés (après le socle)
+| Contrôle | Résultat observé |
+|---|---|
+| `npm test` + `node --check` du client | 18/18 ; syntaxe OK |
+| Routes ajoutées | `GLTFLoader.js`, `SkeletonUtils.js`, `BufferGeometryUtils.js`, 2 GLB en `model/gltf-binary` ; chemin `../` hors liste : 404 |
+| Parcours navigateur 3D + panne/reprise d'API (`--compose`) | PASS |
+| Parcours navigateur 2D | PASS |
+| `renderer-fallback.mjs` | 7 scénarios OK, dont `3d-modeles-injoignables` (primitives conservées, quête complète) ; modèles `loaded` en nominal |
+
 ## Non validé
 - Une seule machine Linux, images en cache ; Docker Desktop, proxy d'école et premier téléchargement non testés.
 - Aucun temps de résolution étudiant.
