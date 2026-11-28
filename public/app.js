@@ -2,17 +2,21 @@ import { mountRenderer } from './render/mount.js';
 import { frameFrom, parseRendererPreference } from './render/scene-model.js';
 const $ = id => document.getElementById(id);
 let token = localStorage.getItem('guildops-token'), player, world, pos, busy = false, view = null;
+// État d'affichage seulement (jamais envoyé au serveur) : quête suivie dans le journal et lien API perdu.
+let followed = null, linkDown = false;
 // La couche de rendu est isolée : elle reçoit une frame dérivée de l'état, jamais l'inverse.
 mountRenderer({ canvas: $('world'), preference: parseRendererPreference(location.search), note: $('renderer-note') })
   .then(v => { view = v; window.__guildopsRender = v; if (world && player) draw(); });
-const status = message => { $('status').textContent = message; };
+// tone : info | ok | warn (refus métier) | error (serveur injoignable) — couleur doublée par le texte.
+const status = (message, tone = 'info') => { const s = $('status'); s.textContent = message; s.dataset.tone = tone; };
 // Habillage narratif facultatif : s'il ne charge pas, les boutons restent masqués et le jeu continue.
 // Le tableau lit l'état réel des contrats (définitions serveur + snapshot joueur) et peut accepter
 // un contrat jouable via acceptMission ; le journal (#missions) offre la même acceptation sans lui.
 let lore = null;
 import('./lore/lore-ui.js')
   .then(m => { lore = m.mountLore({ registryButton: $('open-registry'), boardButton: $('open-board'), guildmasterNote: $('guildmaster-note'), questStatus: () => player?.quest,
-    missions: () => missions(), onAccept: id => acceptMission(id), busy: () => busy }); })
+    missions: () => missions(), onAccept: id => acceptMission(id), busy: () => busy, itemName });
+    if (player) render(); })
   .catch(e => console.warn('[GuildOps] Habillage narratif indisponible :', e?.message || e));
 async function api(path, options = {}) {
   const headers = { ...options.headers };
@@ -38,42 +42,182 @@ function contextual() {
   if (!place) return null;
   for (const m of missions()) {
     const step=m.state.status==='active'&&m.steps[m.state.step];
-    if (step&&step.target===place.id) return { place, action:step.action, label:step.label };
+    if (step&&step.target===place.id) return { place, action:step.action, label:step.label, current:true };
   }
   const step=missions().flatMap(m=>m.steps).find(s=>s.target===place.id);
-  return step ? { place, action:step.action, label:step.label } : null;
+  return step ? { place, action:step.action, label:step.label, current:false } : null;
 }
+
+// ---------- Présentation (aucune donnée métier propre : tout vient de world / player) ----------
 const STATUS={locked:'Verrouillé',available:'Disponible',active:'En cours',complete:'Terminé'};
-function renderMissions() {
+const WELCOME={available:'Disponible',active:'En cours',complete:'Terminée'};
+// Nom affiché d'un objet : libellé serveur (world.items) ; le badge d'accueil n'y figure pas (contrat M1b).
+const LOCAL_ITEM_NAMES={'badge-guilde':'Badge de guilde'};
+const ITEM_ICONS={'badge-guilde':'i-crest','piece-golem':'i-gear','badge-maintenance':'i-medal'};
+const itemName = id => world?.items?.[id] || LOCAL_ITEM_NAMES[id] || id;
+const SVG='http://www.w3.org/2000/svg';
+function icon(name, cls='icon') {
+  const svg=document.createElementNS(SVG,'svg'); svg.setAttribute('class',cls); svg.setAttribute('aria-hidden','true');
+  const use=document.createElementNS(SVG,'use'); use.setAttribute('href','#'+name); svg.append(use); return svg;
+}
+function el(tag, cls, ...children) {
+  const node=document.createElement(tag); if (cls) node.className=cls;
+  node.append(...children.filter(c=>c!=null&&c!==false)); return node;
+}
+const initials = name => String(name).split(/[\s-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const hue = id => [...String(id)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+function crest(node, { id, name, kind = 'hero', iconName }) {
+  node.dataset.kind=kind; node.style.setProperty('--crest-hue', hue(id||name||'x'));
+  node.replaceChildren(iconName ? icon(iconName) : initials(name||'?'));
+}
+const placeById = id => (world.places||[]).find(p=>p.id===id);
+const targetName = id => id==='guildmaster' ? world.npc.name : placeById(id)?.name || id;
+
+// Quête suivie : choix local, sinon la première mission active, puis l'accueil, puis un contrat disponible.
+function followedId() {
+  const ms=missions();
+  if (followed && (followed==='welcome' || ms.some(m=>m.id===followed))) return followed;
+  return ms.find(m=>m.state.status==='active')?.id
+    || (player.quest!=='complete' ? 'welcome' : ms.find(m=>m.state.status==='available')?.id || ms.at(-1)?.id || 'welcome');
+}
+function follow(id) { followed=id; render(); }
+function followButton(btn, id, current) {
+  btn.dataset.follow=id; btn.setAttribute('aria-pressed', String(current));
+  btn.textContent = current ? 'Quête suivie' : 'Suivre cette quête';
+  btn.onclick = current ? null : () => follow(id);
+}
+
+function renderWelcome(isFollowed) {
+  const q=player.quest, card=$('welcome-card');
+  card.dataset.state=q; card.classList.toggle('is-followed', isFollowed);
+  $('welcome-title').textContent=world.quest?.title||'Bienvenue à la guilde';
+  const chip=$('welcome-chip'); chip.dataset.state=q; chip.textContent=WELCOME[q];
+  // Résumé textuel historique (#quest) : conservé tel quel pour les tests et le TP, lu par les scripts.
+  $('quest').textContent=({available:'Bienvenue à la guilde — disponible',active:'Parle au maître de guilde',complete:'Quête terminée'})[q];
+  const objective=$('welcome-objective');
+  objective.replaceChildren(el('span','label','Objectif : '), ({available:'Rejoins le maître de guilde au centre du village et accepte sa quête.',
+    active:'Parle au maître de guilde.', complete:'Tu es membre de la guilde.'})[q]);
+  const reward=world.quest?.reward;
+  $('welcome-target').replaceChildren(...(q==='complete'
+    ? [icon('i-check'), 'Récompense reçue : '+itemName(reward)]
+    : [icon('i-target'), 'Cible : '+world.npc.name+', au centre du village']));
+  $('welcome-reward').hidden=q==='complete'||!reward;
+  $('welcome-reward').replaceChildren(icon(ITEM_ICONS[reward]||'i-pouch'), 'Récompense : '+itemName(reward));
+  followButton(card.querySelector('.follow-btn'), 'welcome', isFollowed);
+}
+
+function renderMissions(followedMission) {
   const box=$('missions'); box.replaceChildren();
   for (const m of missions()) {
-    const s=m.state, div=document.createElement('div');
-    div.className='mission mission-'+s.status; div.dataset.mission=m.id;
-    const line=(cls,text)=>{const p=document.createElement('p');p.className=cls;p.textContent=text;div.append(p);};
-    line('mission-title',m.title+' — '+STATUS[s.status]);
+    const s=m.state, isFollowed=m.id===followedMission;
+    const card=el('article','quest-card mission mission-'+s.status+(isFollowed?' is-followed':''));
+    card.dataset.mission=m.id; card.dataset.state=s.status;
+    // Ligne de titre lue d'un bloc (« Golem de maintenance — En cours ») : le tiret reste dans le texte.
+    const chip=el('span','chip',STATUS[s.status]); chip.dataset.state=s.status;
+    card.append(el('div','quest-head', el('h3','mission-title', m.title, el('span','sep',' — '), chip)));
     if (s.status==='active') {
-      line('mission-objective','Objectif : '+m.steps[s.step].objective);
-      line('mission-progress','Étape '+(s.step+1)+' / '+s.total);
+      card.append(el('p','mission-objective', el('span','label','Objectif : '), m.steps[s.step].objective));
+      const bar=el('span','bar'); bar.setAttribute('aria-hidden','true'); bar.append(el('i')); bar.firstChild.style.width=(s.step/s.total*100)+'%';
+      card.append(el('div','mission-progress', el('span',null,'Étape '+(s.step+1)+' / '+s.total), bar));
+      const steps=el('ol','steps'); steps.setAttribute('aria-label','Étapes du contrat');
+      m.steps.forEach((step,i)=>{
+        if (i<s.step) steps.append(el('li','done', icon('i-check'), el('span',null, el('span','sr-only','Fait : '), step.objective)));
+        else if (i===s.step) steps.append(el('li','current', icon('i-target'), el('span',null, el('span','sr-only','En cours : '), step.objective+' (cible : '+targetName(step.target)+')')));
+        else steps.append(el('li','todo', icon('i-hourglass'), el('span',null,'Étape à découvrir')));
+      });
+      card.append(steps);
     } else if (s.status==='available') {
-      line('mission-objective','Contrat proposé au tableau des contrats.');
-      const b=document.createElement('button'); b.type='button'; b.className='mission-accept'; b.textContent='Accepter le contrat';
-      b.disabled=busy; b.onclick=()=>acceptMission(m.id); div.append(b);
-    } else if (s.status==='locked') line('mission-objective','Termine d’abord la quête d’accueil.');
-    else line('mission-progress','Étapes '+s.total+' / '+s.total+' — récompense : '+(world.items?.[m.reward]||m.reward));
-    box.append(div);
+      card.append(el('p','mission-objective','Contrat proposé au tableau des contrats.'));
+      const b=el('button','btn btn-primary btn-sm mission-accept', icon('i-quill'), 'Accepter le contrat'); b.type='button';
+      b.disabled=busy; b.onclick=()=>acceptMission(m.id); card.append(b);
+    } else if (s.status==='locked') card.append(el('p','mission-objective', icon('i-lock'), ' Termine d’abord la quête d’accueil.'));
+    else card.append(el('p','mission-progress','Étapes '+s.total+' / '+s.total+' — récompense : '+itemName(m.reward)));
+    if (s.status!=='complete' && m.reward) card.append(el('p','mission-reward', icon(ITEM_ICONS[m.reward]||'i-pouch'), 'Récompense : '+itemName(m.reward)));
+    if (m.description && isFollowed && s.status!=='active') card.append(el('p','lore-note', m.description));
+    const fb=el('button','follow-btn'); fb.type='button'; followButton(fb, m.id, isFollowed); card.append(fb);
+    box.append(card);
   }
-  const c=contextual();
-  $('interact').textContent=c?c.label:'Interagir';
-  $('interact').disabled=busy||!c;
 }
-function render() {
-  $('login').hidden=true;$('play').hidden=false;
-  $('hero').textContent=player.name;
-  $('quest').textContent=({available:'Bienvenue à la guilde — disponible',active:'Parle au maître de guilde',complete:'Quête terminée'})[player.quest];
-  $('inventory').textContent=Object.entries(player.inventory).map(([k,v])=>k+' × '+v).join(', ')||'Vide';
+
+function renderInventory() {
+  const entries=Object.entries(player.inventory);
+  // Résumé textuel historique (#inventory) : même format qu'avant la refonte (« id × n »).
+  $('inventory').textContent=entries.map(([k,v])=>k+' × '+v).join(', ')||'Vide';
+  const grid=$('inventory-grid'); grid.replaceChildren();
+  if (!entries.length) { grid.append(el('li','inv-empty','Ton sac est vide. Les récompenses de quête apparaîtront ici.')); return; }
+  for (const [id,n] of entries) {
+    const slot=el('li','inv-slot'); slot.dataset.item=id; slot.title=itemName(id)+' × '+n;
+    const qty=el('span','inv-qty','×'+n);
+    slot.append(el('span','inv-icon', icon(ITEM_ICONS[id]||'i-pouch'), qty), el('span','inv-name', itemName(id)));
+    grid.append(slot);
+  }
+}
+
+// Carte de rencontre : qui est à portée, sa réplique, l'action réellement possible et pourquoi sinon.
+function renderEncounter(followedQuest) {
+  const box=$('encounter'), c=contextual(), nearMaster=near();
+  const hint=$('action-hint'); hint.textContent=''; delete hint.dataset.tone;
+  $('accept').hidden=!(nearMaster && player.quest==='available');
+  $('talk').hidden=!nearMaster;
+  $('interact').hidden=nearMaster;
   $('accept').disabled=busy||!near()||player.quest!=='available';
   $('talk').disabled=busy||!near();
-  renderMissions();
+  $('interact').textContent=c?c.label:'Interagir';
+  $('interact').disabled=busy||!c;
+  if (nearMaster) {
+    const hero=lore?.hero('guildmaster');
+    box.dataset.kind='hero';
+    crest($('encounter-crest'), { id: hero?.id||'guildmaster', name: hero?.name||world.npc.name });
+    $('encounter-name').textContent=hero?.name||world.npc.name;
+    $('encounter-role').textContent=hero ? 'Maître de guilde · '+hero.mmoRole : '';
+    $('encounter-line').textContent=hero ? '« '+hero.line+' »' : '';
+  } else if (c) {
+    const hero=lore?.hero(c.place.id), golem=c.place.kind==='golem';
+    const repaired=golem && c.place.repairedBy && player.quests?.[c.place.repairedBy]?.status==='complete';
+    box.dataset.kind=golem?'golem':'hero';
+    crest($('encounter-crest'), { id:c.place.id, name:c.place.name, kind:golem?'golem':'hero', iconName:golem?'i-gear':null });
+    $('encounter-name').textContent=hero?.name||c.place.name;
+    $('encounter-role').textContent=golem ? (repaired?'Réparé':'En panne') : hero ? hero.mmoRole+' · '+hero.role : '';
+    $('encounter-line').textContent=golem ? (repaired?'Il range enfin autre chose.':'Il boucle sur la même tâche depuis mardi.') : hero ? '« '+hero.line+' »' : '';
+    // Action hors de l'étape en cours : on ne la présente pas comme valide ; le serveur tranchera.
+    if (!c.current) { hint.textContent='Ce n’est pas l’étape en cours : le serveur la refusera.'; hint.dataset.tone='warn'; }
+  } else {
+    box.dataset.kind='none';
+    crest($('encounter-crest'), { id:'none', kind:'none', iconName:'i-compass' });
+    $('encounter-name').textContent='Aucune cible à portée';
+    $('encounter-role').textContent='';
+    $('encounter-line').textContent=nextHint(followedQuest);
+    hint.textContent='Approche-toi d’une cible pour agir.';
+  }
+  $('busy-note').hidden=!busy;
+  box.setAttribute('aria-busy', String(busy));
+}
+// Prochaine cible de la quête suivie, d'après l'état réel ; pas de chemin ni de position inventés.
+function nextHint(id) {
+  if (id==='welcome') return player.quest==='complete' ? 'Explore le village ou consulte le tableau des contrats.' : 'Prochaine cible : '+world.npc.name+', au centre du village.';
+  const m=missions().find(x=>x.id===id);
+  if (m?.state.status==='active') { const step=m.steps[m.state.step]; return 'Prochaine cible : '+targetName(step.target)+' — « '+step.label+' ».'; }
+  if (m?.state.status==='available') return 'Un contrat t’attend au tableau des contrats.';
+  return 'Explore le village ou consulte le tableau des contrats.';
+}
+
+let screenShown=null;
+function screen(name) {
+  if (screenShown===name) return;
+  screenShown=name; document.body.dataset.screen=name;
+  $('login').hidden=name!=='title'; $('play').hidden=name!=='game';
+  (name==='game' ? $('status-slot') : $('login-status-slot')).append($('status'));
+}
+function render() {
+  screen('game');
+  $('hero').textContent=player.name;
+  crest($('hero-crest'), { id:player.id||player.name, name:player.name });
+  $('link-alert').hidden=!linkDown;
+  const f=followedId();
+  renderWelcome(f==='welcome');
+  renderMissions(f);
+  renderInventory();
+  renderEncounter(f);
   lore?.refresh();
   draw();
 }
@@ -84,38 +228,81 @@ function move(dx,dy) {
   if((world.places||[]).some(p=>p.x===x&&p.y===y)) return;
   pos={x,y};render();
 }
-async function enter(p) { world=await api('/api/world');player=p;pos={...world.spawn};render(); }
+async function enter(p) { world=await api('/api/world');player=p;pos={...world.spawn};linkDown=false;render(); }
 async function action(path,body,{ requireNear=true }={}) {
   if(busy||(requireNear&&!near())) return;
   busy=true;render();
   try {
     const result=await api(path,{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},...(body?{body:JSON.stringify(body)}:{})});
-    player=result.player;status(result.message);
+    player=result.player;linkDown=false;status(result.message,'ok');
   } catch(e){
     if(e.status>=400&&e.status<500&&e.status!==401){
       // Refus métier (ordre, cible, objet manquant) : on relit l'état confirmé par le serveur.
-      status('Action refusée : '+e.message);
+      linkDown=false;status('Action refusée : '+e.message,'warn');
       try{player=await api('/api/players/me');}catch{}
-    } else status('Action non confirmée : '+e.message+' ; réessaie après rétablissement.');
+    } else { linkDown=!e.status||e.status>=500; status('Action non confirmée : '+(e.status?e.message:'serveur injoignable')+' ; réessaie après rétablissement.','error'); }
   }
   finally{busy=false;render();}
 }
 function acceptMission(id) { return action('/api/quests/'+encodeURIComponent(id)+'/accept',null,{requireNear:false}); }
+
+// ---------- Écran titre : création, reprise de session, erreurs ----------
+function setJoining(on) {
+  const b=$('join').querySelector('button');
+  b.disabled=on; $('name').readOnly=on;
+  $('join-label').textContent=on?'Entrée en cours…':'Rejoindre la guilde';
+}
 $('join').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(busy)return;busy=true;
-  try{const result=await api('/api/players',{method:'POST',body:JSON.stringify({name:$('name').value})});token=result.token;localStorage.setItem('guildops-token',token);await enter(result.player);status('Bienvenue au village !');}
-  catch(e){status(e.message);}
-  finally{busy=false;if(player)render();}
+  if(busy)return;
+  const name=$('name').value.trim();
+  if(!name){ status('Donne un nom à ton aventurier (1 à 32 caractères).','warn'); $('name').focus(); return; }
+  busy=true;setJoining(true);
+  try{const result=await api('/api/players',{method:'POST',body:JSON.stringify({name:$('name').value})});token=result.token;localStorage.setItem('guildops-token',token);await enter(result.player);status('Bienvenue au village !','ok');}
+  catch(e){status(e.status ? e.message : 'Serveur injoignable : impossible de rejoindre la guilde pour l’instant. Réessaie dans un moment.','error');}
+  finally{busy=false;setJoining(false);if(player)render();}
 });
 $('accept').onclick=()=>action('/api/quests/welcome/accept');
 $('talk').onclick=()=>action('/api/interactions',{action:'talk',target:'guildmaster'});
 $('interact').onclick=()=>{const c=contextual();if(c)action('/api/interactions',{action:c.action,target:c.place.id},{requireNear:false});};
-$('logout').onclick=()=>{if(busy)return;localStorage.removeItem('guildops-token');token=null;player=null;$('play').hidden=true;$('login').hidden=false;status('Session locale effacée.');};
-document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>move(...b.dataset.move.split(',').map(Number)));
-const keys={ArrowUp:[0,-1],z:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],q:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};
-window.addEventListener('keydown',e=>{if(!player||e.target instanceof HTMLInputElement)return;const delta=keys[e.key];if(delta){e.preventDefault();move(...delta);}});
-if(token) {
-  try{await enter(await api('/api/players/me'));status('Session retrouvée.');}
-  catch(e){if(e.status===401){localStorage.removeItem('guildops-token');token=null;status('Session inconnue ou expirée : reconnecte-toi avec un nouveau personnage.');}else status('Serveur indisponible. Recharge la page pour retrouver la session.');}
+function forget(message) {
+  localStorage.removeItem('guildops-token');token=null;player=null;followed=null;linkDown=false;
+  $('restore').hidden=true;$('join').hidden=false;screen('title');status(message);
 }
+$('logout').onclick=()=>{if(busy)return;forget('Session locale effacée.');};
+document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>move(...b.dataset.move.split(',').map(Number)));
+// Navigation du carnet : Journal et Sac amènent la section à l'écran (utile sous la scène en mobile).
+for (const [btn,target] of [['nav-journal','journal-title'],['nav-inventory','inventory-title']])
+  $(btn).onclick=()=>{ $(target).scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); $(target).focus({preventScroll:true}); };
+// À propos : dialogue natif ; le focus revient au bouton qui l'a ouvert.
+const about=$('about');
+let aboutOpener=null;
+document.querySelectorAll('[data-open-about]').forEach(b=>b.onclick=()=>{aboutOpener=b;about.showModal();});
+about.querySelector('[data-close]').onclick=()=>about.close();
+about.addEventListener('click',e=>{if(e.target===about)about.close();});
+about.addEventListener('close',()=>aboutOpener?.focus());
+const keys={ArrowUp:[0,-1],z:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],q:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};
+// Pas de déplacement pendant une saisie ou quand un dialogue modal est ouvert.
+window.addEventListener('keydown',e=>{if(!player||e.target instanceof HTMLInputElement||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;const delta=keys[e.key];if(delta){e.preventDefault();move(...delta);}});
+
+// Reprise : on montre la recherche en cours, sans créer de joueur ni afficher le jeu avant la réponse.
+async function restore() {
+  $('restore').hidden=false;$('join').hidden=true;$('restore-actions').hidden=true;
+  document.querySelector('#restore .spinner').hidden=false;
+  $('restore-text').textContent='Retrouver ton aventurier…';
+  status('');
+  try{await enter(await api('/api/players/me'));status('Session retrouvée.','ok');}
+  catch(e){
+    if(e.status===401){forget('Session inconnue ou expirée : reconnecte-toi avec un nouveau personnage.');}
+    else{
+      document.querySelector('#restore .spinner').hidden=true;
+      $('restore-text').textContent='Ton aventurier n’a pas pu être retrouvé.';
+      $('restore-actions').hidden=false;
+      status('Serveur indisponible : réessaie dans un moment. Ta session est conservée sur cet appareil.','error');
+    }
+  }
+}
+$('restore-retry').onclick=()=>restore();
+$('restore-new').onclick=()=>forget('Session locale effacée : tu peux créer un nouvel aventurier.');
+screen('title');
+if(token) await restore();

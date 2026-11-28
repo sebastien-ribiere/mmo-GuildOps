@@ -1,0 +1,450 @@
+{
+  "clavier": {
+    "premierFocus": "name",
+    "focusApresEchap": "open-board",
+    "deplacementBloqueSousModale": true,
+    "actionAuClavier": true
+  },
+  "captures": [
+    {
+      "capture": "1366x768-01-accueil",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": null,
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-02-jeu-arrivee",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-03-accueil-termine",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-04-tableau-contrats",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-05-golem-inspecte",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-06-piece-recue-inventaire",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-07-registre",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-08-panne-api",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-09-golem-repare",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-10-session-retrouvee",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-11-reconnexion-impossible",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": null,
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-01-accueil",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": null,
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-02-jeu-arrivee",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "1329x864",
+        "ratio": 1.538,
+        "bottom": 933,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-03-accueil-termine",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "1329x864",
+        "ratio": 1.538,
+        "bottom": 933,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-04-tableau-contrats",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "1329x864",
+        "ratio": 1.538,
+        "bottom": 933,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-05-golem-inspecte",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "1329x864",
+        "ratio": 1.538,
+        "bottom": 933,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-06-piece-recue-inventaire",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "1329x864",
+        "ratio": 1.538,
+        "bottom": 933,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-07-registre",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "1329x864",
+        "ratio": 1.538,
+        "bottom": 933,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-08-panne-api",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "1329x864",
+        "ratio": 1.538,
+        "bottom": 933,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-09-golem-repare",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "1329x864",
+        "ratio": 1.538,
+        "bottom": 933,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-10-session-retrouvee",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "1329x864",
+        "ratio": 1.538,
+        "bottom": 933,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "1920x1080-11-reconnexion-impossible",
+      "viewport": "1920x1080",
+      "horizontalScroll": false,
+      "pageHeight": 1080,
+      "clipped": [],
+      "covered": [],
+      "canvas": null,
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-12-jeu-2d",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "2d"
+    },
+    {
+      "capture": "1366x768-13-fallback-webgl",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "2d"
+    },
+    {
+      "capture": "1366x768-14-accueil-erreur",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": null,
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-15-focus-clavier-accueil",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": null,
+      "renderer": "3d"
+    },
+    {
+      "capture": "1366x768-16-focus-clavier-jeu",
+      "viewport": "1366x768",
+      "horizontalScroll": false,
+      "pageHeight": 768,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "849x552",
+        "ratio": 1.538,
+        "bottom": 621,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "360-01-accueil",
+      "viewport": "360x740",
+      "horizontalScroll": false,
+      "pageHeight": 794,
+      "clipped": [],
+      "covered": [],
+      "canvas": null,
+      "renderer": "3d"
+    },
+    {
+      "capture": "360-02-jeu",
+      "viewport": "360x740",
+      "horizontalScroll": false,
+      "pageHeight": 1344,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "342x222",
+        "ratio": 1.541,
+        "bottom": 392,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "360-03-tableau",
+      "viewport": "360x740",
+      "horizontalScroll": false,
+      "pageHeight": 1344,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "342x222",
+        "ratio": 1.541,
+        "bottom": 392,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    },
+    {
+      "capture": "zoom200-01-accueil",
+      "viewport": "683x384",
+      "horizontalScroll": false,
+      "pageHeight": 733,
+      "clipped": [],
+      "covered": [],
+      "canvas": null,
+      "renderer": "3d"
+    },
+    {
+      "capture": "zoom200-02-jeu",
+      "viewport": "683x384",
+      "horizontalScroll": false,
+      "pageHeight": 1263,
+      "clipped": [],
+      "covered": [],
+      "canvas": {
+        "css": "665x432",
+        "ratio": 1.539,
+        "bottom": 189,
+        "inViewport": true
+      },
+      "renderer": "3d"
+    }
+  ]
+}

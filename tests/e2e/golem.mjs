@@ -69,12 +69,12 @@ async function journey(page, tag, { expect3d = false } = {}) {
   await page.click('#open-board');
   const board = page.locator('#lore-board');
   await board.waitFor({ state: 'visible' });
-  assert.equal(await board.locator('tbody button').count(), 1);
-  assert.equal(await board.locator('tr.lore-unavailable').count(), 19);
-  assert.match(await text(page, '#lore-board tr[data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Disponible/);
-  await board.locator('tr[data-contract="golem-de-maintenance"] button').click();
+  assert.equal(await board.locator('.contract-list button').count(), 1);
+  assert.equal(await board.locator('.lore-unavailable').count(), 19);
+  assert.match(await text(page, '#lore-board [data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Disponible/);
+  await board.locator('[data-contract="golem-de-maintenance"] button').click();
   await statusIs(page, /Contrat accepté/);
-  assert.match(await text(page, '#lore-board tr[data-contract="golem-de-maintenance"] .lore-status'), /En cours \(étape 1 \/ 3\)/);
+  assert.match(await text(page, '#lore-board [data-contract="golem-de-maintenance"] .lore-status'), /En cours \(étape 1 \/ 3\)/);
   await page.screenshot({ path: `${out}/${tag}-1-contrat-accepte.png` });
   await page.keyboard.press('Escape');
   await board.waitFor({ state: 'hidden' });
@@ -137,8 +137,8 @@ async function repair(page, tag, { expect3d = false } = {}) {
   assert.equal(await text(page, '#inventory'), 'badge-guilde × 1, badge-maintenance × 1');
   assert.match(await mission(page), /Terminé/);
   await page.click('#open-board');
-  assert.match(await text(page, '#lore-board tr[data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Terminé/);
-  assert.equal(await page.locator('#lore-board tbody button').count(), 0);
+  assert.match(await text(page, '#lore-board [data-contract="golem-de-maintenance"] .lore-status'), /Jouable — Terminé/);
+  assert.equal(await page.locator('#lore-board .contract-list button').count(), 0);
   await page.keyboard.press('Escape');
   await page.screenshot({ path: `${out}/${tag}-5-apres-rechargement.png` });
 }
