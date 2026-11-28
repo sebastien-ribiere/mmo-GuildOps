@@ -89,6 +89,12 @@ docker compose -p guildops-restore --env-file restore.env down -v
 ```
 `scripts/integrity.sql` relève comptes, répartition des quêtes, totaux d'inventaire par objet et une empreinte MD5 des lignes triées, dans une seule transaction en lecture seule. Une empreinte égale montre que les données sont identiques ; une empreinte différente ne dit pas quelle ligne diffère. Le choix des critères go/no-go, de la fenêtre de coupure et du retour arrière reste le travail du TP11. Ne jamais lancer `down -v` sans `-p` explicite : sans lui, c'est le volume de la pile d'origine qui est supprimé.
 
+## Repli local du TP08 : hébergeur simulé
+Quand le cloud autorisé n'est pas disponible : frontal HTTPS seul publié, API non publiée, base sur réseau interne sans sortie, conteneurs en lecture seule et sous quotas, procédure de destruction vérifiée. Ce n'est pas un cloud ; ses limites sont listées dans [deploy/hebergeur-local/README.md](deploy/hebergeur-local/README.md).
+```sh
+docker compose -p guildops-hebergeur --env-file hebergeur.env -f deploy/hebergeur-local/compose.yaml up -d --build --wait
+```
+
 ## Rendu 3D isométrique (spike P2, branche non fusionnée)
 Rendu Three.js servi localement (aucun CDN), avec repli automatique sur le 2D d'origine si WebGL est indisponible. `?renderer=2d` force le 2D. Détails, résultats et liste des assets : [docs/rendu-3d.md](docs/rendu-3d.md).
 ```sh

@@ -1,0 +1,76 @@
+# TP08 — repli local : « hébergeur simulé », distinct de la pile du TP03 (compose.yaml à la racine).
+# Lancer TOUJOURS avec un nom de projet explicite :
+#   docker compose -p guildops-hebergeur --env-file hebergeur.env -f deploy/hebergeur-local/compose.yaml up -d --build --wait
+# Différences volontaires avec le TP03 : entrée unique HTTPS par un frontal, API non publiée,
+# base sur un réseau interne sans sortie, conteneurs en lecture seule, sans privilèges, avec quotas.
+name: guildops-hebergeur
+services:
+  proxy:
+    image: caddy:2.10-alpine
+    ports:
+      - "127.0.0.1:${PROXY_PORT:-8443}:${PROXY_PORT:-8443}"
+    environment:
+      PROXY_PORT: ${PROXY_PORT:-8443}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy-data:/data
+    networks: [front]
+    depends_on:
+      app:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/config, /tmp]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits: { cpus: "0.50", memory: 128M }
+    restart: unless-stopped
+  app:
+    build: ../..
+    environment:
+      DATABASE_URL: postgres://guildops:${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans hebergeur.env}@db:5432/guildops
+    networks: [front, back]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits: { cpus: "${APP_CPUS:-1.0}", memory: 256M }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8080/readyz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: guildops
+      POSTGRES_USER: guildops
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks: [back]
+    shm_size: 128m
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 512M }
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guildops -d guildops"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+networks:
+  front: {}
+  back:
+    internal: true   # aucune route vers l'extérieur ni depuis l'hôte : seule l'API joint la base
+volumes:
+  db-data: {}
+  proxy-data: {}

@@ -1,0 +1,26 @@
+# Frontal de l'« hébergeur simulé » : seul point d'entrée, HTTPS avec l'autorité locale de Caddy.
+# Le certificat n'est pas reconnu par le navigateur : c'est une limite assumée du repli local.
+{
+	admin off
+}
+https://localhost:{$PROXY_PORT:8443} {
+	tls internal
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=300"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+	# /metrics reste interne : on ne publie pas l'observabilité sur l'entrée publique.
+	@internal path /metrics
+	respond @internal "Introuvable" 404
+	reverse_proxy app:8080 {
+		health_uri /readyz
+		health_interval 5s
+	}
+	log {
+		output stdout
+		format json
+	}
+}
