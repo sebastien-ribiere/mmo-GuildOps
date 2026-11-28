@@ -68,7 +68,7 @@ const STATUS={locked:'Verrouillé',available:'Disponible',active:'En cours',comp
 const WELCOME={available:'Disponible',active:'En cours',complete:'Terminée'};
 // Nom affiché d'un objet : libellé serveur (world.items) ; le badge d'accueil n'y figure pas (contrat M1b).
 const LOCAL_ITEM_NAMES={'badge-guilde':'Badge de guilde'};
-const ITEM_ICONS={'badge-guilde':'i-crest','piece-golem':'i-gear','badge-maintenance':'i-medal','chapeau-maire':'i-hat','badge-chapelier':'i-medal'};
+const ITEM_ICONS={'badge-guilde':'i-crest','piece-golem':'i-gear','badge-maintenance':'i-medal','chapeau-maire':'i-hat','badge-chapelier':'i-medal','lot-fixations':'i-bolt','badge-pont':'i-medal'};
 const itemName = id => world?.items?.[id] || LOCAL_ITEM_NAMES[id] || id;
 const SVG='http://www.w3.org/2000/svg';
 function icon(name, cls='icon') {
@@ -185,15 +185,14 @@ function talkLines(hero) {
   const during=Object.entries(hero.during||{}).filter(([q])=>player.quests?.[q]?.status==='active').map(([,l])=>l);
   return [...during, ...done, ...hero.talk];
 }
-// Cibles sans fiche de membre (golem, arbre, maire) : rôle et ligne de narration selon l'état réel du joueur.
+// Cibles sans fiche de membre (golem, arbre, maire, pont, dépôt) : rôle et ligne de narration lus dans
+// les données serveur (world.places[].card, [avant, après]) selon l'état réel de CE joueur.
 // Le maire est un PNJ secondaire (docs/19) : pas de biographie, pas de Saluer/Parler, seulement l'action de quête.
 function placeCard(place) {
-  const repaired=place.repairedBy && player.quests?.[place.repairedBy]?.status==='complete';
-  const done=place.doneAt && reached(player, place.doneAt);
-  if (place.kind==='golem') return { kind:'golem', iconName:'i-gear', role:repaired?'Réparé':'En panne', line:repaired?'Il range enfin autre chose.':'Il boucle sur la même tâche depuis mardi.' };
-  if (place.kind==='tree') return { kind:'golem', iconName:'i-hat', role:done?'Sans chapeau':'Un chapeau dans les branches', line:done?'Plus rien dans les branches : le chapeau a été décroché.':'Un chapeau pend à une branche basse, à portée de main.' };
-  if (place.id==='maire') return { kind:'hero', role:'Maire du village', line:done?'Chapeau sur la tête, il fait comme si de rien n’était.':'Tête nue, il surveille l’arbre d’un air digne.' };
-  return { kind:'hero', role:'', line:'' };
+  const done=place.doneAt ? reached(player, place.doneAt) : Boolean(place.repairedBy && player.quests?.[place.repairedBy]?.status==='complete');
+  const card=place.card, i=done?1:0;
+  if (!card) return { kind:'hero', role:'', line:'' };
+  return { kind:card.crest||'hero', iconName:card.icon, role:card.role[i], line:card.line[i] };
 }
 function renderEncounter(followedQuest) {
   const box=$('encounter'), c=contextual(), nearMaster=near(), who=facing();

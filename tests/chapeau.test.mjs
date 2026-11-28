@@ -97,7 +97,8 @@ test('chapeau : joueurs indépendants, chapeau décroché et rendu pour ce joueu
   assert.equal(pb.quests[HAT].status, 'available');
   assert.equal(pb.inventory['chapeau-maire'], undefined);
   assert.throws(() => g.action(b, 'x', 'use', 'maire'), { status: 409 });
-  const look = p => Object.fromEntries(frameFrom(world, { x: 0, y: 0 }, p).places.filter(x => 'done' in x).map(x => [x.id, x.done]));
+  const mine = new Set(['arbre-chapeau', 'maire']);   // le pont a aussi un état personnel : vérifié dans pont.test.mjs
+  const look = p => Object.fromEntries(frameFrom(world, { x: 0, y: 0 }, p).places.filter(x => mine.has(x.id)).map(x => [x.id, x.done]));
   assert.deepEqual(look(pa), { 'arbre-chapeau': true, maire: false }, 'A : chapeau pris, pas encore rendu');
   assert.deepEqual(look(pb), { 'arbre-chapeau': false, maire: false }, 'B : chapeau toujours dans l’arbre');
   g.action(a, 's3', 'use', 'maire');

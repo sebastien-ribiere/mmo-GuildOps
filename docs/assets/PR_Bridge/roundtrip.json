@@ -1,0 +1,44 @@
+{
+  "objects": 2,
+  "meshes": 2,
+  "nodes": [
+    "PR_Bridge",
+    "PR_Bridge_Plank"
+  ],
+  "cameras": 0,
+  "lights": 0,
+  "triangles": 592,
+  "triangles_by_node": {
+    "PR_Bridge": 580,
+    "PR_Bridge_Plank": 12
+  },
+  "materials": 1,
+  "material": "M_PR_Bridge_Wood",
+  "texture": [
+    64,
+    64
+  ],
+  "interpolation": "Closest",
+  "bounds_blender_zup": {
+    "min": [
+      -0.41,
+      -1.83,
+      0.0
+    ],
+    "max": [
+      0.41,
+      1.83,
+      0.73
+    ]
+  },
+  "origin_on_ground_centered": true,
+  "transform_identity": true,
+  "plank_parented_to_bridge": true,
+  "plank_location": [
+    0.0,
+    0.0,
+    0.3075
+  ],
+  "bytes": 40524,
+  "ok": true
+}

@@ -39,7 +39,10 @@ test('rendu : la frame reflète l’état du contrôleur sans le modifier', () =
       { id: 'golem-mairie', kind: 'golem', x: 7, y: 5, label: 'Golem', marker: false, repaired: false },
       { id: 'alice-ux', kind: 'npc', x: 8, y: 12, label: 'Alice', marker: false, repaired: false },
       { id: 'arbre-chapeau', kind: 'tree', x: 8, y: 1, label: 'Arbre', marker: false, repaired: false, done: false },
-      { id: 'maire', kind: 'npc', x: 9, y: 3, label: 'Maire', marker: false, repaired: false, done: false }] });
+      { id: 'maire', kind: 'npc', x: 9, y: 3, label: 'Maire', marker: false, repaired: false, done: false },
+      { id: 'archibald-platform', kind: 'npc', x: 8, y: 8, label: 'Archibald', marker: false, repaired: false },
+      { id: 'pont', kind: 'bridge', x: 2, y: 16, label: 'Pont', marker: false, repaired: false, done: false },
+      { id: 'depot-bois', kind: 'woodpile', x: 6, y: 16, label: 'Dépôt', marker: false, repaired: false }] });
   assert.equal(JSON.stringify({ pos, player }), before);
   // Ancienne forme de /api/world (sans places) : la frame reste valide.
   assert.deepEqual(frameFrom({ size: 9, npc: world.npc }, pos, player).places, []);

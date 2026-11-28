@@ -8,10 +8,10 @@ import { ENCOUNTERS } from './encounters.js';
 import { RESIDENTS, SPOTS } from '../render/village-map.js';
 
 // Les douze membres sont dans le village (public/render/village-map.js) : Prudence au poste du maître
-// de guilde, Gérard et Alice cibles de quête (world.places), les neuf autres habitants sur la carte.
+// de guilde, Gérard, Alice et Archibald cibles de quête (world.places), les huit autres habitants sur la carte.
 export const GUILDMASTER_ID = 'prudence-productowner';
 // Cibles de quête placées sur la carte par le serveur (world.places) dont l'ID est celui d'un membre.
-const onBoard = new Set(['gerard-dev', 'alice-ux']);
+const onBoard = new Set(['gerard-dev', 'alice-ux', 'archibald-platform']);
 const spotOf = new Map([[GUILDMASTER_ID, SPOTS.guildmaster], ...[...onBoard].map(id => [id, SPOTS[id]]), ...RESIDENTS.map(r => [r.id, r.spot])]);
 const QUEST_STATUS = { available: 'Disponible', active: 'En cours', complete: 'Terminée' };
 const MISSION_STATUS = { locked: 'Verrouillé — termine d’abord l’accueil', available: 'Disponible', active: 'En cours', complete: 'Terminé' };

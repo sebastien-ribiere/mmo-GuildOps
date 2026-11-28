@@ -89,6 +89,35 @@ export function createRenderer2D(canvas) {
     ctx.fillStyle = '#f7e4b8'; ctx.font = '14px system-ui'; ctx.textAlign = 'center';
     ctx.fillText(p.done ? p.label : p.label + ' (chapeau)', a, b - 72);
   }
+  // Pont de la mare (« Le pont qui grince ») : la cible est son pied sud, l'ouvrage part vers le nord
+  // au-dessus de l'eau. Planche claire soulevée tant que CE joueur n'a pas resserré les fixations.
+  function questBridge(p) {
+    const x0 = p.x - 0.36, x1 = p.x + 0.36, y0 = p.y - 3.55, y1 = p.y + 0.1, h = 0.2;
+    prism(x0, y0, x1, y1, h, '#a8784f', '#85593a', '#6e4529');
+    ctx.strokeStyle = '#3b2717'; ctx.lineWidth = 1;
+    for (let y = y0 + 0.28; y < y1; y += 0.28) {
+      const [a, b] = iso(x0, y, h), [c, d] = iso(x1, y, h);
+      ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke();
+    }
+    const mid = p.y - 1.72, lift = p.done ? 0 : 0.3;
+    poly([iso(x0 + 0.02, mid - 0.12, h + 0.01), iso(x1 - 0.02, mid - 0.12, h + 0.01), iso(x1 - 0.02, mid + 0.12, h + 0.01 + lift), iso(x0 + 0.02, mid + 0.12, h + 0.01 + lift)], '#b8885c');
+    for (const x of [x0, x1]) {
+      for (let k = 0; k < 5; k++) { const [a, b] = iso(x, y0 + 0.1 + k * (y1 - y0 - 0.2) / 4, h); ctx.fillStyle = '#6e4529'; ctx.fillRect(a - 2, b - 16, 4, 16); }
+      const [a, b] = iso(x, y0 + 0.1, h + 0.45), [c, d] = iso(x, y1 - 0.1, h + 0.45);
+      ctx.strokeStyle = '#8a5c38'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke();
+    }
+    const [a, b] = iso(p.x, p.y);
+    ctx.fillStyle = '#f7e4b8'; ctx.font = '14px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(p.done ? p.label : p.label + ' (grince)', a, b - 40);
+  }
+  // Dépôt de bois : pile de planches et caisse de fixations.
+  function woodpile(p) {
+    prism(p.x - 0.4, p.y - 0.2, p.x + 0.1, p.y + 0.38, 0.5, '#b07f54', '#9e6e44', '#85593a');
+    prism(p.x + 0.08, p.y - 0.42, p.x + 0.4, p.y - 0.1, 0.45, '#9b7447', shade('#9b7447', 0.8), shade('#9b7447', 0.65));
+    const [a, b] = iso(p.x, p.y);
+    ctx.fillStyle = '#f7e4b8'; ctx.font = '14px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(p.label, a, b - 44);
+  }
   function tree(x, y) {
     const [a, b] = iso(x, y), dark = (x * 7 + y * 3) % 3 === 0;
     ctx.fillStyle = '#6b4a2e'; ctx.fillRect(a - 3, b - 14, 6, 14);
@@ -167,6 +196,8 @@ export function createRenderer2D(canvas) {
         ...RESIDENTS.filter(inMap).map(r => ({ d: r.x + r.y, draw: () => character(r.x, r.y, r.tunic[0], r.label) })),
         ...places.map(p => ({ d: p.x + p.y, draw: () => (p.kind === 'golem' ? golem(p.x, p.y, p.label, p.repaired)
           : p.kind === 'tree' ? questTree(p)
+          : p.kind === 'bridge' ? questBridge(p)
+          : p.kind === 'woodpile' ? woodpile(p)
           : character(p.x, p.y, PLACE_TUNICS[p.id]?.[0] || '#8a6a4a', p.label, { hat: p.done === true && p.id === 'maire' })) }))
       ];
       items.sort((a, b) => a.d - b.d).forEach(i => i.draw());
