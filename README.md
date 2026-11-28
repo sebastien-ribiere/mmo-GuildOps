@@ -36,6 +36,8 @@ E2E_URL=http://127.0.0.1:8080 node tests/e2e/browser.mjs --compose   # + panne e
 ```
 Parcours : création, déplacement clavier, quête, récompense, anti-doublon, rechargement. L'option `--compose` arrête puis recrée le conteneur `app` : ne l'utiliser que sur une pile de labo. Captures dans `artifacts/e2e/` (ignoré par git) ; exemples archivés dans `docs/preuves-e2e/`.
 
+Captures d'IHM et contrôles de mise en page (débordement, texte rogné, contrôle couvert, clavier, ressources tierces) : `E2E_URL=http://127.0.0.1:8080 node tests/e2e/ihm-captures.mjs artifacts/ihm` ; preuves archivées dans `docs/preuves-ihm/`.
+
 ## Jeu de données de démo et reset (P0-04)
 Cinq joueurs fictifs déterministes (identifiants et dates fixes) : `demo-token-nouveau` (quête disponible), `demo-token-quete` (quête active), `demo-token-termine` (quête terminée, badge) — inchangés — puis, pour la quête du golem, `demo-token-golem` (contrat en cours, pièce en poche, réparation à faire) et `demo-token-golem-repare` (contrat terminé, insigne). Ces jetons sont publics et valables en laboratoire uniquement.
 ```sh

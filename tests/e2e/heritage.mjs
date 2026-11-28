@@ -41,7 +41,7 @@ async function quest(page) {
   await page.waitForFunction(() => document.getElementById('quest').textContent === 'Quête terminée');
   assert.equal(await page.locator('#inventory').innerText(), 'badge-guilde × 1');
 }
-const welcomeStatus = page => page.locator('#lore-board tr[data-contract="welcome"] .lore-status').innerText();
+const welcomeStatus = page => page.locator('#lore-board [data-contract="welcome"] .lore-status').innerText();
 
 for (const renderer of ['3d', '2d']) {
   await session('journal narratif [' + renderer + ']', {}, async page => {
@@ -52,12 +52,12 @@ for (const renderer of ['3d', '2d']) {
     await page.click('#open-board');
     const board = page.locator('#lore-board');
     await board.waitFor({ state: 'visible' });
-    assert.equal(await board.locator('tbody tr').count(), 21);
-    assert.equal(await board.locator('tr.lore-unavailable').count(), 19);   // golem jouable (docs/18)
-    for (const s of await board.locator('tr.lore-unavailable .lore-status').allInnerTexts()) assert.equal(s, 'À venir — non jouable dans cette version');
-    assert.equal(await board.locator('tbody button, tbody input, tbody a').count(), 0, 'aucune action sur les contrats');
+    assert.equal(await board.locator('[data-contract]').count(), 21);
+    assert.equal(await board.locator('.lore-unavailable').count(), 19);   // golem jouable (docs/18)
+    for (const s of await board.locator('.lore-unavailable .lore-status').allInnerTexts()) assert.equal(s, 'À venir — non jouable dans cette version');
+    assert.equal(await board.locator('.contract-list button, .contract-list input, .contract-list a').count(), 0, 'aucune action sur les contrats');
     assert.equal(await welcomeStatus(page), 'Jouable — Disponible');
-    assert.match(await board.locator('tr[data-contract="wifi-du-dragon"]').innerText(), /Le Wi-Fi du dragon/);
+    assert.match(await board.locator('[data-contract="wifi-du-dragon"]').innerText(), /Le Wi-Fi du dragon/);
     await page.screenshot({ path: out + '/' + renderer + '-tableau-des-contrats.png' });
     await page.keyboard.press('Escape');
     await board.waitFor({ state: 'hidden' });
