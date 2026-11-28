@@ -2,7 +2,7 @@
 
 Contrat : `docs/15-rendu-3d-isometrique.md` du dépôt formateur (décision du 28/11/2026). Branche `feat/p2-threejs-renderer`, partie de `feat/p0-09-sonde-charge` (4d5eb88), qui contient tout le socle P0. **P2 non bloquant ; rien n'est fusionné.**
 
-> Statut : prototype 3D jouable, primitives **provisoires**. Arrêt avant la production des modèles définitifs : une revue humaine du rendu est requise (étape 3 de la séquence docs/15).
+> Statut (28/11/2026, soir) : personnages et caisse **validés artistiquement pour la version pédagogique** et intégrés (voir « Modèles intégrés »). Le reste du décor reste en primitives provisoires ; seconde passe artistique après validation du parcours pédagogique.
 
 ## Ce qui change / ce qui ne change pas
 - **Inchangé** : `src/domain.mjs`, `src/postgres.mjs`, migrations, routes `/api/*`, persistance, commandes clavier et boutons, collisions, règle de proximité, textes de statut, gabarit HTML.
@@ -65,10 +65,22 @@ Captures : `docs/preuves-rendu-3d/` (3D arrivée et quête terminée, 2D, fallba
 ## Limites connues
 - Les primitives sont des **formes de test**, pas un style validé.
 - Le chemin et la façade n'existent qu'en 3D (le code de dessin 2D est repris tel quel) ; ils sont décoratifs, sans collision. La façade est hors plateau pour ne masquer ni bloquer aucune case.
-- Les étiquettes du joueur et du PNJ se chevauchent sur des cases voisines (c'était déjà le cas en 2D).
+- En 3D, l'étiquette du PNJ est surélevée pour rester lisible au contact du joueur ; en 2D, le chevauchement d'origine subsiste.
 - Le nombre de draw calls n'est pas optimisé (une tuile = un mesh ; l'instanciation est possible si la mesure sur GPU réel le justifie).
 - La CI n'exécute pas les tests navigateur (même situation qu'avant cette branche).
 - Les tests PostgreSQL unitaires n'ont pas été rejoués ici (code non modifié) ; la persistance est couverte par le smoke Compose et par l'E2E `--compose`.
+
+## Modèles intégrés
+| Fichier servi | Source (dépôt d'assets, pipeline Blender) | SHA-256 | Usage |
+|---|---|---|---|
+| `/models/CH_Adventurer.glb` (207 048 o, 2 982 triangles) | `assets-3d/CH_Adventurer`, original, propriété du projet | `eaa46069…f84f2` | joueur ; maître de guilde avec palette recolorée |
+| `/models/PR_Crate.glb` (14 008 o, 180 triangles) | `assets-3d/PR_Crate`, original, propriété du projet | `945c465b…a0a9641` | 3 caisses de décor devant la guilde, hors plateau |
+
+- Chargement asynchrone par `GLTFLoader` (Three.js de `node_modules`, même version, servi en liste blanche avec `BufferGeometryUtils` et `SkeletonUtils`). Les primitives restent affichées pendant le chargement et **définitivement si les modèles sont injoignables** : la quête reste complète (scénario `3d-modeles-injoignables`). `stats().models` vaut `pending`, `loaded` ou `failed`.
+- Maître de guilde : élément graphique manquant traité simplement. C'est le même modèle, avec une copie de sa palette où la tunique passe à l'or #C99A50 (fiche de direction artistique) et les cheveux au gris. Aucun nouvel asset.
+- Les personnages regardent la caméra au départ, puis dans le sens de leur dernier déplacement.
+- Mesures (`renderer-fallback.mjs`, même machine que ci-dessus) : téléchargement total 2 475 Kio contre 2 093 Kio (+115 Kio de chargeur, +216 Kio de modèles) ; 14 600 triangles contre 3 240 ; 129 draw calls ; rendu médian 0,6 ms, max 0,9 ms. Le test exclut les URL `blob:` de même origine (textures embarquées décodées en mémoire) de la règle « aucune requête hors origine ».
+- Les caisses sont posées hors des cases jouables : aucune collision, aucun effet métier.
 
 ## Assets nécessaires à l'habillage définitif (à valider avant production)
 Format proposé : glTF binaire (`.glb`), source Blender conservée, Y vers le haut, **1 unité = 1 case**, origine au sol au centre de l'emprise, provenance et licence documentées (originaux ou licence compatible). Budgets et dimensions : à fixer après mesure sur GPU réel.
@@ -78,8 +90,8 @@ Format proposé : glTF binaire (`.glb`), source Blender conservée, Y vers le ha
 | 1 | Tuile herbe, 2 variantes | Damier lisible ; joints visibles pour lire la grille de déplacement | `BoxGeometry` verte |
 | 2 | Tuile chemin + raccords (droit, angle, T, extrémité) | Décor seul, aucune collision | dalle beige |
 | 3 | Bord du plateau (terre / socle) | Lisibilité des limites du monde 9×9 | socle brun |
-| 4 | Avatar joueur, bleu (#527bc0) | Silhouette lisible de 1 case, pivot aux pieds ; pas d'animation (P2 exclu) | cylindre + sphère |
-| 5 | Maître de guilde, ocre (#b47745) | Silhouette distincte du joueur (chapeau, robe) | cylindre + cône |
+| 4 | ~~Avatar joueur~~ **intégré** : `CH_Adventurer` | — | — |
+| 5 | Maître de guilde : **provisoire**, `CH_Adventurer` recoloré | modèle dédié (silhouette distincte) en seconde passe | — |
 | 6 | Façade de la guilde (porte, toit, bannières) | Hors plateau, à l'arrière ; ne masque aucune case jouable | boîte + prisme |
 | 7 | Végétation de bordure, 2–3 variantes | Décor hors plateau | cônes |
 | 8 | Plaque d'étiquette de nom (style UI) | À traiter avec le chevauchement des étiquettes | sprite texte |

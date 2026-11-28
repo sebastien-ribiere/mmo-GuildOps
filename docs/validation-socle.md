@@ -25,6 +25,35 @@
 | Contrôle négatif | une ligne d'inventaire supprimée dans la copie : `diff` signale `inventory.rows`, `inventory.total.badge-guilde` et `checksum.inventory` |
 | Nettoyage | `down -v` sur la seule pile isolée ; le volume `guildops-qualif_guildops-data` est conservé |
 
+## Repli local du TP08 (issue #8)
+Projet `guildops-hebergeur`, port 18443, `caddy:2.10-alpine` téléchargé pour l'occasion.
+| Contrôle | Résultat observé |
+|---|---|
+| `up -d --build --wait` | 3 conteneurs sains en 14 s |
+| HTTP simple sur le port HTTPS | 400 (pas de service en clair) |
+| HTTPS, vérification stricte du système | refusé (curl code 60 : autorité locale inconnue) |
+| HTTPS avec l'autorité exportée (`--cacert`) | 200 |
+| Parcours curl créer → accepter → parler → inventaire | 200 / 200 / 200, `badge-guilde × 1` |
+| Parcours navigateur 3D (`NODE_EXTRA_CA_CERTS` + `E2E_IGNORE_HTTPS_ERRORS=1`) | PASS |
+| `/metrics` par l'entrée publique / de l'intérieur de l'API | 404 / disponible, `storage_ready 1` |
+| Ports publiés (`ps`) | seul le frontal : `127.0.0.1:18443` ; app `8080/tcp` et db `5432/tcp` internes |
+| Sortie réseau de la base (`/dev/tcp/1.1.1.1/443`) | « Network is unreachable » |
+| API : écriture dans `/app`, utilisateur | refusée (système de fichiers en lecture seule), uid 1000 |
+| Inspection de l'API | `ReadonlyRootfs=true`, `CapDrop=[ALL]`, 256 Mio, 1 CPU |
+| Journaux du frontal | une ligne JSON par requête |
+| Destruction `down -v --remove-orphans` | 1 s ; aucun conteneur, réseau ni volume `guildops-hebergeur` restant ; volumes des autres piles intacts |
+
+Non couvert : aucun cloud réel n'a été utilisé (aucun compte ni coût engagé) ; les droits AWS Academy restent à vérifier par le formateur.
+
+## Intégration des assets validés (après le socle)
+| Contrôle | Résultat observé |
+|---|---|
+| `npm test` + `node --check` du client | 18/18 ; syntaxe OK |
+| Routes ajoutées | `GLTFLoader.js`, `SkeletonUtils.js`, `BufferGeometryUtils.js`, 2 GLB en `model/gltf-binary` ; chemin `../` hors liste : 404 |
+| Parcours navigateur 3D + panne/reprise d'API (`--compose`) | PASS |
+| Parcours navigateur 2D | PASS |
+| `renderer-fallback.mjs` | 7 scénarios OK, dont `3d-modeles-injoignables` (primitives conservées, quête complète) ; modèles `loaded` en nominal |
+
 ## Non validé
 - Une seule machine Linux, images en cache ; Docker Desktop, proxy d'école et premier téléchargement non testés.
 - Aucun temps de résolution étudiant.

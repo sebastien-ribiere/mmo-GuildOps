@@ -1,7 +1,16 @@
 // Renderer 3D isométrique (Three.js, servi localement). Spike P2 — docs/15 du dépôt formateur.
-// Toutes les formes sont des primitives PROVISOIRES destinées à qualifier le rendu : pas de l'art final.
+// Personnages et caisses : modèles GLB validés pour le cours (pipeline Blender). Le reste du décor
+// est fait de primitives provisoires. Les primitives des personnages restent affichées tant que les
+// modèles ne sont pas chargés, et définitivement si le chargement échoue : le jeu ne dépend pas des GLB.
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { PATH_TILES, toScene } from './scene-model.js';
+
+const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb' };
+// Maître de guilde : même modèle que l'aventurier, palette recolorée (case de palette -> couleur).
+// Tunique or #C99A50 (fiche de direction artistique), cheveux gris pour un personnage plus âgé.
+const MASTER_SWATCHES = { 2: '#B8B2A6', 3: '#8A857B', 4: '#C99A50', 5: '#9C7436', 6: '#6E5126' };
+const FACE_CAMERA = Math.PI / 4;              // les modèles regardent +Z ; la caméra est du côté +X/+Z
 
 const ASPECT = 800 / 520;                     // même gabarit que le canvas 2D : la mise en page ne bouge pas
 const ELEVATION = Math.atan(1 / Math.SQRT2);  // ≈ 35,26° : isométrie géométrique
@@ -70,11 +79,76 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
   function character(color, { hat = false } = {}) {
     const g = new THREE.Group();
     g.scale.setScalar(1.25);
-    g.add(mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.62, 12), color, { y: 0.31 }));
-    g.add(mesh(new THREE.SphereGeometry(0.17, 16, 12), palette.skin, { y: 0.8 }));
-    if (hat) g.add(mesh(new THREE.ConeGeometry(0.2, 0.32, 12), palette.npcHat, { y: 1.06 }));
+    const body = new THREE.Group();          // primitives provisoires, remplacées par le modèle chargé
+    body.add(mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.62, 12), color, { y: 0.31 }));
+    body.add(mesh(new THREE.SphereGeometry(0.17, 16, 12), palette.skin, { y: 0.8 }));
+    if (hat) body.add(mesh(new THREE.ConeGeometry(0.2, 0.32, 12), palette.npcHat, { y: 1.06 }));
+    body.rotation.y = FACE_CAMERA;
+    g.add(body);
     scene.add(g);
-    return { group: g, label: null };
+    return { group: g, body, label: null };
+  }
+
+  // Remplace les primitives d'un personnage par un modèle (échelle 1 : le groupe parent est à 1,25).
+  function swapBody(actor, model) {
+    const old = actor.body;
+    model.scale.setScalar(1 / 1.25);
+    model.rotation.y = old.rotation.y;
+    actor.group.remove(old);
+    old.traverse(o => o.geometry?.dispose());
+    actor.group.add(model);
+    actor.body = model;
+  }
+
+  function prepare(root) {
+    root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    return root;
+  }
+
+  // Copie de la palette avec quelques cases repeintes (même échantillonnage « nearest »).
+  function recolored(texture, swatches) {
+    const img = texture.image;
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const cell = img.width / 4;               // palette 4 x 4 cases, case 0 en haut à gauche
+    for (const [i, color] of Object.entries(swatches)) {
+      ctx.fillStyle = color;
+      ctx.fillRect((i % 4) * cell, Math.floor(i / 4) * cell, cell, cell);
+    }
+    const t = new THREE.CanvasTexture(c);
+    for (const k of ['colorSpace', 'flipY', 'magFilter', 'minFilter', 'wrapS', 'wrapT', 'generateMipmaps']) t[k] = texture[k];
+    return t;
+  }
+
+  let models = 'pending', destroyed = false;
+  async function loadModels() {
+    const loader = new GLTFLoader();
+    try {
+      const [adventurer, crate] = await Promise.all([loader.loadAsync(MODELS.adventurer), loader.loadAsync(MODELS.crate)]);
+      if (destroyed || lost) return;
+      swapBody(actors.player, prepare(adventurer.scene));
+      const master = prepare(adventurer.scene.clone(true));
+      master.traverse(o => {
+        if (o.isMesh && o.material.map) {
+          o.material = o.material.clone();
+          o.material.map = recolored(o.material.map, MASTER_SWATCHES);
+        }
+      });
+      swapBody(actors.npc, master);
+      // Caisses de décor devant la guilde, hors des cases jouables (aucune collision).
+      for (const [x, y, z, r] of [[1.95, 0, -1.3, 0.35], [6.05, 0, -1.35, -0.2], [6.1, 0.56, -1.38, 0.25]]) {
+        const c = prepare(crate.scene.clone(true));
+        c.position.set(x, y, z); c.rotation.y = r;
+        scene.add(c);
+      }
+      models = 'loaded';
+    } catch (error) {
+      models = 'failed';
+      console.warn('Modèles 3D indisponibles, primitives conservées :', error?.message || error);
+    }
+    draw();
   }
 
   function setLabel(actor, text, height) {
@@ -123,10 +197,11 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     // Cadrage sur le décor réellement construit (plateau, façade, arbres) + hauteur des étiquettes.
     bounds = [];
     scene.traverse(o => { if (o.isMesh) bounds.push(new THREE.Box3().setFromObject(o)); });
-    // Les étiquettes peuvent atteindre ~1,9 au-dessus de n'importe quelle case du plateau.
-    bounds.push(new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(n - 0.5, 1.9, n - 0.5)));
+    // Les étiquettes peuvent atteindre ~2,8 au-dessus de n'importe quelle case du plateau.
+    bounds.push(new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(n - 0.5, 2.8, n - 0.5)));
     actors = { npc: character(palette.npc, { hat: true }), player: character(palette.player) };
     fit();
+    loadModels();
   }
 
   // Caméra fixe : azimut 45°, élévation ≈ 35,26°, cadrage ajusté pour contenir le diorama.
@@ -177,22 +252,29 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     render(next) {
       frame = next;
       if (next.size !== size) buildWorld(next.size);
-      for (const [key, height] of [['npc', 1.5], ['player', 1.25]]) {
+      for (const [key, height] of [['npc', 2.05], ['player', 1.25]]) {   // étiquettes décalées : lisibles au contact
         const p = toScene(next[key].x, next[key].y);
-        actors[key].group.position.set(p.x, 0, p.z);
+        const g = actors[key].group;
+        // Orientation : le personnage regarde dans le sens de son dernier déplacement.
+        const dx = p.x - g.position.x, dz = p.z - g.position.z;
+        if ((dx || dz) && g.userData.placed) actors[key].body.rotation.y = Math.atan2(dx, dz);
+        g.position.set(p.x, 0, p.z);
+        g.userData.placed = true;
         setLabel(actors[key], next[key].label, height);
       }
       draw();
     },
     resize,
-    stats: () => ({ lastRenderMs, renders, dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+    stats: () => ({ lastRenderMs, renders, models, dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     destroy() {
+      destroyed = true;
       observer.disconnect();
       canvas.removeEventListener('webglcontextlost', onLost);
       const geometries = new Set(), textures = new Set();
       scene.traverse(o => {
         if (o.geometry) geometries.add(o.geometry);
         if (o.material?.map) textures.add(o.material.map);
+        if (o.isMesh && !materials.has(o.material.color?.getStyle?.())) o.material.dispose();   // matériaux des GLB
         if (o.isSprite) o.material.dispose();
       });
       geometries.forEach(g => g.dispose()); textures.forEach(t => t.dispose()); materials.forEach(m => m.dispose());

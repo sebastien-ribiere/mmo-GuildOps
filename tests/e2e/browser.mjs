@@ -1,5 +1,5 @@
 // Parcours navigateur réel : création → quête → récompense → inventaire → reconnexion.
-// Usage : E2E_URL=http://127.0.0.1:8080 [E2E_RENDERER=3d|2d] node tests/e2e/browser.mjs [--compose]
+// Usage : E2E_URL=http://127.0.0.1:8080 [E2E_RENDERER=3d|2d] [E2E_IGNORE_HTTPS_ERRORS=1] node tests/e2e/browser.mjs [--compose]
 // E2E_RENDERER (défaut 3d) : rejoue le même parcours avec le renderer demandé (?renderer=…).
 // --compose : recrée le conteneur API et vérifie aussi le symptôme visible d'une panne d'API.
 import assert from 'node:assert/strict';
@@ -26,7 +26,8 @@ await ready();
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors = [];
 try {
-  const page = await (await browser.newContext()).newPage();
+  // E2E_IGNORE_HTTPS_ERRORS=1 : uniquement pour le certificat local du repli TP08 (deploy/hebergeur-local).
+  const page = await (await browser.newContext({ ignoreHTTPSErrors: process.env.E2E_IGNORE_HTTPS_ERRORS === '1' })).newPage();
   page.on('pageerror', e => errors.push(String(e)));
   const text = id => page.locator('#' + id).innerText();
   const step = async (n, fn) => { await fn(); console.log('ok  ' + n); };
