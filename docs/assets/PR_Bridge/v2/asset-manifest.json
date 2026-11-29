@@ -1,0 +1,101 @@
+{
+ "asset_name": "PR_Bridge",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 308748,
+  "sha256": "35aada2b1beee109d9e886ddeb184d4db24fa0db01d0ea04dd1e65a42ce50ce5",
+  "nodes": [
+   "PR_Bridge",
+   "PR_Bridge_Plank"
+  ],
+  "meshes": 2,
+  "materials": 1,
+  "textures": 1,
+  "triangles_total": 4728,
+  "texture": {
+   "name": "T_PR_Bridge_BaseColor",
+   "role": "baseColor (sRGB), atlas de la famille",
+   "px": [
+    512,
+    512
+   ],
+   "embedded_format": "JPEG",
+   "png_source_bytes": 364270
+  },
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "origin": "au sol (z = 0), centre de l'empreinte de chaque objet",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z",
+   "node_transform": "identité"
+  }
+ },
+ "items": {
+  "PR_Bridge": {
+   "triangles": 4668,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4398,
+     -1.82,
+     0.0
+    ],
+    "max": [
+     0.4728,
+     1.82,
+     0.82
+    ]
+   },
+   "height": 0.82,
+   "footprint_xy": [
+    0.913,
+    3.64
+   ],
+   "z_min": 0.0,
+   "parts": 100
+  },
+  "PR_Bridge_Plank": {
+   "triangles": 60,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3361,
+     -0.0616,
+     0.3365
+    ],
+    "max": [
+     0.3452,
+     0.06,
+     0.3822
+    ]
+   },
+   "height": 0.0457,
+   "footprint_xy": [
+    0.681,
+    0.122
+   ],
+   "z_min": 0.3365,
+   "parts": 1
+  }
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » en un atlas couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_kit/kit.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS",
+  "license": "original, produit pour GuildOps (même licence que le dépôt)"
+ },
+ "build_seconds": 35.8,
+ "role": "cible de quête « Le pont qui grince » : nœud PR_Bridge_Plank animé par le jeu (soulevé/à plat)",
+ "replaces": "PR_Bridge V1 (../build_bridge.py, palette 4×4, 592 triangles)",
+ "review": {
+  "jeu": "review/PR_Bridge_jeu.webp",
+  "face": "review/PR_Bridge_face.webp"
+ }
+}

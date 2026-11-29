@@ -10,3 +10,18 @@ docs/assets/_figurines/review/*.png
 __pycache__/
 *.blend1
 assets-3d/
+# Sorties régénérées par les scripts du kit d'environnement (docs/environnement-da-v2.md) : seuls scripts,
+# sources .blend, manifestes et planches .webp sont suivis ; le GLB servi est dans public/models/.
+docs/assets/KIT_*/export/
+docs/assets/KIT_*/textures/
+docs/assets/KIT_*/review/*.png
+docs/assets/BLD_*/export/
+docs/assets/BLD_*/textures/
+docs/assets/BLD_*/review/*.png
+docs/assets/PR_Bridge/v2/export/
+docs/assets/PR_Bridge/v2/textures/
+docs/assets/PR_Bridge/v2/review/*.png
+docs/assets/_kit/exemple/export/
+docs/assets/_kit/exemple/textures/
+docs/assets/_kit/exemple/review/*.png
+*.blend1

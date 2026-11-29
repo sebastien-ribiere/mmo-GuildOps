@@ -1,0 +1,329 @@
+{
+ "asset_name": "KIT_Mobilier",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 770688,
+  "sha256": "ce6d240f1ebdd1173da39c0852227909318ba5f04584b71545e6f6aca8658bd4",
+  "nodes": [
+   "banc",
+   "lanterne_poteau",
+   "lanterne_murale",
+   "panneau_directionnel",
+   "tableau_contrats",
+   "cloture",
+   "barriere",
+   "palissade",
+   "poteau",
+   "table",
+   "table_cartes",
+   "table_essais"
+  ],
+  "meshes": 12,
+  "materials": 1,
+  "textures": 1,
+  "triangles_total": 8846,
+  "texture": {
+   "name": "T_KIT_Mobilier_BaseColor",
+   "role": "baseColor (sRGB), atlas de la famille",
+   "px": [
+    1024,
+    1024
+   ],
+   "embedded_format": "JPEG",
+   "png_source_bytes": 1206061
+  },
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "origin": "au sol (z = 0), centre de l'empreinte de chaque objet",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z",
+   "node_transform": "identité"
+  }
+ },
+ "items": {
+  "banc": {
+   "triangles": 284,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4353,
+     -0.1505,
+     0.0032
+    ],
+    "max": [
+     0.4353,
+     0.1506,
+     0.4117
+    ]
+   },
+   "height": 0.4085,
+   "footprint_xy": [
+    0.871,
+    0.301
+   ],
+   "z_min": 0.0032,
+   "parts": 5
+  },
+  "lanterne_poteau": {
+   "triangles": 916,
+   "bounds_blender_zup": {
+    "min": [
+     -0.15,
+     -0.2316,
+     0.0
+    ],
+    "max": [
+     0.15,
+     0.2316,
+     1.55
+    ]
+   },
+   "height": 1.55,
+   "footprint_xy": [
+    0.3,
+    0.463
+   ],
+   "z_min": 0.0,
+   "parts": 17
+  },
+  "lanterne_murale": {
+   "triangles": 776,
+   "bounds_blender_zup": {
+    "min": [
+     -0.0636,
+     -0.3236,
+     0.0
+    ],
+    "max": [
+     0.0636,
+     0.0,
+     0.4
+    ]
+   },
+   "height": 0.4,
+   "footprint_xy": [
+    0.127,
+    0.324
+   ],
+   "z_min": 0.0,
+   "parts": 18
+  },
+  "panneau_directionnel": {
+   "triangles": 416,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4,
+     -0.1719,
+     0.0
+    ],
+    "max": [
+     0.4,
+     0.1718,
+     1.4
+    ]
+   },
+   "height": 1.4,
+   "footprint_xy": [
+    0.8,
+    0.344
+   ],
+   "z_min": 0.0,
+   "parts": 8
+  },
+  "tableau_contrats": {
+   "triangles": 1538,
+   "bounds_blender_zup": {
+    "min": [
+     -0.48,
+     -0.1846,
+     0.0
+    ],
+    "max": [
+     0.48,
+     0.1846,
+     1.6952
+    ]
+   },
+   "height": 1.6952,
+   "footprint_xy": [
+    0.96,
+    0.369
+   ],
+   "z_min": 0.0,
+   "parts": 42
+  },
+  "cloture": {
+   "triangles": 272,
+   "bounds_blender_zup": {
+    "min": [
+     -0.5023,
+     -0.045,
+     0.0
+    ],
+    "max": [
+     0.5007,
+     0.045,
+     0.6
+    ]
+   },
+   "height": 0.6,
+   "footprint_xy": [
+    1.003,
+    0.09
+   ],
+   "z_min": 0.0,
+   "parts": 4
+  },
+  "barriere": {
+   "triangles": 512,
+   "bounds_blender_zup": {
+    "min": [
+     -0.5,
+     -0.04,
+     0.0
+    ],
+    "max": [
+     0.5,
+     0.04,
+     0.7
+    ]
+   },
+   "height": 0.7,
+   "footprint_xy": [
+    1.0,
+    0.08
+   ],
+   "z_min": 0.0,
+   "parts": 8
+  },
+  "palissade": {
+   "triangles": 744,
+   "bounds_blender_zup": {
+    "min": [
+     -0.5,
+     -0.1204,
+     0.0
+    ],
+    "max": [
+     0.5,
+     0.157,
+     1.104
+    ]
+   },
+   "height": 1.104,
+   "footprint_xy": [
+    1.0,
+    0.277
+   ],
+   "z_min": 0.0,
+   "parts": 13
+  },
+  "poteau": {
+   "triangles": 460,
+   "bounds_blender_zup": {
+    "min": [
+     -0.134,
+     -0.1302,
+     0.0
+    ],
+    "max": [
+     0.134,
+     0.1302,
+     0.8
+    ]
+   },
+   "height": 0.8,
+   "footprint_xy": [
+    0.268,
+    0.26
+   ],
+   "z_min": 0.0,
+   "parts": 6
+  },
+  "table": {
+   "triangles": 404,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3756,
+     -0.2454,
+     0.0069
+    ],
+    "max": [
+     0.3756,
+     0.2454,
+     0.505
+    ]
+   },
+   "height": 0.4981,
+   "footprint_xy": [
+    0.751,
+    0.491
+   ],
+   "z_min": 0.0069,
+   "parts": 7
+  },
+  "table_cartes": {
+   "triangles": 1204,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3756,
+     -0.2454,
+     0.0069
+    ],
+    "max": [
+     0.3756,
+     0.2454,
+     0.7478
+    ]
+   },
+   "height": 0.7409,
+   "footprint_xy": [
+    0.751,
+    0.491
+   ],
+   "z_min": 0.0069,
+   "parts": 19
+  },
+  "table_essais": {
+   "triangles": 1320,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3756,
+     -0.2454,
+     0.0069
+    ],
+    "max": [
+     0.3756,
+     0.2454,
+     0.7041
+    ]
+   },
+   "height": 0.6972,
+   "footprint_xy": [
+    0.751,
+    0.491
+   ],
+   "z_min": 0.0069,
+   "parts": 27
+  }
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » en un atlas couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_kit/kit.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS",
+  "license": "original, produit pour GuildOps (même licence que le dépôt)"
+ },
+ "build_seconds": 109.9,
+ "review": {
+  "jeu": "review/KIT_Mobilier_jeu.webp",
+  "face": "review/KIT_Mobilier_face.webp"
+ }
+}

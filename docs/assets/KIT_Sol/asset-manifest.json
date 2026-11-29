@@ -1,0 +1,169 @@
+{
+ "asset_name": "KIT_Sol",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 81852,
+  "sha256": "cff0d6ae0c03ec5a6b740b5c4e4832c28ae07fd5c79365c99c208783bcca567b",
+  "nodes": [
+   "herbe_a",
+   "herbe_b",
+   "chemin_a",
+   "chemin_b",
+   "eau"
+  ],
+  "meshes": 5,
+  "materials": 1,
+  "textures": 1,
+  "triangles_total": 848,
+  "texture": {
+   "name": "T_KIT_Sol_BaseColor",
+   "role": "baseColor (sRGB), atlas de la famille",
+   "px": [
+    512,
+    512
+   ],
+   "embedded_format": "JPEG",
+   "png_source_bytes": 257196
+  },
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "origin": "au sol (z = 0), centre de l'empreinte de chaque objet",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z",
+   "node_transform": "identité"
+  }
+ },
+ "items": {
+  "herbe_a": {
+   "triangles": 80,
+   "bounds_blender_zup": {
+    "min": [
+     -0.47,
+     -0.47,
+     0.0
+    ],
+    "max": [
+     0.47,
+     0.47,
+     0.212
+    ]
+   },
+   "height": 0.212,
+   "footprint_xy": [
+    0.94,
+    0.94
+   ],
+   "z_min": 0.0,
+   "parts": 4
+  },
+  "herbe_b": {
+   "triangles": 80,
+   "bounds_blender_zup": {
+    "min": [
+     -0.47,
+     -0.47,
+     0.0
+    ],
+    "max": [
+     0.47,
+     0.47,
+     0.212
+    ]
+   },
+   "height": 0.212,
+   "footprint_xy": [
+    0.94,
+    0.94
+   ],
+   "z_min": 0.0,
+   "parts": 4
+  },
+  "chemin_a": {
+   "triangles": 338,
+   "bounds_blender_zup": {
+    "min": [
+     -0.47,
+     -0.47,
+     0.0
+    ],
+    "max": [
+     0.47,
+     0.47,
+     0.2337
+    ]
+   },
+   "height": 0.2337,
+   "footprint_xy": [
+    0.94,
+    0.94
+   ],
+   "z_min": 0.0,
+   "parts": 8
+  },
+  "chemin_b": {
+   "triangles": 338,
+   "bounds_blender_zup": {
+    "min": [
+     -0.47,
+     -0.47,
+     0.0
+    ],
+    "max": [
+     0.47,
+     0.47,
+     0.2333
+    ]
+   },
+   "height": 0.2333,
+   "footprint_xy": [
+    0.94,
+    0.94
+   ],
+   "z_min": 0.0,
+   "parts": 8
+  },
+  "eau": {
+   "triangles": 12,
+   "bounds_blender_zup": {
+    "min": [
+     -0.5,
+     -0.5,
+     0.0
+    ],
+    "max": [
+     0.5,
+     0.5,
+     0.12
+    ]
+   },
+   "height": 0.12,
+   "footprint_xy": [
+    1.0,
+    1.0
+   ],
+   "z_min": 0.0,
+   "parts": 1
+  }
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » en un atlas couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_kit/kit.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS",
+  "license": "original, produit pour GuildOps (même licence que le dépôt)"
+ },
+ "build_seconds": 29.6,
+ "role": "cases de sol peintes (instanciées par le jeu, un appel par variante)",
+ "review": {
+  "jeu": "review/KIT_Sol_jeu.webp",
+  "face": "review/KIT_Sol_face.webp"
+ }
+}
