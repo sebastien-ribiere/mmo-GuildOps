@@ -4,7 +4,16 @@
 export const PORTRAITS = Object.freeze({
   'gerard-dev': '/portraits/gerard-dev.webp',
   'jean-michel-sre': '/portraits/jean-michel-sre.webp',
-  'merlinda-qa': '/portraits/merlinda-qa.webp'
+  'merlinda-qa': '/portraits/merlinda-qa.webp',
+  'prudence-productowner': '/portraits/prudence-productowner.webp',
+  'alice-ux': '/portraits/alice-ux.webp',
+  'archibald-platform': '/portraits/archibald-platform.webp',
+  'borborygme-release': '/portraits/borborygme-release.webp',
+  'hermine-secops': '/portraits/hermine-secops.webp',
+  'gaston-finops': '/portraits/gaston-finops.webp',
+  'leon-dataops': '/portraits/leon-dataops.webp',
+  'zelie-cloudops': '/portraits/zelie-cloudops.webp',
+  'clovis-scrum': '/portraits/clovis-scrum.webp'
 });
 
 const failed = new Set();   // portraits en échec : on ne les redemande pas à chaque rendu

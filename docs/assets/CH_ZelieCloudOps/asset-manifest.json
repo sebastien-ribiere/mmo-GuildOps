@@ -1,0 +1,132 @@
+{
+ "asset_name": "CH_ZelieCloudOps",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 612932,
+  "sha256": "24643c75365dfa09962299fc322a6821265a25c607b51f66e58114f5eb7a1b5e",
+  "triangles": 11086,
+  "triangles_before_decimate": 11086,
+  "decimate_target": null,
+  "triangles_by_part_source": {
+   "LegL": 220,
+   "ShoeL": 280,
+   "LegR": 280,
+   "ShoeR": 100,
+   "Dress": 1188,
+   "Hem": 300,
+   "Belt": 176,
+   "Capelet": 528,
+   "Hood": 196,
+   "Clasp": 64,
+   "ArmR": 440,
+   "HandR": 120,
+   "Jar": 684,
+   "JarLip": 144,
+   "String": 24,
+   "Lid": 168,
+   "Puff0": 224,
+   "Puff1": 224,
+   "Puff2": 224,
+   "Puff3": 224,
+   "Puff4": 224,
+   "Puff5": 224,
+   "Puff6": 224,
+   "Storm0": 144,
+   "Storm1": 144,
+   "Storm2": 144,
+   "Wisp": 280,
+   "Bolt": 32,
+   "ArmL": 440,
+   "HandL": 120,
+   "Neck": 20,
+   "Head": 520,
+   "Nose": 80,
+   "Eye1": 144,
+   "Pupil1": 64,
+   "Shine1": 36,
+   "Lash1": 36,
+   "Brow1": 36,
+   "Blush1": 100,
+   "Ear1": 80,
+   "Eye-1": 144,
+   "Pupil-1": 64,
+   "Shine-1": 36,
+   "Lash-1": 36,
+   "Brow-1": 36,
+   "Blush-1": 100,
+   "Ear-1": 80,
+   "Mouth": 48,
+   "Teeth": 30,
+   "HairCap": 324,
+   "Curl1": 224,
+   "Curl-1": 224,
+   "Bun0": 168,
+   "Bun1": 168,
+   "Bun2": 168,
+   "Bun3": 168,
+   "Bun4": 168
+  },
+  "vertices_blender": 5748,
+  "meshes": 1,
+  "materials": 1,
+  "draw_calls": 1,
+  "textures": [
+   {
+    "name": "T_CH_ZelieCloudOps_BaseColor",
+    "role": "baseColor (sRGB)",
+    "px": [
+     1024,
+     1024
+    ],
+    "embedded_format": "JPEG",
+    "png_source_bytes": 992667
+   }
+  ],
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "bounds_blender_zup": {
+   "min": [
+    -0.2302,
+    -0.161,
+    0.0
+   ],
+   "max": [
+    0.338,
+    0.2527,
+    1.4438
+   ]
+  },
+  "height": 1.4438,
+  "height_hint": "mince ~1,05 u, nuage levé ~1,45 u (aventurier : 1,22 u)",
+  "origin": "au sol (z = 0), centre de l'empreinte entre les pieds",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z (conversion par l'exporteur)",
+   "node_transform": "identité"
+  },
+  "rig": null,
+  "animations": 0
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » de la peinture en texture couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS"
+ },
+ "build_seconds": 1.1,
+ "review": {
+  "face": "review/CH_ZelieCloudOps_face.png",
+  "profil": "review/CH_ZelieCloudOps_profil.png",
+  "dos": "review/CH_ZelieCloudOps_dos.png",
+  "trois-quarts": "review/CH_ZelieCloudOps_trois-quarts.png",
+  "jeu": "review/CH_ZelieCloudOps_jeu.png",
+  "portrait_raw": "review/CH_ZelieCloudOps_portrait_raw.png"
+ }
+}

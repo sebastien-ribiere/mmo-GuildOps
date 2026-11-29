@@ -1,0 +1,106 @@
+[
+ {
+  "asset": "CH_Adventurer",
+  "triangles": 2982,
+  "bytes": 207048,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_GerardDev",
+  "triangles": 11912,
+  "bytes": 625512,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_JeanMichelSRE",
+  "triangles": 9608,
+  "bytes": 524872,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_MerlindaQA",
+  "triangles": 12594,
+  "bytes": 635640,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_PrudenceProductOwner",
+  "triangles": 10358,
+  "bytes": 598984,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_AliceUX",
+  "triangles": 11800,
+  "bytes": 599168,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_ArchibaldPlatform",
+  "triangles": 11344,
+  "bytes": 554840,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_BorborygmeRelease",
+  "triangles": 10820,
+  "bytes": 540576,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_HermineSecOps",
+  "triangles": 12156,
+  "bytes": 661528,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_GastonFinOps",
+  "triangles": 9320,
+  "bytes": 512656,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_LeonDataOps",
+  "triangles": 10372,
+  "bytes": 542244,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_ZelieCloudOps",
+  "triangles": 11086,
+  "bytes": 612932,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ },
+ {
+  "asset": "CH_ClovisScrum",
+  "triangles": 11514,
+  "bytes": 589772,
+  "meshes": 1,
+  "materials": 1,
+  "zmin": 0.0
+ }
+]

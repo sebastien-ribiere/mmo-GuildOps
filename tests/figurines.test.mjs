@@ -7,8 +7,14 @@ import { readFileSync } from 'node:fs';
 import { makeServer } from '../src/server.mjs';
 import { RESIDENTS } from '../public/render/village-map.js';
 import { PLACES } from '../src/quests.mjs';
+import { GUILDMASTER_ID } from '../public/lore/lore-ui.js';
+import { HEROES } from '../public/lore/heritage.js';
+import { PORTRAITS } from '../public/lore/portraits.js';
 
-const FIGURINES = { 'gerard-dev': 'CH_GerardDev', 'jean-michel-sre': 'CH_JeanMichelSRE', 'merlinda-qa': 'CH_MerlindaQA' };
+const FIGURINES = { 'gerard-dev': 'CH_GerardDev', 'jean-michel-sre': 'CH_JeanMichelSRE', 'merlinda-qa': 'CH_MerlindaQA',
+  'prudence-productowner': 'CH_PrudenceProductOwner', 'alice-ux': 'CH_AliceUX', 'archibald-platform': 'CH_ArchibaldPlatform',
+  'borborygme-release': 'CH_BorborygmeRelease', 'hermine-secops': 'CH_HermineSecOps', 'gaston-finops': 'CH_GastonFinOps',
+  'leon-dataops': 'CH_LeonDataOps', 'zelie-cloudops': 'CH_ZelieCloudOps', 'clovis-scrum': 'CH_ClovisScrum' };
 
 // Lecture minimale d'un GLB : en-tête, chunk JSON, nombre de triangles indexés.
 function readGlb(path) {
@@ -42,8 +48,21 @@ test('GLB des figurines : un maillage, un matériau mat, une texture, budget doc
 });
 
 test('les figurines correspondent à des personnages présents sur la carte', () => {
-  const ids = new Set([...RESIDENTS.map(r => r.id), ...PLACES.map(p => p.id)]);
+  // Prudence ProductOwner est le maître de guilde (identifiant de jeu « guildmaster », docs/heritage-narratif.md).
+  const ids = new Set([...RESIDENTS.map(r => r.id), ...PLACES.map(p => p.id), GUILDMASTER_ID]);
   for (const id of Object.keys(FIGURINES)) assert.ok(ids.has(id), id);
+});
+
+test('les douze membres de la guilde ont leur figurine et leur portrait, tables concordantes', () => {
+  const heroes = HEROES.map(h => h.id).sort();
+  assert.equal(heroes.length, 12);
+  assert.deepEqual(Object.keys(FIGURINES).sort(), heroes, 'tests : une figurine par membre');
+  assert.deepEqual(Object.keys(PORTRAITS).sort(), heroes, 'portraits.js : un portrait par membre');
+  // La table du renderer (module navigateur, non importable sous Node) est lue comme texte.
+  const src = readFileSync(new URL('../public/render/renderer-3d.js', import.meta.url), 'utf8');
+  const table = Object.fromEntries([...src.match(/FIGURINES = Object\.freeze\(\{([^}]*)\}/)[1].matchAll(/'([a-z-]+)': '\/models\/(\w+)\.glb'/g)].map(m => [m[1], m[2]]));
+  assert.deepEqual(table, FIGURINES, 'renderer-3d.js : même table id -> GLB');
+  for (const [id, url] of Object.entries(PORTRAITS)) assert.equal(url, `/portraits/${id}.webp`);
 });
 
 test('GLB et portraits servis localement avec le bon type ; rien d’autre dans /portraits', async () => {
@@ -58,7 +77,7 @@ test('GLB et portraits servis localement avec le bon type ; rien d’autre dans 
       assert.equal(new TextDecoder().decode((await img.arrayBuffer()).slice(8, 12)), 'WEBP');
     }
     assert.equal((await fetch(base + '/lore/portraits.js')).status, 200);
-    assert.equal((await fetch(base + '/portraits/alice-ux.webp')).status, 404);
+    assert.equal((await fetch(base + '/portraits/inconnu.webp')).status, 404, 'liste blanche : aucun fichier hors des portraits livrés');
     assert.equal((await fetch(base + '/portraits/')).status, 404, 'pas de liste de répertoire');
   } finally { server.close(); }
 });

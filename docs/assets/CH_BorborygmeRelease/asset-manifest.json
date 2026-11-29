@@ -1,0 +1,130 @@
+{
+ "asset_name": "CH_BorborygmeRelease",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 540576,
+  "sha256": "5a0a1a01034befa510e12626e315d5892cc0421b7558c1c02b71957d583c0b5b",
+  "triangles": 10820,
+  "triangles_before_decimate": 10820,
+  "decimate_target": null,
+  "triangles_by_part_source": {
+   "LegL": 280,
+   "BootL": 432,
+   "LegR": 280,
+   "BootR": 432,
+   "Torso": 1040,
+   "Shirt": 360,
+   "Btn0": 64,
+   "Btn1": 64,
+   "Btn2": 64,
+   "Belt": 240,
+   "Buckle": 108,
+   "Tail1": 168,
+   "Tail-1": 168,
+   "Collar": 216,
+   "ShoulderL": 168,
+   "SleeveL": 456,
+   "CuffL": 112,
+   "HandL": 168,
+   "ButtonBase": 240,
+   "ButtonRing": 200,
+   "ButtonDome": 324,
+   "FingerL0": 64,
+   "FingerL1": 64,
+   "FingerL2": 64,
+   "ShoulderR": 168,
+   "SleeveR": 456,
+   "CuffR": 112,
+   "HandR": 168,
+   "StampKnob": 196,
+   "StampNeck": 40,
+   "StampBlock": 108,
+   "StampFace": 108,
+   "StampWord": 208,
+   "Neck": 24,
+   "Head": 520,
+   "Chin2": 144,
+   "Nose": 168,
+   "Eye1": 168,
+   "Pupil1": 64,
+   "Brow1": 36,
+   "Cheek1": 144,
+   "Ear1": 120,
+   "Eye-1": 168,
+   "Pupil-1": 64,
+   "Brow-1": 36,
+   "Cheek-1": 144,
+   "Ear-1": 120,
+   "Mouth": 80,
+   "Teeth": 36,
+   "HairCap": 324,
+   "Lock0": 224,
+   "Lock1": 224,
+   "Lock2": 224,
+   "Lock3": 224,
+   "Lock4": 224
+  },
+  "vertices_blender": 5550,
+  "meshes": 1,
+  "materials": 1,
+  "draw_calls": 1,
+  "textures": [
+   {
+    "name": "T_CH_BorborygmeRelease_BaseColor",
+    "role": "baseColor (sRGB)",
+    "px": [
+     1024,
+     1024
+    ],
+    "embedded_format": "JPEG",
+    "png_source_bytes": 965288
+   }
+  ],
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "bounds_blender_zup": {
+   "min": [
+    -0.406,
+    -0.2856,
+    0.0
+   ],
+   "max": [
+    0.4035,
+    0.292,
+    1.0944
+   ]
+  },
+  "height": 1.0944,
+  "height_hint": "grand buste penché, tampon levé ~1,2 u (aventurier : 1,22 u)",
+  "origin": "au sol (z = 0), centre de l'empreinte entre les pieds",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z (conversion par l'exporteur)",
+   "node_transform": "identité"
+  },
+  "rig": null,
+  "animations": 0
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » de la peinture en texture couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS"
+ },
+ "build_seconds": 1.1,
+ "review": {
+  "face": "review/CH_BorborygmeRelease_face.png",
+  "profil": "review/CH_BorborygmeRelease_profil.png",
+  "dos": "review/CH_BorborygmeRelease_dos.png",
+  "trois-quarts": "review/CH_BorborygmeRelease_trois-quarts.png",
+  "jeu": "review/CH_BorborygmeRelease_jeu.png",
+  "portrait_raw": "review/CH_BorborygmeRelease_portrait_raw.png"
+ }
+}
