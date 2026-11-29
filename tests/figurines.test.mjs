@@ -7,8 +7,11 @@ import { readFileSync } from 'node:fs';
 import { makeServer } from '../src/server.mjs';
 import { RESIDENTS } from '../public/render/village-map.js';
 import { PLACES } from '../src/quests.mjs';
+import { GUILDMASTER_ID } from '../public/lore/lore-ui.js';
 
-const FIGURINES = { 'gerard-dev': 'CH_GerardDev', 'jean-michel-sre': 'CH_JeanMichelSRE', 'merlinda-qa': 'CH_MerlindaQA' };
+const FIGURINES = { 'gerard-dev': 'CH_GerardDev', 'jean-michel-sre': 'CH_JeanMichelSRE', 'merlinda-qa': 'CH_MerlindaQA',
+  'prudence-productowner': 'CH_PrudenceProductOwner', 'alice-ux': 'CH_AliceUX', 'archibald-platform': 'CH_ArchibaldPlatform',
+  'borborygme-release': 'CH_BorborygmeRelease', 'hermine-secops': 'CH_HermineSecOps', 'gaston-finops': 'CH_GastonFinOps' };
 
 // Lecture minimale d'un GLB : en-tête, chunk JSON, nombre de triangles indexés.
 function readGlb(path) {
@@ -42,7 +45,8 @@ test('GLB des figurines : un maillage, un matériau mat, une texture, budget doc
 });
 
 test('les figurines correspondent à des personnages présents sur la carte', () => {
-  const ids = new Set([...RESIDENTS.map(r => r.id), ...PLACES.map(p => p.id)]);
+  // Prudence ProductOwner est le maître de guilde (identifiant de jeu « guildmaster », docs/heritage-narratif.md).
+  const ids = new Set([...RESIDENTS.map(r => r.id), ...PLACES.map(p => p.id), GUILDMASTER_ID]);
   for (const id of Object.keys(FIGURINES)) assert.ok(ids.has(id), id);
 });
 
@@ -58,7 +62,7 @@ test('GLB et portraits servis localement avec le bon type ; rien d’autre dans 
       assert.equal(new TextDecoder().decode((await img.arrayBuffer()).slice(8, 12)), 'WEBP');
     }
     assert.equal((await fetch(base + '/lore/portraits.js')).status, 200);
-    assert.equal((await fetch(base + '/portraits/alice-ux.webp')).status, 404);
+    assert.equal((await fetch(base + '/portraits/inconnu.webp')).status, 404, 'liste blanche : aucun fichier hors des portraits livrés');
     assert.equal((await fetch(base + '/portraits/')).status, 404, 'pas de liste de répertoire');
   } finally { server.close(); }
 });

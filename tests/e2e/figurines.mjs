@@ -3,8 +3,9 @@
 //
 // Mêmes conditions pour « avant » et « après » : même serveur, même navigateur (Chrome headless), même
 // fenêtre, même trajet au clavier, même caméra (elle suit le joueur), même lumière. La seule différence :
-// « avant » refuse les trois GLB de figurines (route abandonnée), le jeu garde alors la variante recolorée
-// de l'aventurier, c'est-à-dire exactement le rendu de main ; cela prouve aussi le repli par personnage.
+// « avant » refuse tous les GLB de figurines et les portraits (route abandonnée), le jeu garde alors la
+// variante recolorée de l'aventurier, c'est-à-dire exactement le rendu de main ; cela prouve aussi le repli
+// par personnage. La liste des figurines est lue dans le jeu (stats().figurines) : elle suit FIGURINES.
 // Mesures : octets et durée de téléchargement des GLB (Resource Timing), délai jusqu'à l'état final des
 // modèles, appels de dessin, triangles, textures/géométries résidentes, temps CPU de rendu (médiane sur
 // des déplacements). Aucune requête hors origine ; aucune erreur JS. Résultats : <dossier>/mesures.json.
@@ -17,20 +18,39 @@ const base = process.env.E2E_URL || 'http://127.0.0.1:8080';
 const out = process.argv[2] || 'artifacts/e2e/figurines';
 mkdirSync(out, { recursive: true });
 const world = await (await fetch(base + '/api/world')).json();
-const FIGS = ['gerard-dev', 'jean-michel-sre', 'merlinda-qa'];
-const FIG_GLB = /\/models\/CH_(GerardDev|JeanMichelSRE|MerlindaQA)\.glb$/;
-const where = id => world.places.find(p => p.id === id) || RESIDENTS.find(r => r.id === id);
+const FIG_GLB = /\/models\/CH_(?!Adventurer\.glb$)\w+\.glb$/;   // toutes les figurines, pas l'aventurier
+const GUILDMASTER = 'prudence-productowner';                          // maître de guilde (id de jeu : guildmaster)
+const where = id => id === GUILDMASTER ? world.npc : world.places.find(p => p.id === id) || RESIDENTS.find(r => r.id === id);
 const blocked = new Set([world.npc, ...world.places, ...RESIDENTS].map(p => p.x + ',' + p.y));
 const KEY = { '1,0': 'ArrowRight', '-1,0': 'ArrowLeft', '0,1': 'ArrowDown', '0,-1': 'ArrowUp' };
 // Points de vue : case voisine du personnage, derrière lui ou sur le côté par rapport à la caméra
 // (qui regarde depuis le sud-est) pour que le joueur ne le masque pas ; l'atelier montre Gérard et
 // Jean-Michel ensemble (le joueur n'est alors au contact d'aucun des deux).
-const SPOTS = [
+// Les quatre premiers points de vue sont ceux de la première tranche (comparaison inchangée) ; les autres
+// membres ont une case voisine choisie automatiquement (nord, puis est, ouest, sud), et deux vues de groupe
+// montrent plusieurs figurines ensemble (place du tournoi, marché et dépôt).
+const FIXED = [
   { name: 'gerard', target: 'gerard-dev', at: { x: 12, y: 5 } },
   { name: 'jean-michel', target: 'jean-michel-sre', at: { x: 15, y: 3 } },
   { name: 'atelier-gerard-jean-michel', target: null, at: { x: 13, y: 7 } },
   { name: 'merlinda', target: 'merlinda-qa', at: { x: 4, y: 12 } }
 ];
+const GROUPS = [
+  { name: 'groupe-place-du-tournoi', target: null, at: { x: 11, y: 9 } },
+  { name: 'groupe-marche-depot', target: null, at: { x: 15, y: 12 } }
+];
+const free = (x, y) => x >= 0 && y >= 0 && x < world.size && y < world.size && !isSolid(x, y) && !blocked.has(x + ',' + y);
+function spotsFor(figs) {
+  const spots = FIXED.filter(s => !s.target || figs.includes(s.target));
+  for (const id of figs) {
+    if (spots.some(s => s.target === id)) continue;
+    const p = where(id);
+    const at = [[0, -1], [1, 0], [-1, 0], [0, 1]].map(([dx, dy]) => ({ x: p.x + dx, y: p.y + dy })).find(q => free(q.x, q.y));
+    assert.ok(at, 'aucune case libre à côté de ' + id);
+    spots.push({ name: id.split('-')[0], target: id, at });
+  }
+  return [...spots, ...GROUPS];
+}
 
 async function walk(page, from, to) {
   const path = shortestPath(from, q => q.x === to.x && q.y === to.y, blocked);
@@ -65,7 +85,9 @@ async function run(mode, viewport) {
     await page.locator('#open-registry').waitFor({ state: 'visible' });
     const first = await page.evaluate(() => window.__guildopsRender.stats());
     assert.equal(first.models, 'loaded');
+    const FIGS = Object.keys(first.figurines);
     for (const id of FIGS) assert.equal(first.figurines[id], mode === 'avant' ? 'failed' : 'loaded', id);
+    const SPOTS = spotsFor(FIGS);
     const glb = await page.evaluate(() => performance.getEntriesByType('resource').filter(e => e.name.endsWith('.glb'))
       .map(e => ({ file: new URL(e.name).pathname, bytes: e.encodedBodySize, ms: Math.round(e.responseEnd - e.startTime) })));
     let pos = { ...world.spawn };
@@ -89,10 +111,21 @@ async function run(mode, viewport) {
       shots.push({ spot: s.name, at: s.at, file, crest });
     }
     const stats = await page.evaluate(() => window.__guildopsRender.stats());
+    // Registre : un portrait chargé par figurine (après), blasons à initiales (avant).
+    await page.click('#open-registry');
+    await page.waitForTimeout(400);
+    const registry = await page.evaluate(() => [...document.querySelectorAll('.lore-hero')].map(li => {
+      const img = li.querySelector('.crest img');
+      return { id: li.dataset.hero, portrait: Boolean(img && img.complete && img.naturalWidth > 0) };
+    }));
+    const regFile = `${viewport.width}x${viewport.height}-${mode}-registre.png`;
+    await page.screenshot({ path: `${out}/${regFile}` });
+    await page.keyboard.press('Escape');
+    for (const r of registry) if (FIGS.includes(r.id)) assert.equal(r.portrait, mode === 'apres', 'portrait du registre : ' + r.id);
     assert.deepEqual(errors, [], 'erreurs JS');
     assert.deepEqual(foreign, [], 'aucune requête hors origine');
     const sorted = [...renderMs].sort((a, b) => a - b);
-    return { mode, viewport: viewport.width + 'x' + viewport.height, settledMs, glb, figurines: first.figurines,
+    return { mode, viewport: viewport.width + 'x' + viewport.height, settledMs, glb, figurines: first.figurines, spots: SPOTS, registry, registryFile: regFile,
       drawCalls: stats.calls, triangles: stats.triangles, textures: stats.textures, geometries: stats.geometries,
       renderMs: { median: +sorted[sorted.length >> 1].toFixed(2), max: +sorted.at(-1).toFixed(2), n: sorted.length }, shots };
   } finally { await browser.close(); }
@@ -108,7 +141,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 1920, height: 108
 }
 // Repli par personnage : la carte de rencontre montre le portrait seulement quand il est servi.
 for (const r of results) for (const s of r.shots) {
-  const target = SPOTS.find(p => p.name === s.spot).target;
+  const target = r.spots.find(p => p.name === s.spot).target;
   if (!target) continue;
   if (r.mode === 'apres') assert.equal(s.crest.portrait, target, 'portrait affiché : ' + s.spot);
   else assert.ok(!s.crest.portrait && /^[A-Z]{1,2}$/.test(s.crest.text.trim()), 'blason à initiales sans portrait : ' + s.spot);
