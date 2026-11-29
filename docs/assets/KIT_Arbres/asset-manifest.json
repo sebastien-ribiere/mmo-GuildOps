@@ -1,0 +1,260 @@
+{
+ "asset_name": "KIT_Arbres",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 672652,
+  "sha256": "8cb77547635dc81a8a144ccbae76bd72965f714cff974f69b5ea01199c9f42a8",
+  "nodes": [
+   "souche",
+   "souche_champignons",
+   "rondin",
+   "rondins_pile",
+   "arbre_chene",
+   "arbre_sapin",
+   "arbre_bouleau",
+   "arbre_fruitier",
+   "arbre_chapeau"
+  ],
+  "meshes": 9,
+  "materials": 1,
+  "textures": 1,
+  "triangles_total": 8982,
+  "texture": {
+   "name": "T_KIT_Arbres_BaseColor",
+   "role": "baseColor (sRGB), atlas de la famille",
+   "px": [
+    1024,
+    1024
+   ],
+   "embedded_format": "JPEG",
+   "png_source_bytes": 1267021
+  },
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "origin": "au sol (z = 0), centre de l'empreinte de chaque objet",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z",
+   "node_transform": "identité"
+  }
+ },
+ "items": {
+  "souche": {
+   "triangles": 600,
+   "bounds_blender_zup": {
+    "min": [
+     -0.2191,
+     -0.2111,
+     0.0
+    ],
+    "max": [
+     0.23,
+     0.1764,
+     0.2561
+    ]
+   },
+   "height": 0.2561,
+   "footprint_xy": [
+    0.449,
+    0.388
+   ],
+   "z_min": 0.0,
+   "parts": 7
+  },
+  "souche_champignons": {
+   "triangles": 826,
+   "bounds_blender_zup": {
+    "min": [
+     -0.2191,
+     -0.2111,
+     0.0
+    ],
+    "max": [
+     0.23,
+     0.1764,
+     0.33
+    ]
+   },
+   "height": 0.33,
+   "footprint_xy": [
+    0.449,
+    0.388
+   ],
+   "z_min": 0.0,
+   "parts": 17
+  },
+  "rondin": {
+   "triangles": 464,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3727,
+     -0.1894,
+     0.0049
+    ],
+    "max": [
+     0.3727,
+     0.1,
+     0.2591
+    ]
+   },
+   "height": 0.2542,
+   "footprint_xy": [
+    0.745,
+    0.289
+   ],
+   "z_min": 0.0049,
+   "parts": 7
+  },
+  "rondins_pile": {
+   "triangles": 1344,
+   "bounds_blender_zup": {
+    "min": [
+     -0.43,
+     -0.2,
+     0.0
+    ],
+    "max": [
+     0.43,
+     0.2585,
+     0.44
+    ]
+   },
+   "height": 0.44,
+   "footprint_xy": [
+    0.86,
+    0.459
+   ],
+   "z_min": 0.0,
+   "parts": 17
+  },
+  "arbre_chene": {
+   "triangles": 1358,
+   "bounds_blender_zup": {
+    "min": [
+     -0.5084,
+     -0.458,
+     0.0
+    ],
+    "max": [
+     0.5088,
+     0.4586,
+     1.8637
+    ]
+   },
+   "height": 1.8637,
+   "footprint_xy": [
+    1.017,
+    0.917
+   ],
+   "z_min": 0.0,
+   "parts": 17
+  },
+  "arbre_sapin": {
+   "triangles": 920,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4878,
+     -0.4468,
+     0.0
+    ],
+    "max": [
+     0.4878,
+     0.4468,
+     2.0978
+    ]
+   },
+   "height": 2.0978,
+   "footprint_xy": [
+    0.976,
+    0.894
+   ],
+   "z_min": 0.0,
+   "parts": 6
+  },
+  "arbre_bouleau": {
+   "triangles": 1188,
+   "bounds_blender_zup": {
+    "min": [
+     -0.2962,
+     -0.2894,
+     0.0
+    ],
+    "max": [
+     0.3082,
+     0.2736,
+     1.7891
+    ]
+   },
+   "height": 1.7891,
+   "footprint_xy": [
+    0.604,
+    0.563
+   ],
+   "z_min": 0.0,
+   "parts": 19
+  },
+  "arbre_fruitier": {
+   "triangles": 1206,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4449,
+     -0.396,
+     0.0
+    ],
+    "max": [
+     0.442,
+     0.4027,
+     1.5629
+    ]
+   },
+   "height": 1.5629,
+   "footprint_xy": [
+    0.887,
+    0.799
+   ],
+   "z_min": 0.0,
+   "parts": 23
+  },
+  "arbre_chapeau": {
+   "triangles": 1076,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4994,
+     -0.458,
+     0.0
+    ],
+    "max": [
+     0.5088,
+     0.4586,
+     1.8637
+    ]
+   },
+   "height": 1.8637,
+   "footprint_xy": [
+    1.008,
+    0.917
+   ],
+   "z_min": 0.0,
+   "parts": 14
+  }
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » en un atlas couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_kit/kit.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS",
+  "license": "original, produit pour GuildOps (même licence que le dépôt)"
+ },
+ "build_seconds": 41.3,
+ "review": {
+  "jeu": "review/KIT_Arbres_jeu.webp",
+  "face": "review/KIT_Arbres_face.webp"
+ }
+}

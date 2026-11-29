@@ -1,0 +1,193 @@
+{
+ "asset_name": "BLD_Village",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 3677928,
+  "sha256": "79b7941c1722d595d07149fed722bd5c716211586e11df5b78c8d10fc07d6508",
+  "nodes": [
+   "hall",
+   "atelier",
+   "forge",
+   "maison_a",
+   "maison_b",
+   "maison_c"
+  ],
+  "meshes": 6,
+  "materials": 1,
+  "textures": 1,
+  "triangles_total": 50436,
+  "texture": {
+   "name": "T_BLD_Village_BaseColor",
+   "role": "baseColor (sRGB), atlas de la famille",
+   "px": [
+    2048,
+    2048
+   ],
+   "embedded_format": "JPEG",
+   "png_source_bytes": 1802035
+  },
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "origin": "au sol (z = 0), centre de l'empreinte de chaque objet",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z",
+   "node_transform": "identité"
+  }
+ },
+ "items": {
+  "hall": {
+   "triangles": 17316,
+   "bounds_blender_zup": {
+    "min": [
+     -2.48,
+     -2.1424,
+     0.0
+    ],
+    "max": [
+     2.5092,
+     1.4495,
+     4.85
+    ]
+   },
+   "height": 4.85,
+   "footprint_xy": [
+    4.989,
+    3.592
+   ],
+   "z_min": 0.0,
+   "parts": 535
+  },
+  "atelier": {
+   "triangles": 11336,
+   "bounds_blender_zup": {
+    "min": [
+     -1.45,
+     -1.46,
+     0.0
+    ],
+    "max": [
+     1.5492,
+     1.2759,
+     3.055
+    ]
+   },
+   "height": 3.055,
+   "footprint_xy": [
+    2.999,
+    2.736
+   ],
+   "z_min": 0.0,
+   "parts": 485
+  },
+  "forge": {
+   "triangles": 2192,
+   "bounds_blender_zup": {
+    "min": [
+     -0.645,
+     -0.42,
+     0.0
+    ],
+    "max": [
+     0.49,
+     0.43,
+     1.85
+    ]
+   },
+   "height": 1.85,
+   "footprint_xy": [
+    1.135,
+    0.85
+   ],
+   "z_min": 0.0,
+   "parts": 51
+  },
+  "maison_a": {
+   "triangles": 7475,
+   "bounds_blender_zup": {
+    "min": [
+     -1.39,
+     -1.21,
+     0.0
+    ],
+    "max": [
+     1.4587,
+     1.0591,
+     3.145
+    ]
+   },
+   "height": 3.145,
+   "footprint_xy": [
+    2.849,
+    2.269
+   ],
+   "z_min": 0.0,
+   "parts": 226
+  },
+  "maison_b": {
+   "triangles": 7143,
+   "bounds_blender_zup": {
+    "min": [
+     -1.043,
+     -1.411,
+     0.0
+    ],
+    "max": [
+     1.0987,
+     1.16,
+     3.505
+    ]
+   },
+   "height": 3.505,
+   "footprint_xy": [
+    2.142,
+    2.571
+   ],
+   "z_min": 0.0,
+   "parts": 240
+  },
+  "maison_c": {
+   "triangles": 4974,
+   "bounds_blender_zup": {
+    "min": [
+     -1.36,
+     -1.152,
+     0.0
+    ],
+    "max": [
+     1.36,
+     1.0269,
+     2.255
+    ]
+   },
+   "height": 2.255,
+   "footprint_xy": [
+    2.72,
+    2.179
+   ],
+   "z_min": 0.0,
+   "parts": 144
+  }
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » en un atlas couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_kit/kit.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS",
+  "license": "original, produit pour GuildOps (même licence que le dépôt)"
+ },
+ "build_seconds": 37.1,
+ "role": "bâtiments emblématiques : hall, atelier de maintenance, forge à automates, trois maisons (Sonnet)",
+ "modules": "../KIT_Archi/archi.py (lot C, Haiku)",
+ "review": {
+  "jeu": "review/BLD_Village_jeu.webp",
+  "face": "review/BLD_Village_face.webp"
+ }
+}

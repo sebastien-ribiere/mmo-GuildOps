@@ -1,0 +1,476 @@
+{
+  "base": "http://127.0.0.1:8124",
+  "date": "2026-11-29T07:22:30.653Z",
+  "results": [
+    {
+      "tag": "repli",
+      "viewport": "1366x768",
+      "settledMs": 1170,
+      "glb": [
+        {
+          "file": "/models/CH_GerardDev.glb",
+          "bytes": 625512,
+          "ms": 112
+        },
+        {
+          "file": "/models/CH_JeanMichelSRE.glb",
+          "bytes": 524872,
+          "ms": 108
+        },
+        {
+          "file": "/models/CH_MerlindaQA.glb",
+          "bytes": 635640,
+          "ms": 113
+        },
+        {
+          "file": "/models/CH_PrudenceProductOwner.glb",
+          "bytes": 598984,
+          "ms": 114
+        },
+        {
+          "file": "/models/CH_AliceUX.glb",
+          "bytes": 599168,
+          "ms": 115
+        },
+        {
+          "file": "/models/CH_ArchibaldPlatform.glb",
+          "bytes": 554840,
+          "ms": 114
+        },
+        {
+          "file": "/models/CH_BorborygmeRelease.glb",
+          "bytes": 540576,
+          "ms": 116
+        },
+        {
+          "file": "/models/CH_HermineSecOps.glb",
+          "bytes": 661528,
+          "ms": 121
+        },
+        {
+          "file": "/models/CH_GastonFinOps.glb",
+          "bytes": 512656,
+          "ms": 121
+        },
+        {
+          "file": "/models/CH_LeonDataOps.glb",
+          "bytes": 542244,
+          "ms": 123
+        },
+        {
+          "file": "/models/CH_ZelieCloudOps.glb",
+          "bytes": 612932,
+          "ms": 123
+        },
+        {
+          "file": "/models/CH_ClovisScrum.glb",
+          "bytes": 589772,
+          "ms": 123
+        },
+        {
+          "file": "/models/CH_Adventurer.glb",
+          "bytes": 207048,
+          "ms": 122
+        },
+        {
+          "file": "/models/PR_Crate.glb",
+          "bytes": 14008,
+          "ms": 123
+        },
+        {
+          "file": "/models/KIT_Contenants.glb",
+          "bytes": 0,
+          "ms": 99
+        },
+        {
+          "file": "/models/KIT_Mobilier.glb",
+          "bytes": 0,
+          "ms": 100
+        },
+        {
+          "file": "/models/KIT_Arbres.glb",
+          "bytes": 0,
+          "ms": 100
+        },
+        {
+          "file": "/models/KIT_Nature.glb",
+          "bytes": 0,
+          "ms": 100
+        },
+        {
+          "file": "/models/KIT_Equipements.glb",
+          "bytes": 0,
+          "ms": 100
+        },
+        {
+          "file": "/models/BLD_Village.glb",
+          "bytes": 0,
+          "ms": 100
+        },
+        {
+          "file": "/models/KIT_Sol.glb",
+          "bytes": 0,
+          "ms": 100
+        },
+        {
+          "file": "/models/PR_MayorHat.glb",
+          "bytes": 15240,
+          "ms": 3
+        },
+        {
+          "file": "/models/PR_Bridge.glb",
+          "bytes": 308748,
+          "ms": 3
+        }
+      ],
+      "glbBytes": 7543768,
+      "models": "loaded",
+      "decor": {
+        "contenants": "failed",
+        "mobilier": "failed",
+        "arbres": "failed",
+        "nature": "failed",
+        "equipements": "failed",
+        "batiments": "failed",
+        "sol": "failed"
+      },
+      "drawCalls": 373,
+      "triangles": 278181,
+      "textures": 48,
+      "geometries": 239,
+      "textureMiB": 66.8,
+      "heap": {
+        "usedJSHeapMiB": 16.9
+      },
+      "renderMs": {
+        "median": 1.1,
+        "p90": 1.8,
+        "max": 2.3,
+        "n": 48
+      },
+      "frameMs": {
+        "median": 2,
+        "p90": 87.1,
+        "max": 114.8,
+        "n": 48
+      },
+      "shots": [
+        {
+          "view": "arrivee-hall",
+          "at": {
+            "x": 2,
+            "y": 2
+          },
+          "file": "1366x768-repli-arrivee-hall.webp",
+          "drawCalls": 215,
+          "triangles": 223894
+        },
+        {
+          "view": "hall-maitre",
+          "at": {
+            "x": 5,
+            "y": 3
+          },
+          "file": "1366x768-repli-hall-maitre.webp",
+          "drawCalls": 227,
+          "triangles": 235436
+        },
+        {
+          "view": "atelier-forge",
+          "at": {
+            "x": 13,
+            "y": 7
+          },
+          "file": "1366x768-repli-atelier-forge.webp",
+          "drawCalls": 275,
+          "triangles": 266996
+        },
+        {
+          "view": "place-du-tournoi",
+          "at": {
+            "x": 11,
+            "y": 9
+          },
+          "file": "1366x768-repli-place-du-tournoi.webp",
+          "drawCalls": 333,
+          "triangles": 302070
+        },
+        {
+          "view": "puits-ouest",
+          "at": {
+            "x": 2,
+            "y": 8
+          },
+          "file": "1366x768-repli-puits-ouest.webp",
+          "drawCalls": 256,
+          "triangles": 227438
+        },
+        {
+          "view": "marche-depot",
+          "at": {
+            "x": 15,
+            "y": 12
+          },
+          "file": "1366x768-repli-marche-depot.webp",
+          "drawCalls": 339,
+          "triangles": 272940
+        },
+        {
+          "view": "mare-pont",
+          "at": {
+            "x": 5,
+            "y": 15
+          },
+          "file": "1366x768-repli-mare-pont.webp",
+          "drawCalls": 299,
+          "triangles": 233286
+        },
+        {
+          "view": "porte-sud",
+          "at": {
+            "x": 11,
+            "y": 17
+          },
+          "file": "1366x768-repli-porte-sud.webp",
+          "drawCalls": 373,
+          "triangles": 278181
+        }
+      ]
+    },
+    {
+      "tag": "repli",
+      "viewport": "1920x1080",
+      "settledMs": 1241,
+      "glb": [
+        {
+          "file": "/models/CH_GerardDev.glb",
+          "bytes": 625512,
+          "ms": 101
+        },
+        {
+          "file": "/models/CH_JeanMichelSRE.glb",
+          "bytes": 524872,
+          "ms": 101
+        },
+        {
+          "file": "/models/CH_MerlindaQA.glb",
+          "bytes": 635640,
+          "ms": 111
+        },
+        {
+          "file": "/models/CH_PrudenceProductOwner.glb",
+          "bytes": 598984,
+          "ms": 110
+        },
+        {
+          "file": "/models/CH_AliceUX.glb",
+          "bytes": 599168,
+          "ms": 110
+        },
+        {
+          "file": "/models/CH_ArchibaldPlatform.glb",
+          "bytes": 554840,
+          "ms": 110
+        },
+        {
+          "file": "/models/CH_BorborygmeRelease.glb",
+          "bytes": 540576,
+          "ms": 110
+        },
+        {
+          "file": "/models/CH_HermineSecOps.glb",
+          "bytes": 661528,
+          "ms": 111
+        },
+        {
+          "file": "/models/CH_GastonFinOps.glb",
+          "bytes": 512656,
+          "ms": 116
+        },
+        {
+          "file": "/models/CH_LeonDataOps.glb",
+          "bytes": 542244,
+          "ms": 117
+        },
+        {
+          "file": "/models/CH_ZelieCloudOps.glb",
+          "bytes": 612932,
+          "ms": 118
+        },
+        {
+          "file": "/models/CH_Adventurer.glb",
+          "bytes": 207048,
+          "ms": 115
+        },
+        {
+          "file": "/models/CH_ClovisScrum.glb",
+          "bytes": 589772,
+          "ms": 117
+        },
+        {
+          "file": "/models/PR_Crate.glb",
+          "bytes": 14008,
+          "ms": 113
+        },
+        {
+          "file": "/models/KIT_Contenants.glb",
+          "bytes": 0,
+          "ms": 96
+        },
+        {
+          "file": "/models/KIT_Mobilier.glb",
+          "bytes": 0,
+          "ms": 96
+        },
+        {
+          "file": "/models/KIT_Arbres.glb",
+          "bytes": 0,
+          "ms": 96
+        },
+        {
+          "file": "/models/KIT_Nature.glb",
+          "bytes": 0,
+          "ms": 96
+        },
+        {
+          "file": "/models/KIT_Equipements.glb",
+          "bytes": 0,
+          "ms": 96
+        },
+        {
+          "file": "/models/BLD_Village.glb",
+          "bytes": 0,
+          "ms": 96
+        },
+        {
+          "file": "/models/KIT_Sol.glb",
+          "bytes": 0,
+          "ms": 96
+        },
+        {
+          "file": "/models/PR_MayorHat.glb",
+          "bytes": 15240,
+          "ms": 3
+        },
+        {
+          "file": "/models/PR_Bridge.glb",
+          "bytes": 308748,
+          "ms": 5
+        }
+      ],
+      "glbBytes": 7543768,
+      "models": "loaded",
+      "decor": {
+        "contenants": "failed",
+        "mobilier": "failed",
+        "arbres": "failed",
+        "nature": "failed",
+        "equipements": "failed",
+        "batiments": "failed",
+        "sol": "failed"
+      },
+      "drawCalls": 373,
+      "triangles": 278181,
+      "textures": 48,
+      "geometries": 239,
+      "textureMiB": 66.8,
+      "heap": {
+        "usedJSHeapMiB": 16.3
+      },
+      "renderMs": {
+        "median": 1.1,
+        "p90": 2.1,
+        "max": 2.2,
+        "n": 48
+      },
+      "frameMs": {
+        "median": 2.3,
+        "p90": 125.4,
+        "max": 149.2,
+        "n": 48
+      },
+      "shots": [
+        {
+          "view": "arrivee-hall",
+          "at": {
+            "x": 2,
+            "y": 2
+          },
+          "file": "1920x1080-repli-arrivee-hall.webp",
+          "drawCalls": 215,
+          "triangles": 223894
+        },
+        {
+          "view": "hall-maitre",
+          "at": {
+            "x": 5,
+            "y": 3
+          },
+          "file": "1920x1080-repli-hall-maitre.webp",
+          "drawCalls": 227,
+          "triangles": 235436
+        },
+        {
+          "view": "atelier-forge",
+          "at": {
+            "x": 13,
+            "y": 7
+          },
+          "file": "1920x1080-repli-atelier-forge.webp",
+          "drawCalls": 275,
+          "triangles": 266996
+        },
+        {
+          "view": "place-du-tournoi",
+          "at": {
+            "x": 11,
+            "y": 9
+          },
+          "file": "1920x1080-repli-place-du-tournoi.webp",
+          "drawCalls": 333,
+          "triangles": 302070
+        },
+        {
+          "view": "puits-ouest",
+          "at": {
+            "x": 2,
+            "y": 8
+          },
+          "file": "1920x1080-repli-puits-ouest.webp",
+          "drawCalls": 256,
+          "triangles": 227438
+        },
+        {
+          "view": "marche-depot",
+          "at": {
+            "x": 15,
+            "y": 12
+          },
+          "file": "1920x1080-repli-marche-depot.webp",
+          "drawCalls": 339,
+          "triangles": 272940
+        },
+        {
+          "view": "mare-pont",
+          "at": {
+            "x": 5,
+            "y": 15
+          },
+          "file": "1920x1080-repli-mare-pont.webp",
+          "drawCalls": 299,
+          "triangles": 233286
+        },
+        {
+          "view": "porte-sud",
+          "at": {
+            "x": 11,
+            "y": 17
+          },
+          "file": "1920x1080-repli-porte-sud.webp",
+          "drawCalls": 373,
+          "triangles": 278181
+        }
+      ]
+    }
+  ]
+}

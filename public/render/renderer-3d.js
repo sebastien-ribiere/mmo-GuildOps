@@ -4,8 +4,10 @@
 // modèles ne sont pas chargés, et définitivement si le chargement échoue : le jeu ne dépend pas des GLB.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { PLACE_TUNICS, RESIDENTS, toScene } from './scene-model.js';
 import { BUILDINGS, TILES, tilesOf } from './village-map.js';
+import { DECOR_KITS, RIM, decorPlacements } from './village-decor.js';
 
 const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb', hat: '/models/PR_MayorHat.glb', bridge: '/models/PR_Bridge.glb' };
 // Figurines peintes (DA V2, docs/22 du dépôt formateur) : un modèle propre par membre de la guilde,
@@ -36,6 +38,9 @@ const ASPECT = 800 / 520;                     // même gabarit que le canvas 2D 
 const ELEVATION = Math.atan(1 / Math.SQRT2);  // ≈ 35,26° : isométrie géométrique
 const AZIMUTH = Math.PI / 4;                  // 45° : l'axe x logique part vers la droite, y vers la gauche, comme en 2D
 const MAX_DPR = 2;
+// Décor statique (kits DA V2) fusionné par famille et par tranche de CHUNK cases : peu d'appels de
+// dessin, et la caméra peut encore écarter les tranches hors champ.
+const CHUNK = 5;
 // Caméra qui suit le joueur : cadrage fixe d'environ VIEW cases (comme l'ancien plateau 9x9 avec son
 // décor), centre borné pour ne jamais montrer plus d'une case de vide au-delà de la carte.
 const VIEW = 11;
@@ -47,7 +52,7 @@ const palette = {
   trunk: '#6b4a2e', leaves: '#3f6b3a', leavesDark: '#355c31', water: '#3f7f9a', iron: '#4a4f55', ember: '#ff9a3c',
   gold: '#d8ae65', plaster: '#cdb68a', crate: '#9b7447', awningA: '#a4473a', awningB: '#e8d9b5', crystal: '#9fb8ff', frog: '#5fa04a',
   stone: '#7d7a72', stoneLight: '#9a968c', eyeBroken: '#ff5a4a', eyeRepaired: '#7dff8a', marker: '#ffd34d',
-  hatFelt: '#6b2e3a', hatBrim: '#4d1f29', hatBand: '#d8ae65', hatFeather: '#f2e4c9'
+  rim: '#56774c', hatFelt: '#6b2e3a', hatBrim: '#4d1f29', hatBand: '#d8ae65', hatFeather: '#f2e4c9'
 };
 // Chapeau du maire sur la tête : base du bord à 1,12 u (tête de l'aventurier : 1,22 u cheveux compris).
 const HAT_ON_HEAD = 1.12;
@@ -82,7 +87,9 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
   const sun = new THREE.DirectionalLight('#ffe2b0', 2.4);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 40 });
+  // Cadre d'ombre resserré autour du joueur (la vue montre ~11 cases) : la passe d'ombre écarte les
+  // tranches de décor lointaines (mesuré : docs/environnement-da-v2.md).
+  Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 });
   sun.shadow.bias = -0.0005;
   sun.shadow.camera.updateProjectionMatrix();
   scene.add(sun, sun.target);
@@ -98,6 +105,14 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
   let bridgeModel = null, bridgeState = 'pending';   // PR_Bridge.glb, chargé à part, comme le chapeau
   const bridges = [];                        // ponts posés (primitives tant que le GLB n'est pas là)
   let crateModel = null;                     // PR_Crate.glb une fois chargé (réutilisé par le dépôt de bois)
+  // Kits de décor (village-decor.js) : chaque famille se charge à part ; tant qu'elle manque, les
+  // primitives provisoires des cases qu'elle habille restent affichées (repli identique à main).
+  const decorState = Object.fromEntries(Object.keys(DECOR_KITS).map(k => [k, 'pending']));
+  const kitNodes = new Map();                // famille -> Map(nom de nœud -> maillage du GLB)
+  const tileProps = new Map();               // "x,y" -> primitive provisoire de la case
+  const fallback = { trees: [], hall: [], atelier: null, ground: [] };   // primitives retirées quand le kit arrive
+  let decorMeshes = 0;
+  let worldInfo = null;                      // dernière description du monde (couverture basse)
 
   function label(text) {
     const c = document.createElement('canvas');
@@ -223,6 +238,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
         c.position.copy(old.position); c.rotation.y = old.rotation.y; c.scale.copy(old.scale);
         const parent = old.parent || scene;
         parent.remove(old); old.geometry.dispose(); parent.add(c);
+        if (old.userData.tile && tileProps.get(old.userData.tile) === old) tileProps.set(old.userData.tile, c);
       }
       models = 'loaded';
     } catch (error) {
@@ -304,7 +320,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     scene.add(g);
     const crate = crateModel ? prepare(crateModel.clone(true)) : mesh(box(0.62, 0.56, 0.62), palette.crate, { y: 0.28 });
     crate.scale.setScalar(0.55); crate.position.set(0.24, 0, -0.18); crate.rotation.y = 0.3;
-    g.add(crate);
+    body.add(crate);   // dans le corps : remplacé avec lui par le dépôt du kit
     // Primitive : remplacée par le GLB s'il arrive plus tard (même mécanisme que les caisses de la carte).
     if (!crateModel) crates.push(crate);
     return { group: g, body, label: null };
@@ -350,6 +366,118 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     return a;
   }
 
+  // ---------------------------------------------------------------------------------- kits de décor
+  // Corps des cibles de quête habillées par un kit : arbre au chapeau (le support du chapeau reste
+  // celui du groupe), dépôt de bois. Rendu seulement : positions, états et étiquettes inchangés.
+  const KIT_BODIES = { tree: ['arbres', 'arbre_chapeau'], woodpile: ['equipements', 'depot_bois'] };
+  function kitBody(a) {
+    const [kit, node] = KIT_BODIES[a.kind] || [];
+    const src = kit && kitNodes.get(kit)?.get(node);
+    if (!src || a.body.userData.kit) return;
+    const m = new THREE.Mesh(src.geometry, src.material);
+    m.castShadow = m.receiveShadow = true; m.userData.kit = kit;
+    a.group.remove(a.body);
+    a.body.traverse(o => { if (o.geometry && !o.userData.shared) o.geometry.dispose(); });
+    a.group.add(m); a.body = m;
+  }
+  function removeFallback(o) {
+    if (!o) return;
+    o.parent?.remove(o);
+    o.traverse(c => { if (c.geometry && !c.userData.shared) c.geometry.dispose(); });
+  }
+  // Une famille = un GLB. Les objets posés sont fusionnés par tranche de carte (un appel de dessin par
+  // tranche et par famille, ombres comprises), puis les primitives qu'ils remplacent sont retirées.
+  async function loadKit(loader, kit, url) {
+    try {
+      const gltf = await loader.loadAsync(url);
+      if (destroyed || lost) return;
+      gltf.scene.updateMatrixWorld(true);
+      const nodes = new Map();
+      gltf.scene.traverse(o => { if (o.isMesh) { o.geometry.applyMatrix4(o.matrixWorld); o.geometry.userData.shared = true; nodes.set(o.name, o); } });
+      kitNodes.set(kit, nodes);
+      if (kit === 'sol') { paintedGround(nodes); decorState[kit] = 'loaded'; return; }
+      const chunks = new Map(), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+      let material = null;
+      for (const p of decorPlacements(worldInfo, size)) {
+        if (p.kit !== kit) continue;
+        const src = nodes.get(p.node);
+        if (!src) continue;                        // objet absent du GLB : la primitive reste
+        material ||= src.material;
+        m4.compose(new THREE.Vector3(p.x, 0, p.z), q.setFromAxisAngle(up, p.r), new THREE.Vector3(p.s, p.s, p.s));
+        // La couverture basse (herbes, fleurs) ne projette pas d'ombre : tranche à part, sans passe d'ombre.
+        const key = Math.floor((p.x + RIM) / CHUNK) + ',' + Math.floor((p.z + RIM) / CHUNK) + (p.cover ? ',bas' : '');
+        if (!chunks.has(key)) chunks.set(key, []);
+        chunks.get(key).push(src.geometry.clone().applyMatrix4(m4));
+        if (p.tile) removeFallback(tileProps.get(p.x + ',' + p.z)), tileProps.delete(p.x + ',' + p.z);
+        if (p.building === 'hall') { fallback.hall.splice(0).forEach(removeFallback); raiseSign('hall', src); }
+        if (p.building === 'atelier') { removeFallback(fallback.atelier); fallback.atelier = null; }
+      }
+      if (kit === 'arbres') fallback.trees.splice(0).forEach(removeFallback);
+      for (const [key, parts] of chunks) {
+        const merged = mergeGeometries(parts, false);
+        parts.forEach(g => g.dispose());
+        if (!merged) continue;
+        const m = new THREE.Mesh(merged, material);
+        m.castShadow = !key.endsWith(',bas'); m.receiveShadow = true;
+        m.userData.decor = kit;
+        scene.add(m); decorMeshes++;
+      }
+      for (const a of places.values()) kitBody(a);
+      decorState[kit] = 'loaded';
+    } catch (error) {
+      decorState[kit] = 'failed';
+      console.warn(`Décor « ${kit} » indisponible, primitives conservées :`, error?.message || error);
+    }
+  }
+  // Sol peint (KIT_Sol) : cases instanciées, une variante sur deux en damier comme avant, quart de tour
+  // déterministe par case pour casser la répétition. Dessus des cases à y = 0 (cases épaisses de 0,2).
+  function paintedGround(nodes) {
+    const all = tilesOf(Object.keys(TILES).join('')).filter(t => t.x < size && t.y < size);
+    const groups = { herbe_a: [], herbe_b: [], chemin_a: [], chemin_b: [], eau: [] };
+    for (const t of all) {
+      const odd = (t.x * 7 + t.y * 13) % 2;
+      const k = t.c === 'W' ? 'eau' : t.c === '=' ? (odd ? 'chemin_b' : 'chemin_a') : ((t.x + t.y) % 2 ? 'herbe_b' : 'herbe_a');
+      groups[k].push(t);
+    }
+    const dy = { herbe_a: -0.21, herbe_b: -0.21, chemin_a: -0.215, chemin_b: -0.215, eau: -0.2 };
+    if (Object.keys(groups).some(k => !nodes.get(k))) return;            // kit incomplet : sol actuel conservé
+    const o = new THREE.Object3D();
+    for (const [k, tiles] of Object.entries(groups)) {
+      if (!tiles.length) continue;
+      const src = nodes.get(k);
+      const m = new THREE.InstancedMesh(src.geometry, src.material, tiles.length);
+      tiles.forEach((t, i) => {
+        o.position.set(t.x, dy[k], t.y); o.rotation.set(0, ((t.x * 3 + t.y * 5) % 4) * Math.PI / 2, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
+      });
+      m.receiveShadow = true; m.castShadow = false; m.userData.decor = 'sol';
+      m.computeBoundingSphere();
+      scene.add(m); decorMeshes++;
+    }
+    fallback.ground.splice(0).forEach(removeFallback);
+  }
+  // Enseigne du hall : au-dessus du toit du modèle chargé.
+  function raiseSign(building, src) {
+    src.geometry.computeBoundingBox();
+    scene.traverse(o => { if (o.isSprite && o.userData.building === building) o.position.y = src.geometry.boundingBox.max.y + 0.45; });
+  }
+  async function loadDecor() {
+    const loader = new GLTFLoader();
+    await Promise.all(Object.entries(DECOR_KITS).map(([kit, url]) => loadKit(loader, kit, url)));
+    draw();
+  }
+  // Mémoire des textures résidentes (estimation : RGBA 8 bits + mipmaps), pour les mesures.
+  function textureMiB() {
+    const seen = new Set();
+    let bytes = 0;
+    scene.traverse(o => {
+      const t = o.material?.map;
+      if (!t || seen.has(t) || !t.image) return;
+      seen.add(t);
+      bytes += (t.image.width || 0) * (t.image.height || 0) * 4 * (t.generateMipmaps === false ? 1 : 4 / 3);
+    });
+    return +(bytes / 1048576).toFixed(1);
+  }
+
   // Maire (PNJ secondaire, « variante de modèle ») : cheveux bruns, pour ne pas ressembler au joueur.
   const PLACE_HAIR = { maire: { 2: '#5A4636', 3: '#3E3026' } };
   const tuniqueSwatches = id => { const t = PLACE_TUNICS[id] || ['#8a6a4a', '#6e5438', '#523e29']; return { ...PLACE_HAIR[id], 4: t[0], 5: t[1], 6: t[2] }; };
@@ -392,6 +520,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     a.group.position.set(at.x, 0, at.z);
     if (p.kind === 'npc') { const body = figurineOf(p.id) || variantOf?.(tuniqueSwatches(p.id)); if (body) swapBody(a, body); }
     places.set(p.id, a);
+    kitBody(a);
     return a;
   }
   function updatePlace(p) {
@@ -447,7 +576,8 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       case 'x': {   // caisse (primitive provisoire, remplacée par le GLB s'il charge)
         const m = mesh(box(0.62, 0.56, 0.62), palette.crate, { x, y: 0.28, z });
         m.rotation.y = (x * 7 + z * 3) % 1;
-        scene.add(m); crates.push(m);
+        m.userData.tile = x + ',' + z;
+        scene.add(m); crates.push(m); tileProps.set(m.userData.tile, m);
         return;
       }
       case 'f': {   // forge à automates de Jean-Michel : foyer rougeoyant et roue dentée
@@ -517,6 +647,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       default: return;
     }
     scene.add(g);
+    tileProps.set(x + ',' + z, g);
   }
   // Atelier de maintenance (nouveau bâtiment) : façade au sud, roue dentée en enseigne au-dessus de
   // la porte, cheminée qui fume, étiquette lisible. Aucun intérieur : son emprise est solide.
@@ -553,6 +684,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     const sign = label(b.name);
     sign.position.set(g.position.x, 3.25, g.position.z);
     scene.add(sign);
+    fallback.atelier = g;
     return g;
   }
 
@@ -560,19 +692,26 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     size = n;
     // Socle sous la carte : visible entre les cases, il matérialise la grille de déplacement.
     scene.add(mesh(new THREE.BoxGeometry(n + 0.4, 0.5, n + 0.4), palette.soil, { x: (n - 1) / 2, y: -0.37, z: (n - 1) / 2, cast: false }));
+    // Lisière hors carte au nord et à l'ouest (pré sans grille, un peu plus bas que les cases) : elle porte
+    // le hall, les maisons et le décor de fond. Derrière la zone jouable vue de la caméra : rien n'est masqué.
+    const rimTop = -0.03;
+    scene.add(mesh(new THREE.BoxGeometry(n + RIM + 0.2, 0.5, RIM), palette.rim, { x: (n - RIM) / 2 - 0.4, y: rimTop - 0.25, z: -0.5 - RIM / 2, cast: false }));
+    scene.add(mesh(new THREE.BoxGeometry(RIM, 0.5, n + 0.2), palette.rim, { x: -0.5 - RIM / 2, y: rimTop - 0.25, z: (n - 1) / 2 - 0.1, cast: false }));
     // Le décor est lu dans la carte du village ; une carte plus petite (ancienne API) garde son socle.
     const inMap = t => t.x < n && t.y < n;
     const all = tilesOf(Object.keys(TILES).join('')).filter(inMap);
     const ground = all.filter(t => t.c !== 'W');
     const tileGeometry = new THREE.BoxGeometry(0.94, 0.2, 0.94);
-    instanced(tileGeometry, palette.grassA, ground.filter(t => (t.x + t.y) % 2 === 0).map(t => [t.x, -0.1, t.y]));
-    instanced(tileGeometry, palette.grassB, ground.filter(t => (t.x + t.y) % 2 === 1).map(t => [t.x, -0.1, t.y]));
-    instanced(new THREE.BoxGeometry(0.94, 0.03, 0.94), palette.path, all.filter(t => t.c === '=').map(t => [t.x, 0.015, t.y]));
-    instanced(new THREE.BoxGeometry(1, 0.12, 1), palette.water, all.filter(t => t.c === 'W').map(t => [t.x, -0.14, t.y]));
+    fallback.ground.push(
+      instanced(tileGeometry, palette.grassA, ground.filter(t => (t.x + t.y) % 2 === 0).map(t => [t.x, -0.1, t.y])),
+      instanced(tileGeometry, palette.grassB, ground.filter(t => (t.x + t.y) % 2 === 1).map(t => [t.x, -0.1, t.y])),
+      instanced(new THREE.BoxGeometry(0.94, 0.03, 0.94), palette.path, all.filter(t => t.c === '=').map(t => [t.x, 0.015, t.y])),
+      instanced(new THREE.BoxGeometry(1, 0.12, 1), palette.water, all.filter(t => t.c === 'W').map(t => [t.x, -0.14, t.y])));
     const trees = all.filter(t => t.c === 'T');
-    instanced(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 8), palette.trunk, trees.map(t => [t.x, 0.25, t.y]), { cast: true });
-    instanced(new THREE.ConeGeometry(0.5, 1.05, 8), palette.leaves, trees.filter((t, i) => i % 3).map(t => [t.x, 1.0, t.y]), { cast: true, rotate: true });
-    instanced(new THREE.ConeGeometry(0.45, 1.3, 7), palette.leavesDark, trees.filter((t, i) => !(i % 3)).map(t => [t.x, 1.1, t.y]), { cast: true, rotate: true });
+    fallback.trees.push(
+      instanced(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 8), palette.trunk, trees.map(t => [t.x, 0.25, t.y]), { cast: true }),
+      instanced(new THREE.ConeGeometry(0.5, 1.05, 8), palette.leaves, trees.filter((t, i) => i % 3).map(t => [t.x, 1.0, t.y]), { cast: true, rotate: true }),
+      instanced(new THREE.ConeGeometry(0.45, 1.3, 7), palette.leavesDark, trees.filter((t, i) => !(i % 3)).map(t => [t.x, 1.1, t.y]), { cast: true, rotate: true }));
     for (const t of all) prop(t.c, t.x, t.y);
     for (const b of BUILDINGS) if (b.footprint && b.footprint.x + b.footprint.w <= n) workshop(b);
     // Façade de la guilde, hors carte (au fond) : aucune case jouable n'est masquée ni bloquée.
@@ -587,13 +726,17 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     hall.add(mesh(new THREE.BoxGeometry(0.42, 0.7, 0.04), palette.banner, { x: -1.0, y: 0.95, z: 0.57 }));
     hall.add(mesh(new THREE.BoxGeometry(0.42, 0.7, 0.04), palette.banner, { x: 1.0, y: 0.95, z: 0.57 }));
     scene.add(hall);
+    fallback.hall.push(hall);
     const hallSign = label(BUILDINGS[0].name);
     hallSign.position.set(4, 2.75, -1.7);
+    hallSign.userData.building = 'hall';
     scene.add(hallSign);
     // Lisière hors carte : quelques arbres qui cadrent les bords (décor, sans collision).
     for (const [x, z] of [[-1.6, 6.5], [-1.4, 1.2], [-1.5, 12.5], [-1.3, 17.2], [n + 0.6, 8.2], [n + 0.4, 13.5], [8.5, -1.6], [15.5, -1.5]]) {
-      scene.add(mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 8), palette.trunk, { x, y: 0.25, z }));
-      scene.add(mesh(new THREE.ConeGeometry(0.55, 1.1, 8), palette.leaves, { x, y: 1.0, z }));
+      const t = new THREE.Group();
+      t.add(mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 8), palette.trunk, { x, y: 0.25, z }));
+      t.add(mesh(new THREE.ConeGeometry(0.55, 1.1, 8), palette.leaves, { x, y: 1.0, z }));
+      scene.add(t); fallback.trees.push(t);
     }
     actors = { npc: character(palette.npc, { hat: true }), player: character(palette.player) };
     // Habitants : sur la carte, placés une fois, jamais déplacés ; dialogue géré par le contrôleur.
@@ -609,6 +752,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     bounds = true;
     fit();
     loadModels();
+    loadDecor();
   }
 
   // Caméra fixe en orientation (azimut 45°, élévation ≈ 35,26°, pas de rotation) ; cadrage d'une
@@ -674,6 +818,8 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     canvas,
     render(next) {
       frame = next;
+      // Couverture basse : écartée du maître de guilde, des cibles et de l'apparition (première frame).
+      worldInfo ||= { npc: next.npc, spawn: { x: next.player.x, y: next.player.y }, places: next.places || [] };
       if (next.size !== size) buildWorld(next.size);
       for (const [key, height] of [['npc', 2.05], ['player', 1.25]]) {   // étiquettes décalées : lisibles au contact
         const p = toScene(next[key].x, next[key].y);
@@ -690,7 +836,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       draw();
     },
     resize,
-    stats: () => ({ lastRenderMs, renders, models, figurines: { ...figurineState }, hat: hatState, bridge: bridgeState, residents: residents.length, size, camera: view?.target ? { x: view.target.x, z: view.target.z } : null,
+    stats: () => ({ lastRenderMs, renders, models, figurines: { ...figurineState }, hat: hatState, bridge: bridgeState, decor: { ...decorState }, decorMeshes, textureMiB: textureMiB(), residents: residents.length, size, camera: view?.target ? { x: view.target.x, z: view.target.z } : null,
       places: [...places].map(([id, a]) => ({ id, marker: a.marker.visible, repaired: Boolean(a.repaired), ...(a.hat ? { hat: a.hat.visible } : {}), ...(a.bridge ? { creak: a.bridge.loose } : {}) })), dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries }),
     destroy() {
       destroyed = true;

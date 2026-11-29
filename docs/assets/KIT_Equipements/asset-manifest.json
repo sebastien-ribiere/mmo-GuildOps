@@ -1,0 +1,329 @@
+{
+ "asset_name": "KIT_Equipements",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 1136648,
+  "sha256": "ffa07461dfa5400d86a33d0ec3799b0c691e3e2802d2162d65a149cd72182235",
+  "nodes": [
+   "puits",
+   "etal_rouge",
+   "etal_bleu",
+   "depot_bois",
+   "ratelier_outils",
+   "enclume",
+   "rouage",
+   "engrenages_tas",
+   "banniere_guilde",
+   "drapeau",
+   "cloche",
+   "pilier_porte"
+  ],
+  "meshes": 12,
+  "materials": 1,
+  "textures": 1,
+  "triangles_total": 16200,
+  "texture": {
+   "name": "T_KIT_Equipements_BaseColor",
+   "role": "baseColor (sRGB), atlas de la famille",
+   "px": [
+    1024,
+    1024
+   ],
+   "embedded_format": "JPEG",
+   "png_source_bytes": 1156342
+  },
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "origin": "au sol (z = 0), centre de l'empreinte de chaque objet",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z",
+   "node_transform": "identité"
+  }
+ },
+ "items": {
+  "puits": {
+   "triangles": 2000,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4516,
+     -0.4588,
+     0.0
+    ],
+    "max": [
+     0.4516,
+     0.4588,
+     1.45
+    ]
+   },
+   "height": 1.45,
+   "footprint_xy": [
+    0.903,
+    0.918
+   ],
+   "z_min": 0.0,
+   "parts": 37
+  },
+  "etal_rouge": {
+   "triangles": 2362,
+   "bounds_blender_zup": {
+    "min": [
+     -0.45,
+     -0.415,
+     0.0
+    ],
+    "max": [
+     0.45,
+     0.415,
+     1.3636
+    ]
+   },
+   "height": 1.3636,
+   "footprint_xy": [
+    0.9,
+    0.83
+   ],
+   "z_min": 0.0,
+   "parts": 38
+  },
+  "etal_bleu": {
+   "triangles": 1790,
+   "bounds_blender_zup": {
+    "min": [
+     -0.45,
+     -0.415,
+     0.0
+    ],
+    "max": [
+     0.45,
+     0.415,
+     1.3636
+    ]
+   },
+   "height": 1.3636,
+   "footprint_xy": [
+    0.9,
+    0.83
+   ],
+   "z_min": 0.0,
+   "parts": 32
+  },
+  "depot_bois": {
+   "triangles": 1348,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4206,
+     -0.3686,
+     0.0
+    ],
+    "max": [
+     0.4206,
+     0.3687,
+     0.2531
+    ]
+   },
+   "height": 0.2531,
+   "footprint_xy": [
+    0.841,
+    0.737
+   ],
+   "z_min": 0.0,
+   "parts": 29
+  },
+  "ratelier_outils": {
+   "triangles": 1132,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4208,
+     -0.1025,
+     0.0
+    ],
+    "max": [
+     0.421,
+     0.1023,
+     1.1
+    ]
+   },
+   "height": 1.1,
+   "footprint_xy": [
+    0.842,
+    0.205
+   ],
+   "z_min": 0.0,
+   "parts": 23
+  },
+  "enclume": {
+   "triangles": 776,
+   "bounds_blender_zup": {
+    "min": [
+     -0.4279,
+     -0.251,
+     0.0
+    ],
+    "max": [
+     0.4279,
+     0.251,
+     0.62
+    ]
+   },
+   "height": 0.62,
+   "footprint_xy": [
+    0.856,
+    0.502
+   ],
+   "z_min": 0.0,
+   "parts": 9
+  },
+  "rouage": {
+   "triangles": 1344,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3464,
+     -0.115,
+     0.0
+    ],
+    "max": [
+     0.3507,
+     0.115,
+     0.8221
+    ]
+   },
+   "height": 0.8221,
+   "footprint_xy": [
+    0.697,
+    0.23
+   ],
+   "z_min": 0.0,
+   "parts": 23
+  },
+  "engrenages_tas": {
+   "triangles": 1344,
+   "bounds_blender_zup": {
+    "min": [
+     -0.2939,
+     -0.2904,
+     0.0
+    ],
+    "max": [
+     0.2939,
+     0.2904,
+     0.165
+    ]
+   },
+   "height": 0.165,
+   "footprint_xy": [
+    0.588,
+    0.581
+   ],
+   "z_min": 0.0,
+   "parts": 62
+  },
+  "banniere_guilde": {
+   "triangles": 950,
+   "bounds_blender_zup": {
+    "min": [
+     -0.34,
+     -0.1561,
+     0.0
+    ],
+    "max": [
+     0.34,
+     0.1561,
+     1.9
+    ]
+   },
+   "height": 1.9,
+   "footprint_xy": [
+    0.68,
+    0.312
+   ],
+   "z_min": 0.0,
+   "parts": 9
+  },
+  "drapeau": {
+   "triangles": 522,
+   "bounds_blender_zup": {
+    "min": [
+     -0.355,
+     -0.081,
+     0.0
+    ],
+    "max": [
+     0.355,
+     0.081,
+     2.105
+    ]
+   },
+   "height": 2.105,
+   "footprint_xy": [
+    0.71,
+    0.162
+   ],
+   "z_min": 0.0,
+   "parts": 5
+  },
+  "cloche": {
+   "triangles": 1600,
+   "bounds_blender_zup": {
+    "min": [
+     -0.45,
+     -0.4511,
+     0.0
+    ],
+    "max": [
+     0.45,
+     0.4511,
+     1.67
+    ]
+   },
+   "height": 1.67,
+   "footprint_xy": [
+    0.9,
+    0.902
+   ],
+   "z_min": 0.0,
+   "parts": 24
+  },
+  "pilier_porte": {
+   "triangles": 1032,
+   "bounds_blender_zup": {
+    "min": [
+     -0.33,
+     -0.354,
+     0.0
+    ],
+    "max": [
+     0.33,
+     0.354,
+     1.495
+    ]
+   },
+   "height": 1.495,
+   "footprint_xy": [
+    0.66,
+    0.708
+   ],
+   "z_min": 0.0,
+   "parts": 17
+  }
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » en un atlas couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_kit/kit.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS",
+  "license": "original, produit pour GuildOps (même licence que le dépôt)"
+ },
+ "build_seconds": 68.9,
+ "review": {
+  "jeu": "review/KIT_Equipements_jeu.webp",
+  "face": "review/KIT_Equipements_face.webp"
+ }
+}

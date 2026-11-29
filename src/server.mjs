@@ -16,7 +16,7 @@ const assets = new Map([
   ['/', [new URL('index.html', root), 'text/html; charset=utf-8']],
   ['/app.js', [new URL('app.js', root), js]],
   ['/style.css', [new URL('style.css', root), 'text/css; charset=utf-8']],
-  ...['scene-model.js', 'village-map.js', 'renderer-2d.js', 'renderer-3d.js', 'mount.js'].map(f => ['/render/' + f, [new URL('render/' + f, root), js]]),
+  ...['scene-model.js', 'village-map.js', 'village-decor.js', 'renderer-2d.js', 'renderer-3d.js', 'mount.js'].map(f => ['/render/' + f, [new URL('render/' + f, root), js]]),
   // Habillage narratif statique (docs/17 du dépôt formateur) : données et interface en lecture seule.
   ...['heritage.js', 'lore-ui.js', 'encounters.js'].map(f => ['/lore/' + f, [new URL('lore/' + f, root), js]]),
   ...['three.module.js', 'three.core.js'].map(f => ['/vendor/three/' + f, [new URL(f, three), js]]),
@@ -27,7 +27,9 @@ const assets = new Map([
   ...['CH_Adventurer.glb', 'PR_Crate.glb', 'PR_MayorHat.glb', 'PR_Bridge.glb', 'CH_GerardDev.glb', 'CH_JeanMichelSRE.glb', 'CH_MerlindaQA.glb',
     'CH_PrudenceProductOwner.glb', 'CH_AliceUX.glb', 'CH_ArchibaldPlatform.glb',
     'CH_BorborygmeRelease.glb', 'CH_HermineSecOps.glb', 'CH_GastonFinOps.glb',
-    'CH_LeonDataOps.glb', 'CH_ZelieCloudOps.glb', 'CH_ClovisScrum.glb']
+    'CH_LeonDataOps.glb', 'CH_ZelieCloudOps.glb', 'CH_ClovisScrum.glb',
+    // Décor DA V2 (kit d'environnement, docs/environnement-da-v2.md) : familles et bâtiments.
+    'KIT_Contenants.glb', 'KIT_Mobilier.glb', 'KIT_Arbres.glb', 'KIT_Nature.glb', 'KIT_Equipements.glb', 'BLD_Village.glb', 'KIT_Sol.glb']
     .map(f => ['/models/' + f, [new URL('models/' + f, root), 'model/gltf-binary']]),
   // Portraits du registre et des rencontres, rendus depuis les figurines (DA V2) : images locales.
   ...['gerard-dev', 'jean-michel-sre', 'merlinda-qa', 'prudence-productowner', 'alice-ux', 'archibald-platform',

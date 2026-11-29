@@ -1,0 +1,122 @@
+{
+ "asset_name": "KIT_Exemple",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 213492,
+  "sha256": "ab250b3103ca1238d217f7b789b08c3614e2dae77e84602880aca182917a2ad7",
+  "nodes": [
+   "caisse",
+   "tonneau",
+   "rocher"
+  ],
+  "meshes": 3,
+  "materials": 1,
+  "textures": 1,
+  "triangles_total": 3500,
+  "texture": {
+   "name": "T_KIT_Exemple_BaseColor",
+   "role": "baseColor (sRGB), atlas de la famille",
+   "px": [
+    512,
+    512
+   ],
+   "embedded_format": "JPEG",
+   "png_source_bytes": 349955
+  },
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "origin": "au sol (z = 0), centre de l'empreinte de chaque objet",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z",
+   "node_transform": "identité"
+  }
+ },
+ "items": {
+  "caisse": {
+   "triangles": 1940,
+   "bounds_blender_zup": {
+    "min": [
+     -0.337,
+     -0.337,
+     0.0
+    ],
+    "max": [
+     0.337,
+     0.337,
+     0.55
+    ]
+   },
+   "height": 0.55,
+   "footprint_xy": [
+    0.674,
+    0.674
+   ],
+   "z_min": 0.0,
+   "parts": 31
+  },
+  "tonneau": {
+   "triangles": 1156,
+   "bounds_blender_zup": {
+    "min": [
+     -0.2834,
+     -0.2834,
+     0.0
+    ],
+    "max": [
+     0.2834,
+     0.2834,
+     0.62
+    ]
+   },
+   "height": 0.62,
+   "footprint_xy": [
+    0.567,
+    0.567
+   ],
+   "z_min": 0.0,
+   "parts": 7
+  },
+  "rocher": {
+   "triangles": 404,
+   "bounds_blender_zup": {
+    "min": [
+     -0.2868,
+     -0.2341,
+     0.0
+    ],
+    "max": [
+     0.3867,
+     0.2708,
+     0.3324
+    ]
+   },
+   "height": 0.3324,
+   "footprint_xy": [
+    0.673,
+    0.505
+   ],
+   "z_min": 0.0,
+   "parts": 3
+  }
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » en un atlas couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_kit/kit.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS",
+  "license": "original, produit pour GuildOps (même licence que le dépôt)"
+ },
+ "build_seconds": 31.4,
+ "review": {
+  "jeu": "review/KIT_Exemple_jeu.webp",
+  "face": "review/KIT_Exemple_face.webp"
+ }
+}

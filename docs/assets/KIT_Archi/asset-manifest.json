@@ -1,0 +1,444 @@
+{
+ "asset_name": "KIT_Archi",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 944144,
+  "sha256": "c856235c8a27afe4fd20b574775f06646c201670c0598d204059d6b62df5419b",
+  "nodes": [
+   "demo_mur_pierre",
+   "demo_colombage_croix",
+   "demo_colombage_diagonale",
+   "demo_pignon",
+   "demo_porte_planches",
+   "demo_porte_arc",
+   "demo_fenetre_volets",
+   "demo_fenetre_losanges",
+   "demo_toit_tuile",
+   "demo_toit_ardoise",
+   "demo_toit_chaume",
+   "demo_cheminee",
+   "demo_enseigne_roue",
+   "demo_auvent_toile",
+   "demo_auvent_bardeaux",
+   "demo_marches",
+   "demo_facade"
+  ],
+  "meshes": 17,
+  "materials": 1,
+  "textures": 1,
+  "triangles_total": 11058,
+  "texture": {
+   "name": "T_KIT_Archi_BaseColor",
+   "role": "baseColor (sRGB), atlas de la famille",
+   "px": [
+    1024,
+    1024
+   ],
+   "embedded_format": "JPEG",
+   "png_source_bytes": 1158853
+  },
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "origin": "au sol (z = 0), centre de l'empreinte de chaque objet",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z",
+   "node_transform": "identité"
+  }
+ },
+ "items": {
+  "demo_mur_pierre": {
+   "triangles": 628,
+   "bounds_blender_zup": {
+    "min": [
+     -1.0031,
+     -0.1438,
+     0.0
+    ],
+    "max": [
+     1.0049,
+     0.1139,
+     1.405
+    ]
+   },
+   "height": 1.405,
+   "footprint_xy": [
+    2.008,
+    0.258
+   ],
+   "z_min": 0.0,
+   "parts": 15
+  },
+  "demo_colombage_croix": {
+   "triangles": 290,
+   "bounds_blender_zup": {
+    "min": [
+     -1.0033,
+     -0.1164,
+     0.0
+    ],
+    "max": [
+     1.0042,
+     0.08,
+     1.4028
+    ]
+   },
+   "height": 1.4028,
+   "footprint_xy": [
+    2.008,
+    0.196
+   ],
+   "z_min": 0.0,
+   "parts": 14
+  },
+  "demo_colombage_diagonale": {
+   "triangles": 248,
+   "bounds_blender_zup": {
+    "min": [
+     -0.8026,
+     -0.1163,
+     0.0
+    ],
+    "max": [
+     0.8041,
+     0.08,
+     1.2037
+    ]
+   },
+   "height": 1.2037,
+   "footprint_xy": [
+    1.607,
+    0.196
+   ],
+   "z_min": 0.0,
+   "parts": 11
+  },
+  "demo_pignon": {
+   "triangles": 232,
+   "bounds_blender_zup": {
+    "min": [
+     -1.0,
+     -0.1191,
+     0.0
+    ],
+    "max": [
+     1.0,
+     0.08,
+     0.9096
+    ]
+   },
+   "height": 0.9096,
+   "footprint_xy": [
+    2.0,
+    0.199
+   ],
+   "z_min": 0.0,
+   "parts": 6
+  },
+  "demo_porte_planches": {
+   "triangles": 584,
+   "bounds_blender_zup": {
+    "min": [
+     -0.39,
+     -0.078,
+     0.0
+    ],
+    "max": [
+     0.39,
+     0.0015,
+     1.2
+    ]
+   },
+   "height": 1.2,
+   "footprint_xy": [
+    0.78,
+    0.08
+   ],
+   "z_min": 0.0,
+   "parts": 16
+  },
+  "demo_porte_arc": {
+   "triangles": 656,
+   "bounds_blender_zup": {
+    "min": [
+     -0.41,
+     -0.08,
+     0.0
+    ],
+    "max": [
+     0.41,
+     0.0013,
+     1.22
+    ]
+   },
+   "height": 1.22,
+   "footprint_xy": [
+    0.82,
+    0.081
+   ],
+   "z_min": 0.0,
+   "parts": 22
+  },
+  "demo_fenetre_volets": {
+   "triangles": 484,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3403,
+     -0.1993,
+     0.0
+    ],
+    "max": [
+     0.3403,
+     0.0,
+     0.63
+    ]
+   },
+   "height": 0.63,
+   "footprint_xy": [
+    0.681,
+    0.199
+   ],
+   "z_min": 0.0,
+   "parts": 17
+  },
+  "demo_fenetre_losanges": {
+   "triangles": 324,
+   "bounds_blender_zup": {
+    "min": [
+     -0.29,
+     -0.08,
+     0.0
+    ],
+    "max": [
+     0.29,
+     0.0,
+     0.63
+    ]
+   },
+   "height": 0.63,
+   "footprint_xy": [
+    0.58,
+    0.08
+   ],
+   "z_min": 0.0,
+   "parts": 17
+  },
+  "demo_toit_tuile": {
+   "triangles": 1272,
+   "bounds_blender_zup": {
+    "min": [
+     -1.16,
+     -0.98,
+     0.0
+    ],
+    "max": [
+     1.16,
+     0.98,
+     0.952
+    ]
+   },
+   "height": 0.952,
+   "footprint_xy": [
+    2.32,
+    1.96
+   ],
+   "z_min": 0.0,
+   "parts": 27
+  },
+  "demo_toit_ardoise": {
+   "triangles": 1016,
+   "bounds_blender_zup": {
+    "min": [
+     -0.96,
+     -0.8883,
+     0.0
+    ],
+    "max": [
+     0.96,
+     0.8883,
+     0.8412
+    ]
+   },
+   "height": 0.8412,
+   "footprint_xy": [
+    1.92,
+    1.777
+   ],
+   "z_min": 0.0,
+   "parts": 25
+  },
+  "demo_toit_chaume": {
+   "triangles": 856,
+   "bounds_blender_zup": {
+    "min": [
+     -0.96,
+     -0.8521,
+     0.0
+    ],
+    "max": [
+     0.96,
+     0.8521,
+     0.8931
+    ]
+   },
+   "height": 0.8931,
+   "footprint_xy": [
+    1.92,
+    1.704
+   ],
+   "z_min": 0.0,
+   "parts": 21
+  },
+  "demo_cheminee": {
+   "triangles": 292,
+   "bounds_blender_zup": {
+    "min": [
+     -0.23,
+     -0.23,
+     0.0
+    ],
+    "max": [
+     0.23,
+     0.23,
+     0.905
+    ]
+   },
+   "height": 0.905,
+   "footprint_xy": [
+    0.46,
+    0.46
+   ],
+   "z_min": 0.0,
+   "parts": 16
+  },
+  "demo_enseigne_roue": {
+   "triangles": 444,
+   "bounds_blender_zup": {
+    "min": [
+     -0.45,
+     -0.35,
+     0.0
+    ],
+    "max": [
+     0.45,
+     0.2,
+     2.0
+    ]
+   },
+   "height": 2.0,
+   "footprint_xy": [
+    0.9,
+    0.55
+   ],
+   "z_min": 0.0,
+   "parts": 17
+  },
+  "demo_auvent_toile": {
+   "triangles": 204,
+   "bounds_blender_zup": {
+    "min": [
+     -0.8,
+     -0.4985,
+     0.0
+    ],
+    "max": [
+     0.8,
+     0.2,
+     0.6
+    ]
+   },
+   "height": 0.6,
+   "footprint_xy": [
+    1.6,
+    0.699
+   ],
+   "z_min": 0.0,
+   "parts": 4
+  },
+  "demo_auvent_bardeaux": {
+   "triangles": 452,
+   "bounds_blender_zup": {
+    "min": [
+     -0.6,
+     -0.4999,
+     0.0
+    ],
+    "max": [
+     0.6,
+     0.2,
+     0.6156
+    ]
+   },
+   "height": 0.6156,
+   "footprint_xy": [
+    1.2,
+    0.7
+   ],
+   "z_min": 0.0,
+   "parts": 11
+  },
+  "demo_marches": {
+   "triangles": 176,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3957,
+     -0.3218,
+     0.0
+    ],
+    "max": [
+     0.3959,
+     0.0021,
+     0.1826
+    ]
+   },
+   "height": 0.1826,
+   "footprint_xy": [
+    0.792,
+    0.324
+   ],
+   "z_min": 0.0,
+   "parts": 4
+  },
+  "demo_facade": {
+   "triangles": 2900,
+   "bounds_blender_zup": {
+    "min": [
+     -1.5023,
+     -0.6519,
+     0.0
+    ],
+    "max": [
+     1.5031,
+     0.1337,
+     2.003
+    ]
+   },
+   "height": 2.003,
+   "footprint_xy": [
+    3.005,
+    0.786
+   ],
+   "z_min": 0.0,
+   "parts": 90
+  }
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » en un atlas couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_kit/kit.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS",
+  "license": "original, produit pour GuildOps (même licence que le dépôt)"
+ },
+ "build_seconds": 26.2,
+ "review": {
+  "jeu": "review/KIT_Archi_jeu.webp",
+  "face": "review/KIT_Archi_face.webp"
+ }
+}

@@ -1,0 +1,375 @@
+{
+ "asset_name": "KIT_Nature",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 611056,
+  "sha256": "ecc00fce1c9d76897c07598b094efb2bbab450ef4cde7f4a4d23f403a988a107",
+  "nodes": [
+   "buisson_rond",
+   "buisson_fleuri",
+   "rocher_gros",
+   "rocher_moyen",
+   "rochers_petits",
+   "touffe_herbe",
+   "touffe_herbe_haute",
+   "fougere",
+   "fleurs_rouges",
+   "fleurs_jaunes",
+   "fleurs_bleues",
+   "champignons",
+   "roseaux",
+   "nenuphars"
+  ],
+  "meshes": 14,
+  "materials": 1,
+  "textures": 1,
+  "triangles_total": 5359,
+  "texture": {
+   "name": "T_KIT_Nature_BaseColor",
+   "role": "baseColor (sRGB), atlas de la famille",
+   "px": [
+    1024,
+    1024
+   ],
+   "embedded_format": "JPEG",
+   "png_source_bytes": 1081560
+  },
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "origin": "au sol (z = 0), centre de l'empreinte de chaque objet",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z",
+   "node_transform": "identité"
+  }
+ },
+ "items": {
+  "buisson_rond": {
+   "triangles": 576,
+   "bounds_blender_zup": {
+    "min": [
+     -0.2747,
+     -0.2431,
+     0.0147
+    ],
+    "max": [
+     0.2854,
+     0.2598,
+     0.4115
+    ]
+   },
+   "height": 0.3968,
+   "footprint_xy": [
+    0.56,
+    0.503
+   ],
+   "z_min": 0.0147,
+   "parts": 4
+  },
+  "buisson_fleuri": {
+   "triangles": 1032,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3521,
+     -0.1816,
+     0.0068
+    ],
+    "max": [
+     0.3593,
+     0.1869,
+     0.3822
+    ]
+   },
+   "height": 0.3754,
+   "footprint_xy": [
+    0.711,
+    0.369
+   ],
+   "z_min": 0.0068,
+   "parts": 23
+  },
+  "rocher_gros": {
+   "triangles": 180,
+   "bounds_blender_zup": {
+    "min": [
+     -0.3582,
+     -0.2879,
+     0.0
+    ],
+    "max": [
+     0.3295,
+     0.2558,
+     0.439
+    ]
+   },
+   "height": 0.439,
+   "footprint_xy": [
+    0.688,
+    0.544
+   ],
+   "z_min": 0.0,
+   "parts": 3
+  },
+  "rocher_moyen": {
+   "triangles": 132,
+   "bounds_blender_zup": {
+    "min": [
+     -0.1542,
+     -0.151,
+     0.0
+    ],
+    "max": [
+     0.2078,
+     0.1647,
+     0.1953
+    ]
+   },
+   "height": 0.1953,
+   "footprint_xy": [
+    0.362,
+    0.316
+   ],
+   "z_min": 0.0,
+   "parts": 2
+  },
+  "rochers_petits": {
+   "triangles": 256,
+   "bounds_blender_zup": {
+    "min": [
+     -0.2055,
+     -0.153,
+     0.0
+    ],
+    "max": [
+     0.1536,
+     0.1478,
+     0.0776
+    ]
+   },
+   "height": 0.0776,
+   "footprint_xy": [
+    0.359,
+    0.301
+   ],
+   "z_min": 0.0,
+   "parts": 4
+  },
+  "touffe_herbe": {
+   "triangles": 280,
+   "bounds_blender_zup": {
+    "min": [
+     -0.0826,
+     -0.1034,
+     0.0
+    ],
+    "max": [
+     0.0979,
+     0.0609,
+     0.1777
+    ]
+   },
+   "height": 0.1777,
+   "footprint_xy": [
+    0.18,
+    0.164
+   ],
+   "z_min": 0.0,
+   "parts": 14
+  },
+  "touffe_herbe_haute": {
+   "triangles": 340,
+   "bounds_blender_zup": {
+    "min": [
+     -0.1459,
+     -0.1075,
+     0.0
+    ],
+    "max": [
+     0.1229,
+     0.0995,
+     0.264
+    ]
+   },
+   "height": 0.264,
+   "footprint_xy": [
+    0.269,
+    0.207
+   ],
+   "z_min": 0.0,
+   "parts": 17
+  },
+  "fougere": {
+   "triangles": 378,
+   "bounds_blender_zup": {
+    "min": [
+     -0.1868,
+     -0.1917,
+     0.0
+    ],
+    "max": [
+     0.1914,
+     0.1901,
+     0.2161
+    ]
+   },
+   "height": 0.2161,
+   "footprint_xy": [
+    0.378,
+    0.382
+   ],
+   "z_min": 0.0,
+   "parts": 7
+  },
+  "fleurs_rouges": {
+   "triangles": 495,
+   "bounds_blender_zup": {
+    "min": [
+     -0.1089,
+     -0.1161,
+     0.0
+    ],
+    "max": [
+     0.0748,
+     0.0999,
+     0.1329
+    ]
+   },
+   "height": 0.1329,
+   "footprint_xy": [
+    0.184,
+    0.216
+   ],
+   "z_min": 0.0,
+   "parts": 35
+  },
+  "fleurs_jaunes": {
+   "triangles": 495,
+   "bounds_blender_zup": {
+    "min": [
+     -0.1089,
+     -0.1161,
+     0.0
+    ],
+    "max": [
+     0.0748,
+     0.0999,
+     0.1329
+    ]
+   },
+   "height": 0.1329,
+   "footprint_xy": [
+    0.184,
+    0.216
+   ],
+   "z_min": 0.0,
+   "parts": 35
+  },
+  "fleurs_bleues": {
+   "triangles": 483,
+   "bounds_blender_zup": {
+    "min": [
+     -0.1205,
+     -0.0814,
+     0.0
+    ],
+    "max": [
+     0.0972,
+     0.1116,
+     0.1278
+    ]
+   },
+   "height": 0.1278,
+   "footprint_xy": [
+    0.218,
+    0.193
+   ],
+   "z_min": 0.0,
+   "parts": 29
+  },
+  "champignons": {
+   "triangles": 246,
+   "bounds_blender_zup": {
+    "min": [
+     -0.184,
+     -0.1127,
+     0.0
+    ],
+    "max": [
+     0.1555,
+     0.1451,
+     0.11
+    ]
+   },
+   "height": 0.11,
+   "footprint_xy": [
+    0.34,
+    0.258
+   ],
+   "z_min": 0.0,
+   "parts": 12
+  },
+  "roseaux": {
+   "triangles": 344,
+   "bounds_blender_zup": {
+    "min": [
+     -0.081,
+     -0.1045,
+     0.0
+    ],
+    "max": [
+     0.0842,
+     0.07,
+     0.544
+    ]
+   },
+   "height": 0.544,
+   "footprint_xy": [
+    0.165,
+    0.174
+   ],
+   "z_min": 0.0,
+   "parts": 13
+  },
+  "nenuphars": {
+   "triangles": 122,
+   "bounds_blender_zup": {
+    "min": [
+     -0.2703,
+     -0.2338,
+     0.0
+    ],
+    "max": [
+     0.2306,
+     0.2642,
+     0.0608
+    ]
+   },
+   "height": 0.0608,
+   "footprint_xy": [
+    0.501,
+    0.498
+   ],
+   "z_min": 0.0,
+   "parts": 5
+  }
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » en un atlas couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_kit/kit.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS",
+  "license": "original, produit pour GuildOps (même licence que le dépôt)"
+ },
+ "build_seconds": 81.2,
+ "review": {
+  "jeu": "review/KIT_Nature_jeu.webp",
+  "face": "review/KIT_Nature_face.webp"
+ }
+}
