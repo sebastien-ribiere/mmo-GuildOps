@@ -1,0 +1,5603 @@
+{
+ "passes": {
+  "figurines-lot3": {
+   "base": "http://127.0.0.1:8097",
+   "date": "2026-11-29T05:50:27.946Z",
+   "results": [
+    {
+     "mode": "avant",
+     "viewport": "1366x768",
+     "settledMs": 691,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 96
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 94
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 3
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed",
+      "prudence-productowner": "failed",
+      "alice-ux": "failed",
+      "archibald-platform": "failed",
+      "borborygme-release": "failed",
+      "hermine-secops": "failed",
+      "gaston-finops": "failed",
+      "leon-dataops": "failed",
+      "zelie-cloudops": "failed",
+      "clovis-scrum": "failed"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": false
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": false
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": false
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": false
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": false
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": false
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": false
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": false
+      },
+      {
+       "id": "alice-ux",
+       "portrait": false
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": false
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": false
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": false
+      }
+     ],
+     "registryFile": "1366x768-avant-registre.png",
+     "drawCalls": 367,
+     "triangles": 96533,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 2.6,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1366x768-avant-prudence.png",
+       "crest": {
+        "portrait": null,
+        "text": "PP"
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1366x768-avant-alice.png",
+       "crest": {
+        "portrait": null,
+        "text": "AU"
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1366x768-avant-archibald.png",
+       "crest": {
+        "portrait": null,
+        "text": "AP"
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1366x768-avant-borborygme.png",
+       "crest": {
+        "portrait": null,
+        "text": "BR"
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1366x768-avant-hermine.png",
+       "crest": {
+        "portrait": null,
+        "text": "HS"
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1366x768-avant-gaston.png",
+       "crest": {
+        "portrait": null,
+        "text": "GF"
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1366x768-avant-leon.png",
+       "crest": {
+        "portrait": null,
+        "text": "LD"
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1366x768-avant-zelie.png",
+       "crest": {
+        "portrait": null,
+        "text": "ZC"
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1366x768-avant-clovis.png",
+       "crest": {
+        "portrait": null,
+        "text": "CS"
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1366x768-avant-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1366x768-avant-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1366x768",
+     "settledMs": 1083,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 8
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 11
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 598984,
+       "ms": 11
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 599168,
+       "ms": 11
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 554840,
+       "ms": 10
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 540576,
+       "ms": 13
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 661528,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 512656,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 542244,
+       "ms": 16
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 612932,
+       "ms": 17
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 589772,
+       "ms": 17
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 17
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 17
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 2
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded",
+      "prudence-productowner": "loaded",
+      "alice-ux": "loaded",
+      "archibald-platform": "loaded",
+      "borborygme-release": "loaded",
+      "hermine-secops": "loaded",
+      "gaston-finops": "loaded",
+      "leon-dataops": "loaded",
+      "zelie-cloudops": "loaded",
+      "clovis-scrum": "loaded"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": true
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": true
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": true
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": true
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": true
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": true
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": true
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": true
+      },
+      {
+       "id": "alice-ux",
+       "portrait": true
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": true
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": true
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": true
+      }
+     ],
+     "registryFile": "1366x768-apres-registre.png",
+     "drawCalls": 367,
+     "triangles": 283357,
+     "textures": 48,
+     "geometries": 242,
+     "renderMs": {
+      "median": 1,
+      "max": 2.1,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1366x768-apres-prudence.png",
+       "crest": {
+        "portrait": "prudence-productowner",
+        "text": ""
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1366x768-apres-alice.png",
+       "crest": {
+        "portrait": "alice-ux",
+        "text": ""
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1366x768-apres-archibald.png",
+       "crest": {
+        "portrait": "archibald-platform",
+        "text": ""
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1366x768-apres-borborygme.png",
+       "crest": {
+        "portrait": "borborygme-release",
+        "text": ""
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1366x768-apres-hermine.png",
+       "crest": {
+        "portrait": "hermine-secops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1366x768-apres-gaston.png",
+       "crest": {
+        "portrait": "gaston-finops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1366x768-apres-leon.png",
+       "crest": {
+        "portrait": "leon-dataops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1366x768-apres-zelie.png",
+       "crest": {
+        "portrait": "zelie-cloudops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1366x768-apres-clovis.png",
+       "crest": {
+        "portrait": "clovis-scrum",
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1366x768-apres-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1366x768-apres-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "avant",
+     "viewport": "1920x1080",
+     "settledMs": 713,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 0,
+       "ms": 100
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 0,
+       "ms": 100
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 0,
+       "ms": 100
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 0,
+       "ms": 100
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 0,
+       "ms": 100
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 0,
+       "ms": 100
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 0,
+       "ms": 100
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 0,
+       "ms": 100
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 102
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 103
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 3
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed",
+      "prudence-productowner": "failed",
+      "alice-ux": "failed",
+      "archibald-platform": "failed",
+      "borborygme-release": "failed",
+      "hermine-secops": "failed",
+      "gaston-finops": "failed",
+      "leon-dataops": "failed",
+      "zelie-cloudops": "failed",
+      "clovis-scrum": "failed"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": false
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": false
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": false
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": false
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": false
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": false
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": false
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": false
+      },
+      {
+       "id": "alice-ux",
+       "portrait": false
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": false
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": false
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": false
+      }
+     ],
+     "registryFile": "1920x1080-avant-registre.png",
+     "drawCalls": 367,
+     "triangles": 96533,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 2.9,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1920x1080-avant-prudence.png",
+       "crest": {
+        "portrait": null,
+        "text": "PP"
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1920x1080-avant-alice.png",
+       "crest": {
+        "portrait": null,
+        "text": "AU"
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1920x1080-avant-archibald.png",
+       "crest": {
+        "portrait": null,
+        "text": "AP"
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1920x1080-avant-borborygme.png",
+       "crest": {
+        "portrait": null,
+        "text": "BR"
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1920x1080-avant-hermine.png",
+       "crest": {
+        "portrait": null,
+        "text": "HS"
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1920x1080-avant-gaston.png",
+       "crest": {
+        "portrait": null,
+        "text": "GF"
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1920x1080-avant-leon.png",
+       "crest": {
+        "portrait": null,
+        "text": "LD"
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1920x1080-avant-zelie.png",
+       "crest": {
+        "portrait": null,
+        "text": "ZC"
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1920x1080-avant-clovis.png",
+       "crest": {
+        "portrait": null,
+        "text": "CS"
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1920x1080-avant-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1920x1080-avant-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1920x1080",
+     "settledMs": 1150,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 4
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 6
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 598984,
+       "ms": 10
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 599168,
+       "ms": 10
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 554840,
+       "ms": 11
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 540576,
+       "ms": 14
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 661528,
+       "ms": 18
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 512656,
+       "ms": 19
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 542244,
+       "ms": 20
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 612932,
+       "ms": 21
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 589772,
+       "ms": 21
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 20
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 20
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 2
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded",
+      "prudence-productowner": "loaded",
+      "alice-ux": "loaded",
+      "archibald-platform": "loaded",
+      "borborygme-release": "loaded",
+      "hermine-secops": "loaded",
+      "gaston-finops": "loaded",
+      "leon-dataops": "loaded",
+      "zelie-cloudops": "loaded",
+      "clovis-scrum": "loaded"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": true
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": true
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": true
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": true
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": true
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": true
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": true
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": true
+      },
+      {
+       "id": "alice-ux",
+       "portrait": true
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": true
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": true
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": true
+      }
+     ],
+     "registryFile": "1920x1080-apres-registre.png",
+     "drawCalls": 367,
+     "triangles": 283357,
+     "textures": 48,
+     "geometries": 242,
+     "renderMs": {
+      "median": 1.1,
+      "max": 2.4,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1920x1080-apres-prudence.png",
+       "crest": {
+        "portrait": "prudence-productowner",
+        "text": ""
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1920x1080-apres-alice.png",
+       "crest": {
+        "portrait": "alice-ux",
+        "text": ""
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1920x1080-apres-archibald.png",
+       "crest": {
+        "portrait": "archibald-platform",
+        "text": ""
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1920x1080-apres-borborygme.png",
+       "crest": {
+        "portrait": "borborygme-release",
+        "text": ""
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1920x1080-apres-hermine.png",
+       "crest": {
+        "portrait": "hermine-secops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1920x1080-apres-gaston.png",
+       "crest": {
+        "portrait": "gaston-finops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1920x1080-apres-leon.png",
+       "crest": {
+        "portrait": "leon-dataops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1920x1080-apres-zelie.png",
+       "crest": {
+        "portrait": "zelie-cloudops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1920x1080-apres-clovis.png",
+       "crest": {
+        "portrait": "clovis-scrum",
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1920x1080-apres-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1920x1080-apres-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "figurines-p2": {
+   "base": "http://127.0.0.1:8097",
+   "date": "2026-11-29T05:57:22.741Z",
+   "results": [
+    {
+     "mode": "avant",
+     "viewport": "1366x768",
+     "settledMs": 708,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 114
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 117
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 117
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 0,
+       "ms": 117
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 0,
+       "ms": 117
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 0,
+       "ms": 117
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 0,
+       "ms": 117
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 0,
+       "ms": 117
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 0,
+       "ms": 117
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 0,
+       "ms": 116
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 0,
+       "ms": 116
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 0,
+       "ms": 117
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 119
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 120
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 3
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 3
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed",
+      "prudence-productowner": "failed",
+      "alice-ux": "failed",
+      "archibald-platform": "failed",
+      "borborygme-release": "failed",
+      "hermine-secops": "failed",
+      "gaston-finops": "failed",
+      "leon-dataops": "failed",
+      "zelie-cloudops": "failed",
+      "clovis-scrum": "failed"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": false
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": false
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": false
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": false
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": false
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": false
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": false
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": false
+      },
+      {
+       "id": "alice-ux",
+       "portrait": false
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": false
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": false
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": false
+      }
+     ],
+     "registryFile": "1366x768-avant-registre.png",
+     "drawCalls": 367,
+     "triangles": 96533,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 4.4,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1366x768-avant-prudence.png",
+       "crest": {
+        "portrait": null,
+        "text": "PP"
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1366x768-avant-alice.png",
+       "crest": {
+        "portrait": null,
+        "text": "AU"
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1366x768-avant-archibald.png",
+       "crest": {
+        "portrait": null,
+        "text": "AP"
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1366x768-avant-borborygme.png",
+       "crest": {
+        "portrait": null,
+        "text": "BR"
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1366x768-avant-hermine.png",
+       "crest": {
+        "portrait": null,
+        "text": "HS"
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1366x768-avant-gaston.png",
+       "crest": {
+        "portrait": null,
+        "text": "GF"
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1366x768-avant-leon.png",
+       "crest": {
+        "portrait": null,
+        "text": "LD"
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1366x768-avant-zelie.png",
+       "crest": {
+        "portrait": null,
+        "text": "ZC"
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1366x768-avant-clovis.png",
+       "crest": {
+        "portrait": null,
+        "text": "CS"
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1366x768-avant-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1366x768-avant-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1366x768",
+     "settledMs": 1093,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 16
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 16
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 598984,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 599168,
+       "ms": 16
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 554840,
+       "ms": 17
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 540576,
+       "ms": 18
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 661528,
+       "ms": 22
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 512656,
+       "ms": 19
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 542244,
+       "ms": 23
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 612932,
+       "ms": 24
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 589772,
+       "ms": 24
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 22
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 21
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 1
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 2
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded",
+      "prudence-productowner": "loaded",
+      "alice-ux": "loaded",
+      "archibald-platform": "loaded",
+      "borborygme-release": "loaded",
+      "hermine-secops": "loaded",
+      "gaston-finops": "loaded",
+      "leon-dataops": "loaded",
+      "zelie-cloudops": "loaded",
+      "clovis-scrum": "loaded"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": true
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": true
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": true
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": true
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": true
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": true
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": true
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": true
+      },
+      {
+       "id": "alice-ux",
+       "portrait": true
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": true
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": true
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": true
+      }
+     ],
+     "registryFile": "1366x768-apres-registre.png",
+     "drawCalls": 367,
+     "triangles": 283357,
+     "textures": 48,
+     "geometries": 242,
+     "renderMs": {
+      "median": 1.1,
+      "max": 2.5,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1366x768-apres-prudence.png",
+       "crest": {
+        "portrait": "prudence-productowner",
+        "text": ""
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1366x768-apres-alice.png",
+       "crest": {
+        "portrait": "alice-ux",
+        "text": ""
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1366x768-apres-archibald.png",
+       "crest": {
+        "portrait": "archibald-platform",
+        "text": ""
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1366x768-apres-borborygme.png",
+       "crest": {
+        "portrait": "borborygme-release",
+        "text": ""
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1366x768-apres-hermine.png",
+       "crest": {
+        "portrait": "hermine-secops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1366x768-apres-gaston.png",
+       "crest": {
+        "portrait": "gaston-finops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1366x768-apres-leon.png",
+       "crest": {
+        "portrait": "leon-dataops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1366x768-apres-zelie.png",
+       "crest": {
+        "portrait": "zelie-cloudops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1366x768-apres-clovis.png",
+       "crest": {
+        "portrait": "clovis-scrum",
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1366x768-apres-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1366x768-apres-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "avant",
+     "viewport": "1920x1080",
+     "settledMs": 779,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 105
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 108
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 109
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 0,
+       "ms": 108
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 0,
+       "ms": 108
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 0,
+       "ms": 109
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 0,
+       "ms": 108
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 0,
+       "ms": 109
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 0,
+       "ms": 108
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 0,
+       "ms": 109
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 0,
+       "ms": 113
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 0,
+       "ms": 113
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 115
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 116
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 3
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 4
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed",
+      "prudence-productowner": "failed",
+      "alice-ux": "failed",
+      "archibald-platform": "failed",
+      "borborygme-release": "failed",
+      "hermine-secops": "failed",
+      "gaston-finops": "failed",
+      "leon-dataops": "failed",
+      "zelie-cloudops": "failed",
+      "clovis-scrum": "failed"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": false
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": false
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": false
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": false
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": false
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": false
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": false
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": false
+      },
+      {
+       "id": "alice-ux",
+       "portrait": false
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": false
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": false
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": false
+      }
+     ],
+     "registryFile": "1920x1080-avant-registre.png",
+     "drawCalls": 367,
+     "triangles": 96533,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 2.4,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1920x1080-avant-prudence.png",
+       "crest": {
+        "portrait": null,
+        "text": "PP"
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1920x1080-avant-alice.png",
+       "crest": {
+        "portrait": null,
+        "text": "AU"
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1920x1080-avant-archibald.png",
+       "crest": {
+        "portrait": null,
+        "text": "AP"
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1920x1080-avant-borborygme.png",
+       "crest": {
+        "portrait": null,
+        "text": "BR"
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1920x1080-avant-hermine.png",
+       "crest": {
+        "portrait": null,
+        "text": "HS"
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1920x1080-avant-gaston.png",
+       "crest": {
+        "portrait": null,
+        "text": "GF"
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1920x1080-avant-leon.png",
+       "crest": {
+        "portrait": null,
+        "text": "LD"
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1920x1080-avant-zelie.png",
+       "crest": {
+        "portrait": null,
+        "text": "ZC"
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1920x1080-avant-clovis.png",
+       "crest": {
+        "portrait": null,
+        "text": "CS"
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1920x1080-avant-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1920x1080-avant-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1920x1080",
+     "settledMs": 1198,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 12
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 16
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 598984,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 599168,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 554840,
+       "ms": 14
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 540576,
+       "ms": 21
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 661528,
+       "ms": 23
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 512656,
+       "ms": 22
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 542244,
+       "ms": 24
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 612932,
+       "ms": 25
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 589772,
+       "ms": 24
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 24
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 24
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 2
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded",
+      "prudence-productowner": "loaded",
+      "alice-ux": "loaded",
+      "archibald-platform": "loaded",
+      "borborygme-release": "loaded",
+      "hermine-secops": "loaded",
+      "gaston-finops": "loaded",
+      "leon-dataops": "loaded",
+      "zelie-cloudops": "loaded",
+      "clovis-scrum": "loaded"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": true
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": true
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": true
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": true
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": true
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": true
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": true
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": true
+      },
+      {
+       "id": "alice-ux",
+       "portrait": true
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": true
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": true
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": true
+      }
+     ],
+     "registryFile": "1920x1080-apres-registre.png",
+     "drawCalls": 367,
+     "triangles": 283357,
+     "textures": 48,
+     "geometries": 242,
+     "renderMs": {
+      "median": 1,
+      "max": 4.5,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1920x1080-apres-prudence.png",
+       "crest": {
+        "portrait": "prudence-productowner",
+        "text": ""
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1920x1080-apres-alice.png",
+       "crest": {
+        "portrait": "alice-ux",
+        "text": ""
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1920x1080-apres-archibald.png",
+       "crest": {
+        "portrait": "archibald-platform",
+        "text": ""
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1920x1080-apres-borborygme.png",
+       "crest": {
+        "portrait": "borborygme-release",
+        "text": ""
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1920x1080-apres-hermine.png",
+       "crest": {
+        "portrait": "hermine-secops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1920x1080-apres-gaston.png",
+       "crest": {
+        "portrait": "gaston-finops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1920x1080-apres-leon.png",
+       "crest": {
+        "portrait": "leon-dataops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1920x1080-apres-zelie.png",
+       "crest": {
+        "portrait": "zelie-cloudops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1920x1080-apres-clovis.png",
+       "crest": {
+        "portrait": "clovis-scrum",
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1920x1080-apres-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1920x1080-apres-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "figurines-p3": {
+   "base": "http://127.0.0.1:8097",
+   "date": "2026-11-29T05:59:30.758Z",
+   "results": [
+    {
+     "mode": "avant",
+     "viewport": "1366x768",
+     "settledMs": 708,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 95
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 94
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 3
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 4
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed",
+      "prudence-productowner": "failed",
+      "alice-ux": "failed",
+      "archibald-platform": "failed",
+      "borborygme-release": "failed",
+      "hermine-secops": "failed",
+      "gaston-finops": "failed",
+      "leon-dataops": "failed",
+      "zelie-cloudops": "failed",
+      "clovis-scrum": "failed"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": false
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": false
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": false
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": false
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": false
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": false
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": false
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": false
+      },
+      {
+       "id": "alice-ux",
+       "portrait": false
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": false
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": false
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": false
+      }
+     ],
+     "registryFile": "1366x768-avant-registre.png",
+     "drawCalls": 367,
+     "triangles": 96533,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 4.9,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1366x768-avant-prudence.png",
+       "crest": {
+        "portrait": null,
+        "text": "PP"
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1366x768-avant-alice.png",
+       "crest": {
+        "portrait": null,
+        "text": "AU"
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1366x768-avant-archibald.png",
+       "crest": {
+        "portrait": null,
+        "text": "AP"
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1366x768-avant-borborygme.png",
+       "crest": {
+        "portrait": null,
+        "text": "BR"
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1366x768-avant-hermine.png",
+       "crest": {
+        "portrait": null,
+        "text": "HS"
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1366x768-avant-gaston.png",
+       "crest": {
+        "portrait": null,
+        "text": "GF"
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1366x768-avant-leon.png",
+       "crest": {
+        "portrait": null,
+        "text": "LD"
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1366x768-avant-zelie.png",
+       "crest": {
+        "portrait": null,
+        "text": "ZC"
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1366x768-avant-clovis.png",
+       "crest": {
+        "portrait": null,
+        "text": "CS"
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1366x768-avant-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1366x768-avant-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1366x768",
+     "settledMs": 1104,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 14
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 16
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 16
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 598984,
+       "ms": 16
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 599168,
+       "ms": 16
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 554840,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 540576,
+       "ms": 20
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 661528,
+       "ms": 21
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 512656,
+       "ms": 21
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 542244,
+       "ms": 22
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 612932,
+       "ms": 23
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 589772,
+       "ms": 22
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 23
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 23
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 1
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded",
+      "prudence-productowner": "loaded",
+      "alice-ux": "loaded",
+      "archibald-platform": "loaded",
+      "borborygme-release": "loaded",
+      "hermine-secops": "loaded",
+      "gaston-finops": "loaded",
+      "leon-dataops": "loaded",
+      "zelie-cloudops": "loaded",
+      "clovis-scrum": "loaded"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": true
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": true
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": true
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": true
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": true
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": true
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": true
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": true
+      },
+      {
+       "id": "alice-ux",
+       "portrait": true
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": true
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": true
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": true
+      }
+     ],
+     "registryFile": "1366x768-apres-registre.png",
+     "drawCalls": 367,
+     "triangles": 283357,
+     "textures": 48,
+     "geometries": 242,
+     "renderMs": {
+      "median": 1.1,
+      "max": 3.2,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1366x768-apres-prudence.png",
+       "crest": {
+        "portrait": "prudence-productowner",
+        "text": ""
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1366x768-apres-alice.png",
+       "crest": {
+        "portrait": "alice-ux",
+        "text": ""
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1366x768-apres-archibald.png",
+       "crest": {
+        "portrait": "archibald-platform",
+        "text": ""
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1366x768-apres-borborygme.png",
+       "crest": {
+        "portrait": "borborygme-release",
+        "text": ""
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1366x768-apres-hermine.png",
+       "crest": {
+        "portrait": "hermine-secops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1366x768-apres-gaston.png",
+       "crest": {
+        "portrait": "gaston-finops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1366x768-apres-leon.png",
+       "crest": {
+        "portrait": "leon-dataops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1366x768-apres-zelie.png",
+       "crest": {
+        "portrait": "zelie-cloudops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1366x768-apres-clovis.png",
+       "crest": {
+        "portrait": "clovis-scrum",
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1366x768-apres-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1366x768-apres-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "avant",
+     "viewport": "1920x1080",
+     "settledMs": 730,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 98
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 0,
+       "ms": 97
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 0,
+       "ms": 99
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 0,
+       "ms": 99
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 0,
+       "ms": 99
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 0,
+       "ms": 98
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 0,
+       "ms": 98
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 100
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 101
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 3
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 3
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed",
+      "prudence-productowner": "failed",
+      "alice-ux": "failed",
+      "archibald-platform": "failed",
+      "borborygme-release": "failed",
+      "hermine-secops": "failed",
+      "gaston-finops": "failed",
+      "leon-dataops": "failed",
+      "zelie-cloudops": "failed",
+      "clovis-scrum": "failed"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": false
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": false
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": false
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": false
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": false
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": false
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": false
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": false
+      },
+      {
+       "id": "alice-ux",
+       "portrait": false
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": false
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": false
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": false
+      }
+     ],
+     "registryFile": "1920x1080-avant-registre.png",
+     "drawCalls": 367,
+     "triangles": 96533,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 3.1,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1920x1080-avant-prudence.png",
+       "crest": {
+        "portrait": null,
+        "text": "PP"
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1920x1080-avant-alice.png",
+       "crest": {
+        "portrait": null,
+        "text": "AU"
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1920x1080-avant-archibald.png",
+       "crest": {
+        "portrait": null,
+        "text": "AP"
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1920x1080-avant-borborygme.png",
+       "crest": {
+        "portrait": null,
+        "text": "BR"
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1920x1080-avant-hermine.png",
+       "crest": {
+        "portrait": null,
+        "text": "HS"
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1920x1080-avant-gaston.png",
+       "crest": {
+        "portrait": null,
+        "text": "GF"
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1920x1080-avant-leon.png",
+       "crest": {
+        "portrait": null,
+        "text": "LD"
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1920x1080-avant-zelie.png",
+       "crest": {
+        "portrait": null,
+        "text": "ZC"
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1920x1080-avant-clovis.png",
+       "crest": {
+        "portrait": null,
+        "text": "CS"
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1920x1080-avant-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1920x1080-avant-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1920x1080",
+     "settledMs": 1223,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 5
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 5
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 8
+      },
+      {
+       "file": "/models/CH_PrudenceProductOwner.glb",
+       "bytes": 598984,
+       "ms": 8
+      },
+      {
+       "file": "/models/CH_AliceUX.glb",
+       "bytes": 599168,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_ArchibaldPlatform.glb",
+       "bytes": 554840,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_BorborygmeRelease.glb",
+       "bytes": 540576,
+       "ms": 12
+      },
+      {
+       "file": "/models/CH_HermineSecOps.glb",
+       "bytes": 661528,
+       "ms": 13
+      },
+      {
+       "file": "/models/CH_GastonFinOps.glb",
+       "bytes": 512656,
+       "ms": 13
+      },
+      {
+       "file": "/models/CH_LeonDataOps.glb",
+       "bytes": 542244,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_ZelieCloudOps.glb",
+       "bytes": 612932,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_ClovisScrum.glb",
+       "bytes": 589772,
+       "ms": 15
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 15
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 15
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 2
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded",
+      "prudence-productowner": "loaded",
+      "alice-ux": "loaded",
+      "archibald-platform": "loaded",
+      "borborygme-release": "loaded",
+      "hermine-secops": "loaded",
+      "gaston-finops": "loaded",
+      "leon-dataops": "loaded",
+      "zelie-cloudops": "loaded",
+      "clovis-scrum": "loaded"
+     },
+     "spots": [
+      {
+       "name": "gerard",
+       "target": "gerard-dev",
+       "at": {
+        "x": 12,
+        "y": 5
+       }
+      },
+      {
+       "name": "jean-michel",
+       "target": "jean-michel-sre",
+       "at": {
+        "x": 15,
+        "y": 3
+       }
+      },
+      {
+       "name": "atelier-gerard-jean-michel",
+       "target": null,
+       "at": {
+        "x": 13,
+        "y": 7
+       }
+      },
+      {
+       "name": "merlinda",
+       "target": "merlinda-qa",
+       "at": {
+        "x": 4,
+        "y": 12
+       }
+      },
+      {
+       "name": "prudence",
+       "target": "prudence-productowner",
+       "at": {
+        "x": 4,
+        "y": 3
+       }
+      },
+      {
+       "name": "alice",
+       "target": "alice-ux",
+       "at": {
+        "x": 8,
+        "y": 11
+       }
+      },
+      {
+       "name": "archibald",
+       "target": "archibald-platform",
+       "at": {
+        "x": 9,
+        "y": 8
+       }
+      },
+      {
+       "name": "borborygme",
+       "target": "borborygme-release",
+       "at": {
+        "x": 16,
+        "y": 9
+       }
+      },
+      {
+       "name": "hermine",
+       "target": "hermine-secops",
+       "at": {
+        "x": 10,
+        "y": 17
+       }
+      },
+      {
+       "name": "gaston",
+       "target": "gaston-finops",
+       "at": {
+        "x": 15,
+        "y": 14
+       }
+      },
+      {
+       "name": "leon",
+       "target": "leon-dataops",
+       "at": {
+        "x": 3,
+        "y": 8
+       }
+      },
+      {
+       "name": "zelie",
+       "target": "zelie-cloudops",
+       "at": {
+        "x": 12,
+        "y": 11
+       }
+      },
+      {
+       "name": "clovis",
+       "target": "clovis-scrum",
+       "at": {
+        "x": 11,
+        "y": 11
+       }
+      },
+      {
+       "name": "groupe-place-du-tournoi",
+       "target": null,
+       "at": {
+        "x": 11,
+        "y": 9
+       }
+      },
+      {
+       "name": "groupe-marche-depot",
+       "target": null,
+       "at": {
+        "x": 15,
+        "y": 12
+       }
+      }
+     ],
+     "registry": [
+      {
+       "id": "jean-michel-sre",
+       "portrait": true
+      },
+      {
+       "id": "gerard-dev",
+       "portrait": true
+      },
+      {
+       "id": "merlinda-qa",
+       "portrait": true
+      },
+      {
+       "id": "borborygme-release",
+       "portrait": true
+      },
+      {
+       "id": "archibald-platform",
+       "portrait": true
+      },
+      {
+       "id": "prudence-productowner",
+       "portrait": true
+      },
+      {
+       "id": "hermine-secops",
+       "portrait": true
+      },
+      {
+       "id": "gaston-finops",
+       "portrait": true
+      },
+      {
+       "id": "alice-ux",
+       "portrait": true
+      },
+      {
+       "id": "leon-dataops",
+       "portrait": true
+      },
+      {
+       "id": "zelie-cloudops",
+       "portrait": true
+      },
+      {
+       "id": "clovis-scrum",
+       "portrait": true
+      }
+     ],
+     "registryFile": "1920x1080-apres-registre.png",
+     "drawCalls": 367,
+     "triangles": 283357,
+     "textures": 48,
+     "geometries": 242,
+     "renderMs": {
+      "median": 1,
+      "max": 2.2,
+      "n": 90
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      },
+      {
+       "spot": "prudence",
+       "at": {
+        "x": 4,
+        "y": 3
+       },
+       "file": "1920x1080-apres-prudence.png",
+       "crest": {
+        "portrait": "prudence-productowner",
+        "text": ""
+       }
+      },
+      {
+       "spot": "alice",
+       "at": {
+        "x": 8,
+        "y": 11
+       },
+       "file": "1920x1080-apres-alice.png",
+       "crest": {
+        "portrait": "alice-ux",
+        "text": ""
+       }
+      },
+      {
+       "spot": "archibald",
+       "at": {
+        "x": 9,
+        "y": 8
+       },
+       "file": "1920x1080-apres-archibald.png",
+       "crest": {
+        "portrait": "archibald-platform",
+        "text": ""
+       }
+      },
+      {
+       "spot": "borborygme",
+       "at": {
+        "x": 16,
+        "y": 9
+       },
+       "file": "1920x1080-apres-borborygme.png",
+       "crest": {
+        "portrait": "borborygme-release",
+        "text": ""
+       }
+      },
+      {
+       "spot": "hermine",
+       "at": {
+        "x": 10,
+        "y": 17
+       },
+       "file": "1920x1080-apres-hermine.png",
+       "crest": {
+        "portrait": "hermine-secops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "gaston",
+       "at": {
+        "x": 15,
+        "y": 14
+       },
+       "file": "1920x1080-apres-gaston.png",
+       "crest": {
+        "portrait": "gaston-finops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "leon",
+       "at": {
+        "x": 3,
+        "y": 8
+       },
+       "file": "1920x1080-apres-leon.png",
+       "crest": {
+        "portrait": "leon-dataops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "zelie",
+       "at": {
+        "x": 12,
+        "y": 11
+       },
+       "file": "1920x1080-apres-zelie.png",
+       "crest": {
+        "portrait": "zelie-cloudops",
+        "text": ""
+       }
+      },
+      {
+       "spot": "clovis",
+       "at": {
+        "x": 11,
+        "y": 11
+       },
+       "file": "1920x1080-apres-clovis.png",
+       "crest": {
+        "portrait": "clovis-scrum",
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-place-du-tournoi",
+       "at": {
+        "x": 11,
+        "y": 9
+       },
+       "file": "1920x1080-apres-groupe-place-du-tournoi.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "groupe-marche-depot",
+       "at": {
+        "x": 15,
+        "y": 12
+       },
+       "file": "1920x1080-apres-groupe-marche-depot.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "note": "trois passes du même tests/e2e/figurines.mjs, serveur volatil local, Chrome headless (SwiftShader) ; captures de la passe 1"
+}

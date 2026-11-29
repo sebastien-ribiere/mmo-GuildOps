@@ -1,0 +1,130 @@
+{
+ "asset_name": "CH_ClovisScrum",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 589772,
+  "sha256": "f040c4b83a3e74222a0eb52c8de3cd207c30c461d14c0b8d9ca0a4f116fb43ea",
+  "triangles": 11514,
+  "triangles_before_decimate": 11514,
+  "decimate_target": null,
+  "triangles_by_part_source": {
+   "Shoe1": 360,
+   "Leg1": 220,
+   "Shoe-1": 360,
+   "Leg-1": 220,
+   "Tunic": 1188,
+   "Hem": 224,
+   "Belt": 312,
+   "Buckle": 108,
+   "BuckleIn": 108,
+   "GlassCap0": 192,
+   "GlassCap1": 192,
+   "Post0": 24,
+   "Post1": 24,
+   "Post2": 24,
+   "Bulbs": 768,
+   "SandLow": 336,
+   "SandHigh": 336,
+   "Stream": 20,
+   "Hook": 80,
+   "GlassStrap": 36,
+   "ShoulderR": 168,
+   "SleeveR": 456,
+   "CuffR": 112,
+   "HandR": 120,
+   "ShoulderL": 168,
+   "SleeveL": 456,
+   "CuffL": 112,
+   "HandL": 120,
+   "BellHandle": 96,
+   "BellKnob": 64,
+   "Bell": 684,
+   "BellLip": 144,
+   "Clapper": 64,
+   "Ring0": 30,
+   "Ring1": 30,
+   "Neck": 20,
+   "Head": 520,
+   "Nose": 120,
+   "Eye1": 168,
+   "Pupil1": 64,
+   "Brow1": 36,
+   "Cheek1": 100,
+   "Ear1": 80,
+   "Eye-1": 168,
+   "Pupil-1": 64,
+   "Brow-1": 36,
+   "Cheek-1": 100,
+   "Ear-1": 80,
+   "Mouth": 64,
+   "Teeth": 30,
+   "Beard": 608,
+   "HoodRoll": 384,
+   "HoodCap": 252,
+   "Cornette": 440,
+   "Fold": 224
+  },
+  "vertices_blender": 5967,
+  "meshes": 1,
+  "materials": 1,
+  "draw_calls": 1,
+  "textures": [
+   {
+    "name": "T_CH_ClovisScrum_BaseColor",
+    "role": "baseColor (sRGB)",
+    "px": [
+     1024,
+     1024
+    ],
+    "embedded_format": "JPEG",
+    "png_source_bytes": 969175
+   }
+  ],
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "bounds_blender_zup": {
+   "min": [
+    -0.5337,
+    -0.2549,
+    0.0
+   ],
+   "max": [
+    0.319,
+    0.2049,
+    1.0404
+   ]
+  },
+  "height": 1.0404,
+  "height_hint": "moyen en poire ~1,05 u, clochette levée ~1,15 u (aventurier : 1,22 u)",
+  "origin": "au sol (z = 0), centre de l'empreinte entre les pieds",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z (conversion par l'exporteur)",
+   "node_transform": "identité"
+  },
+  "rig": null,
+  "animations": 0
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » de la peinture en texture couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS"
+ },
+ "build_seconds": 1.1,
+ "review": {
+  "face": "review/CH_ClovisScrum_face.png",
+  "profil": "review/CH_ClovisScrum_profil.png",
+  "dos": "review/CH_ClovisScrum_dos.png",
+  "trois-quarts": "review/CH_ClovisScrum_trois-quarts.png",
+  "jeu": "review/CH_ClovisScrum_jeu.png",
+  "portrait_raw": "review/CH_ClovisScrum_portrait_raw.png"
+ }
+}

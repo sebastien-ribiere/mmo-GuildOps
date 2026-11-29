@@ -1,0 +1,143 @@
+{
+ "asset_name": "CH_AliceUX",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 599168,
+  "sha256": "b8fd8222ca2f606b25b067984a28956d2557c6a76d26a5fe0ccb819af33a39e2",
+  "triangles": 11800,
+  "triangles_before_decimate": 11800,
+  "decimate_target": null,
+  "triangles_by_part_source": {
+   "Boot1": 528,
+   "BootCuff1": 112,
+   "Leg1": 220,
+   "Boot-1": 528,
+   "BootCuff-1": 112,
+   "Leg-1": 220,
+   "Tunic": 1080,
+   "Hem": 280,
+   "Belt": 260,
+   "Pocket": 108,
+   "Scarf": 320,
+   "Scarf2": 252,
+   "ScarfEnd1": 48,
+   "ScarfEnd2": 36,
+   "Fringe0": 20,
+   "Fringe1": 20,
+   "Fringe2": 20,
+   "Fringe3": 20,
+   "Shoulder1": 168,
+   "Sleeve1": 456,
+   "Cuff1": 112,
+   "Shoulder-1": 168,
+   "Sleeve-1": 456,
+   "Cuff-1": 112,
+   "HandR": 120,
+   "HandL": 120,
+   "Shaft": 64,
+   "Nib": 32,
+   "Vane": 1936,
+   "VaneTip": 280,
+   "Rachis": 60,
+   "Cover1": 108,
+   "Pages1": 108,
+   "Ink10": 12,
+   "Ink11": 12,
+   "Ink12": 12,
+   "Ink13": 12,
+   "Cover-1": 108,
+   "Pages-1": 108,
+   "Ink-10": 12,
+   "Ink-11": 12,
+   "Ink-12": 12,
+   "Ink-13": 12,
+   "Spine": 32,
+   "Ribbon": 24,
+   "Neck": 20,
+   "Head": 520,
+   "Nose": 120,
+   "Eye1": 168,
+   "Pupil1": 100,
+   "Shine1": 36,
+   "Lash1": 36,
+   "Brow1": 36,
+   "Blush1": 100,
+   "Ear1": 80,
+   "Eye-1": 168,
+   "Pupil-1": 100,
+   "Shine-1": 36,
+   "Lash-1": 36,
+   "Brow-1": 36,
+   "Blush-1": 100,
+   "Ear-1": 80,
+   "Mouth": 48,
+   "HairCap": 440,
+   "Bob": 440,
+   "Fringe": 224,
+   "Pencil": 24,
+   "PencilTip": 24
+  },
+  "vertices_blender": 6086,
+  "meshes": 1,
+  "materials": 1,
+  "draw_calls": 1,
+  "textures": [
+   {
+    "name": "T_CH_AliceUX_BaseColor",
+    "role": "baseColor (sRGB)",
+    "px": [
+     1024,
+     1024
+    ],
+    "embedded_format": "JPEG",
+    "png_source_bytes": 1038219
+   }
+  ],
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "bounds_blender_zup": {
+   "min": [
+    -0.229,
+    -0.3052,
+    0.0
+   ],
+   "max": [
+    0.4221,
+    0.1654,
+    1.4834
+   ]
+  },
+  "height": 1.4834,
+  "height_hint": "petite ~1,0 u, plume géante ~1,45 u (aventurier : 1,22 u)",
+  "origin": "au sol (z = 0), centre de l'empreinte entre les pieds",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z (conversion par l'exporteur)",
+   "node_transform": "identité"
+  },
+  "rig": null,
+  "animations": 0
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » de la peinture en texture couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS"
+ },
+ "build_seconds": 1.2,
+ "review": {
+  "face": "review/CH_AliceUX_face.png",
+  "profil": "review/CH_AliceUX_profil.png",
+  "dos": "review/CH_AliceUX_dos.png",
+  "trois-quarts": "review/CH_AliceUX_trois-quarts.png",
+  "jeu": "review/CH_AliceUX_jeu.png",
+  "portrait_raw": "review/CH_AliceUX_portrait_raw.png"
+ }
+}

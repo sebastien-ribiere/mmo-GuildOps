@@ -1,0 +1,140 @@
+{
+ "asset_name": "CH_LeonDataOps",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 542244,
+  "sha256": "41980a8ec041bb0d363e58d9b7bdfe32cbd025441602073fe02620288d662841",
+  "triangles": 10372,
+  "triangles_before_decimate": 10372,
+  "decimate_target": null,
+  "triangles_by_part_source": {
+   "Boot1": 432,
+   "Leg1": 140,
+   "Boot-1": 432,
+   "Leg-1": 140,
+   "Robe": 1364,
+   "Hem": 224,
+   "Sash": 240,
+   "Star0": 36,
+   "Star1": 36,
+   "Star2": 36,
+   "Star3": 36,
+   "Star4": 36,
+   "Star5": 36,
+   "Note0": 120,
+   "Note1": 120,
+   "Scarf": 216,
+   "ScarfEnd": 36,
+   "ShoulderR": 168,
+   "SleeveR": 456,
+   "CuffR": 112,
+   "HandR": 120,
+   "Stand": 168,
+   "Claw0": 20,
+   "Claw1": 20,
+   "Claw2": 20,
+   "Crystal": 720,
+   "Bar0": 32,
+   "Bar1": 32,
+   "Bar2": 32,
+   "Curve": 60,
+   "ShoulderL": 168,
+   "SleeveL": 456,
+   "CuffL": 112,
+   "Neck": 20,
+   "Head": 520,
+   "Nose": 120,
+   "Eye1": 168,
+   "Pupil1": 64,
+   "Brow1": 36,
+   "Ear1": 80,
+   "Eye-1": 168,
+   "Pupil-1": 64,
+   "Brow-1": 36,
+   "Ear-1": 80,
+   "Mouth": 36,
+   "HairCap": 324,
+   "Curl0": 120,
+   "Curl1": 120,
+   "Curl2": 120,
+   "Curl4": 120,
+   "Curl5": 120,
+   "Curl6": 120,
+   "Curl7": 120,
+   "Curl8": 120,
+   "Curl9": 120,
+   "Curl10": 120,
+   "Curl11": 120,
+   "Curl12": 120,
+   "Curl13": 120,
+   "Top0": 120,
+   "Top1": 120,
+   "Top2": 120,
+   "Top3": 120,
+   "Top4": 120,
+   "HandL": 120
+  },
+  "vertices_blender": 5375,
+  "meshes": 1,
+  "materials": 1,
+  "draw_calls": 1,
+  "textures": [
+   {
+    "name": "T_CH_LeonDataOps_BaseColor",
+    "role": "baseColor (sRGB)",
+    "px": [
+     1024,
+     1024
+    ],
+    "embedded_format": "JPEG",
+    "png_source_bytes": 999294
+   }
+  ],
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "bounds_blender_zup": {
+   "min": [
+    -0.2246,
+    -0.1949,
+    0.0
+   ],
+   "max": [
+    0.36,
+    0.1695,
+    1.41
+   ]
+  },
+  "height": 1.41,
+  "height_hint": "longiligne ~1,15 u, boule levée ~1,37 u (aventurier : 1,22 u)",
+  "origin": "au sol (z = 0), centre de l'empreinte entre les pieds",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z (conversion par l'exporteur)",
+   "node_transform": "identité"
+  },
+  "rig": null,
+  "animations": 0
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » de la peinture en texture couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS"
+ },
+ "build_seconds": 1.1,
+ "review": {
+  "face": "review/CH_LeonDataOps_face.png",
+  "profil": "review/CH_LeonDataOps_profil.png",
+  "dos": "review/CH_LeonDataOps_dos.png",
+  "trois-quarts": "review/CH_LeonDataOps_trois-quarts.png",
+  "jeu": "review/CH_LeonDataOps_jeu.png",
+  "portrait_raw": "review/CH_LeonDataOps_portrait_raw.png"
+ }
+}

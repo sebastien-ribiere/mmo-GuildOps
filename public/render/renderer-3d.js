@@ -14,8 +14,19 @@ const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Cra
 export const FIGURINES = Object.freeze({
   'gerard-dev': '/models/CH_GerardDev.glb',
   'jean-michel-sre': '/models/CH_JeanMichelSRE.glb',
-  'merlinda-qa': '/models/CH_MerlindaQA.glb'
+  'merlinda-qa': '/models/CH_MerlindaQA.glb',
+  'prudence-productowner': '/models/CH_PrudenceProductOwner.glb',
+  'alice-ux': '/models/CH_AliceUX.glb',
+  'archibald-platform': '/models/CH_ArchibaldPlatform.glb',
+  'borborygme-release': '/models/CH_BorborygmeRelease.glb',
+  'hermine-secops': '/models/CH_HermineSecOps.glb',
+  'gaston-finops': '/models/CH_GastonFinOps.glb',
+  'leon-dataops': '/models/CH_LeonDataOps.glb',
+  'zelie-cloudops': '/models/CH_ZelieCloudOps.glb',
+  'clovis-scrum': '/models/CH_ClovisScrum.glb'
 });
+// Le maître de guilde est Prudence ProductOwner (lore) ; côté jeu son identifiant reste « guildmaster ».
+const GUILDMASTER_FIGURINE = 'prudence-productowner';
 // Maître de guilde : même modèle que l'aventurier, palette recolorée (case de palette -> couleur).
 // Tunique or #C99A50 (fiche de direction artistique), cheveux gris pour un personnage plus âgé.
 const MASTER_SWATCHES = { 2: '#B8B2A6', 3: '#8A857B', 4: '#C99A50', 5: '#9C7436', 6: '#6E5126' };
@@ -166,7 +177,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
         if (destroyed || lost) return;
         figurines.set(id, gltf.scene);
         figurineState[id] = 'loaded';
-        const actor = places.get(id) || residents.find(r => r.id === id);
+        const actor = id === GUILDMASTER_FIGURINE ? actors?.npc : places.get(id) || residents.find(r => r.id === id);
         if (actor) swapBody(actor, figurineOf(id));
       } catch (error) {
         figurineState[id] = 'failed';
@@ -197,7 +208,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       swapBody(actors.player, prepare(adventurer.scene));
       // Une figurine déjà posée (GLB arrivé avant l'aventurier) est conservée telle quelle.
       for (const [id, a] of places) if (a.kind === 'npc' && !figurines.has(id)) swapBody(a, variant(tuniqueSwatches(id)));
-      swapBody(actors.npc, variant(MASTER_SWATCHES));
+      if (!figurines.has(GUILDMASTER_FIGURINE)) swapBody(actors.npc, variant(MASTER_SWATCHES));
       for (const r of residents) if (!figurines.has(r.id)) swapBody(r, variant({ 4: r.tunic[0], 5: r.tunic[1], 6: r.tunic[2] }));
       // Caisses de décor devant la guilde, hors des cases jouables (aucune collision).
       for (const [x, y, z, r] of [[1.95, 0, -1.3, 0.35], [6.05, 0, -1.35, -0.2], [6.1, 0.56, -1.38, 0.25]]) {
