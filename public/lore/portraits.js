@@ -10,7 +10,10 @@ export const PORTRAITS = Object.freeze({
   'archibald-platform': '/portraits/archibald-platform.webp',
   'borborygme-release': '/portraits/borborygme-release.webp',
   'hermine-secops': '/portraits/hermine-secops.webp',
-  'gaston-finops': '/portraits/gaston-finops.webp'
+  'gaston-finops': '/portraits/gaston-finops.webp',
+  'leon-dataops': '/portraits/leon-dataops.webp',
+  'zelie-cloudops': '/portraits/zelie-cloudops.webp',
+  'clovis-scrum': '/portraits/clovis-scrum.webp'
 });
 
 const failed = new Set();   // portraits en échec : on ne les redemande pas à chaque rendu

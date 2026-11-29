@@ -20,7 +20,10 @@ export const FIGURINES = Object.freeze({
   'archibald-platform': '/models/CH_ArchibaldPlatform.glb',
   'borborygme-release': '/models/CH_BorborygmeRelease.glb',
   'hermine-secops': '/models/CH_HermineSecOps.glb',
-  'gaston-finops': '/models/CH_GastonFinOps.glb'
+  'gaston-finops': '/models/CH_GastonFinOps.glb',
+  'leon-dataops': '/models/CH_LeonDataOps.glb',
+  'zelie-cloudops': '/models/CH_ZelieCloudOps.glb',
+  'clovis-scrum': '/models/CH_ClovisScrum.glb'
 });
 // Le maître de guilde est Prudence ProductOwner (lore) ; côté jeu son identifiant reste « guildmaster ».
 const GUILDMASTER_FIGURINE = 'prudence-productowner';

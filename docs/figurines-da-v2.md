@@ -1,10 +1,11 @@
-# Figurines peintes — première tranche de la DA V2 (Gérard, Jean-Michel, Merlinda)
+# Figurines peintes de la DA V2 — les douze membres de la guilde
 
-Date : 2026-11-28. Statut : **validé artistiquement le 2026-11-29** (voir « Validation artistique »). Aucun des neuf autres membres n'est commencé.
+Première tranche (Gérard, Jean-Michel, Merlinda) : 2026-11-28, **validée artistiquement le 2026-11-29** (voir « Validation artistique »).
+Deuxième tranche (les neuf autres membres) : 2026-11-29, branche `feat/da-v2-figurines-neuf`, **à valider** (voir « Deuxième tranche » en fin de document).
 Référence : `docs/22-da-livre-illustre-figurines.md` du dépôt formateur (branche `docs/da-livre-illustre-figurines`, b98eb41) et les fiches `docs/personnages/{gerard-dev,jean-michel-sre,merlinda-qa}.md`.
 Branche : `feat/da-v2-figurines`, partie de `main` (ad6d684). Rien n'est fusionné ni déployé.
 
-## Ce qui est livré
+## Première tranche : ce qui est livré
 
 | | Gérard Dev | Jean-Michel SRE | Merlinda QA | Aventurier V1 (avant) |
 |---|---:|---:|---:|---:|
@@ -110,6 +111,89 @@ Revue en jeu (serveur volatil local, branche `feat/da-v2-figurines`). Décisions
 blender --background --factory-startup --python docs/assets/CH_GerardDev/build/build.py      # Blender 4.5 LTS (exporteur glTF avec numpy)
 python3 docs/assets/_figurines/portrait.py docs/assets/CH_GerardDev/review/CH_GerardDev_portrait_raw.png public/portraits/gerard-dev.webp '#A4473A'
 python3 docs/assets/_figurines/sheet.py docs/assets/CH_GerardDev public/portraits/gerard-dev.webp docs/assets/CH_GerardDev/review/CH_GerardDev_planche.png
-blender --background --factory-startup --python docs/assets/_figurines/lineup.py -- docs/assets docs/assets/_figurines/review   # nécessite aussi CH_Adventurer/export
+blender --background --factory-startup --python docs/assets/_figurines/lineup.py -- public/models docs/assets/_figurines/review   # GLB livrés, aventurier compris
 E2E_URL=http://127.0.0.1:8080 node tests/e2e/figurines.mjs docs/preuves-figurines
 ```
+
+## Deuxième tranche : les neuf autres membres (2026-11-29)
+
+Même direction, mêmes choix techniques que la première tranche validée : livre illustré et figurines peintes, silhouettes et accessoires distinctifs, texture couleur de 1024 px, un matériau et un appel de dessin par personnage, portrait rendu depuis le modèle. Même bibliothèque `docs/assets/_figurines/figurine.py` (inchangée), un `build/build.py` par personnage. Production en trois lots de trois, chaque lot contrôlé dans Blender (planche, caméra de jeu) puis en jeu (E2E, captures) avant le suivant. Fiches lues : `docs/personnages/*.md` du dépôt formateur (branche `docs/da-livre-illustre-figurines`). Toutes les cotes et poses sont des choix de design (aucune image de référence).
+
+| Lot | Membre | Silhouette | Accessoires de la fiche | Triangles | GLB | Hauteur (u) |
+|---|---|---|---|---:|---:|---:|
+| 1 | Prudence ProductOwner (maître de guilde) | colonne : grande, très droite, robe à plis verticaux, fraise blanche, chignon | parchemin de backlog **à roulettes** (rouleau sur essieu, bande qui traîne au sol), insigne de maître | 10 358 | 585 Kio | 1,22 |
+| 1 | Alice UX | petite et ronde, tunique courte, carré brun | **plume géante** tenue comme un bâton, **carnet d'entretiens** ouvert, écharpe corail | 11 800 | 585 Kio | 1,48 (plume) |
+| 1 | Archibald Platform | bloc carré (sections en superellipse), béret, barbe carrée | **carte des chemins dorés** roulée sous le bras, **trousse à gabarits** (équerre, règle), compas | 11 344 | 542 Kio | 1,13 |
+| 2 | Borborygme Release | diagonale : buste bombé penché en avant, en pleine enjambée | **gros bouton rouge** porté sur la paume, **tampon « LIVRÉ »** brandi (lettres en relief) | 10 820 | 528 Kio | 1,09 |
+| 2 | Hermine SecOps | T inversé : épaulières en cadenas, bras croisés | **armure de cadenas** (épaulières, plastron), **trousseau** (anneau, douze clés), touches rouges | 12 156 | 646 Kio | 1,18 |
+| 2 | Gaston FinOps | petit homme maigre sous un grand rectangle, haut-de-forme | **coffre portatif** sanglé dans le dos, **boulier** aux perles de cuivre, monocle | 9 320 | 501 Kio | 1,17 |
+| 3 | Léon DataOps | longiligne, bras levé, boucles | **boule de cristal** brandie, graphiques stylisés (barres, courbe, sans chiffres) | 10 372 | 530 Kio | 1,41 (boule) |
+| 3 | Zélie CloudOps | mince, sur la pointe d'un pied, capeline | **nuage dans un bocal** levé, ventre d'orage et petit éclair (la facture) | 11 086 | 599 Kio | 1,44 (nuage) |
+| 3 | Clovis Scrum | poire : ventre rond, large ceinture, chaperon | **sablier** pendu à la ceinture, **clochette** brandie | 11 514 | 576 Kio | 1,04 |
+
+Tous : 1 maillage, 1 matériau (Principled mat, rugosité 0,88, métal 0), 1 texture JPEG 1024 px embarquée, aucune extension glTF, origine au sol, face +Z glTF (vérifié au réimport, `docs/assets/_figurines/review/lineup.json`).
+
+Pour chaque personnage, dans `docs/assets/<asset>/` : `build/build.py`, `source/<asset>.blend` (texture empaquetée), `asset-manifest.json`, `review/<asset>_planche.webp`. Dans le jeu : `public/models/<asset>.glb`, `public/portraits/<id>.webp`.
+
+### Intégration (rendu seulement)
+
+- `renderer-3d.js` : la table `FIGURINES` couvre les douze membres. **Prudence est le maître de guilde** : sa figurine remplace la variante recolorée de l'acteur `guildmaster` (l'identifiant de jeu, la position, les dialogues et la quête d'accueil ne changent pas). Même chaîne de repli par personnage : primitives → variante recolorée → figurine.
+- Portraits : `portraits.js` couvre les douze ; ils s'affichent sur la carte de rencontre (dialogues Saluer / Parler) et dans le registre. Le blason à initiales reste le repli.
+- `server.mjs` : liste blanche étendue aux neuf GLB et neuf portraits, rien d'autre.
+- Inchangés : gameplay, API, contrats, coordonnées, collisions, quêtes, stockage, renderer 2D, caméra, lumière.
+- Tests : `tests/figurines.test.mjs` vérifie les douze GLB (budget, matériau, extensions, ancrage, hauteur) et la concordance des tables (registre, `FIGURINES`, `PORTRAITS`) ; `tests/e2e/figurines.mjs` lit la liste des figurines dans le jeu, choisit un point de vue par membre, ajoute deux vues de groupe et vérifie les portraits du registre.
+
+### Cohérence des douze réunis
+
+- Blender, GLB livrés réimportés, même échelle et même lumière : `docs/assets/_figurines/review/lineup_{face,jeu}.webp` (aventurier V1 puis les douze).
+- En jeu : `docs/preuves-figurines/douze/` — chaque membre à 1366×768 et 1920×1080, deux vues de groupe avant/après (place du tournoi ; marché et dépôt), le registre avec les douze portraits.
+- Lecture : les douze se distinguent sans étiquette par la silhouette et la couleur. Les accessoires dominants se lisent à 1366×768 (plume d'Alice, nuage de Zélie, boule de Léon, chariot de Prudence, coffre et haut-de-forme de Gaston, cadenas d'Hermine, bouton rouge de Borborygme). Le « LIVRÉ », le boulier et les graphiques ne se lisent qu'à 1920 ou sur les planches et portraits.
+- Couleurs : chaque membre garde la teinte de sa fiche (déjà utilisée pour sa tunique V1). Borborygme (terre cuite) a été poussé vers l'orangé pour ne pas se confondre avec le brique de Gérard.
+- Emprise : toutes les figurines restent dans ±0,54 u autour de leur case, sauf la bande de parchemin de Prudence qui traîne à 0,50 u derrière elle. Aucun chevauchement gênant relevé sur les captures.
+
+### Performances (même protocole que la première tranche, trois passes, médianes)
+
+| Fenêtre | | Modèles prêts après « Rejoindre » | Appels de dessin | Triangles dessinés | Rendu CPU médian / max |
+|---|---|---:|---:|---:|---:|
+| 1366×768 | avant (aucune figurine) | 708 ms | 367 | 96 533 | 1,0 / 4,4 ms |
+| 1366×768 | après (douze) | 1 093 ms (+385) | 367 | 283 357 | 1,1 / 2,5 ms |
+| 1920×1080 | avant | 730 ms | 367 | 96 533 | 1,0 / 2,9 ms |
+| 1920×1080 | après | 1 198 ms (+468) | 367 | 283 357 | 1,0 / 2,4 ms |
+
+(Les compteurs sont relevés à la dernière vue du parcours, qui est désormais une vue de groupe : 367 appels contre 337 dans la première tranche, qui finissait chez Merlinda. Avant et après sont comparables entre eux, pas avec le tableau de la première tranche.)
+
+Lecture :
+- Appels de dessin inchangés : une figurine = un maillage, un matériau, comme la variante qu'elle remplace.
+- Triangles dessinés ×2,9. Sans effet mesurable sur le temps CPU de rendu sous SwiftShader ; ce n'est pas une mesure GPU sur matériel réel.
+- Les ~0,4 à 0,5 s supplémentaires sont le décodage des douze JPEG de 1024 px et l'analyse des GLB, servis en local. Le jeu reste jouable dès la première frame.
+- Téléchargement : 7,0 Mio pour les douze GLB (de l'ordre de 6 s à 10 Mbit/s), plus ~55 Kio de portraits. Mesure locale uniquement.
+- `textures` (compteur de Three.js) passe de 40 à 48 : les douze textures de figurines remplacent les petites textures recolorées (64 px) des variantes. Le compteur ne dit rien de la taille : **mémoire GPU estimée ~64 Mio** pour les douze textures 1024² avec mipmaps (estimation annoncée lors de la première tranche ; 1024 px validé pour tous).
+- Poids des GLB : 501 à 646 Kio, comme la première tranche (au-dessus du repère de 300 Kio de docs/16, écart déjà accepté). Hermine (12 156 triangles) est dans la marge déjà admise pour Merlinda (12 594).
+
+### Non-régression
+
+`npm test` : 55 réussis, 9 ignorés (PostgreSQL absent localement). E2E rejoués sur un serveur volatil local et réussis : `renderer-fallback`, `village`, `golem`, `chapeau`, `pont`, `heritage`, `browser` (sans `--compose`), `ihm-captures` (aucun défaut de mise en page), `figurines` (trois passes). La pile Compose PostgreSQL et `smoke-compose` n'ont pas été rejoués : la CI le fera.
+
+### Itérations et corrections notables (revue Blender puis jeu)
+
+- Prudence (4 constructions) : un index levé se lisait comme un geste grossier → poing sur la hanche ; plume tenue retirée (c'est l'accessoire d'Alice) ; épingles de chignon lues comme des antennes → retirées ; chariot et yeux agrandis.
+- Alice (4) : frange et carré formaient un bandeau sombre sur les yeux → chevelure refaite ; plume lue comme une épine, une rame puis un feuillage → barbe continue asymétrique, deux fentes taillées par booléen, rachis visible.
+- Archibald (3) : trousse et équerre vues par la tranche → tournées face caméra, équerre sortie de derrière la main.
+- Borborygme (3) : mèches en pointes lues comme des cornes, pans de veste comme une queue, bouton caché par la main → mèches plaquées, deux pans courts, bouton porté sur la paume.
+- Hermine (4) : coiffe de mailles couvrant le visage (seuils du `deform` exprimés en coordonnées unitaires alors que la fonction reçoit des mètres) → corrigé ; maille trop bruitée (effet pierre) → adoucie ; tabard rouge ajouté pour casser le monochrome gris.
+- Gaston (2) : haut-de-forme rejeté en arrière pour dégager le visage en caméra de jeu.
+- Léon (3) : bouc qui masquait la bouche → retiré ; graphiques enfoncés dans la boule qui dessinaient un visage vus d'en haut → projetés sur la surface et tournés vers la caméra.
+- Zélie (5) : dessous d'orage en disque plat (« assiette ») → boules grises ; yeux fermés + grand sourire inquiétants, puis cils lus comme un froncement → yeux ouverts, cils relevés en virgule.
+- Clovis (3) : queue du chaperon lue comme une mèche → dans le dos ; clochette tenue à l'envers puis cachée dans la manche → projetée vers l'extérieur.
+- Aucun générateur, aucune banque d'assets, aucun réseau. Seule ressource non procédurale : la police Bfont intégrée à Blender pour les lettres « LIVRÉ ».
+
+### Journal
+
+- Durée : environ 06 h 15 à 07 h 15 le 2026-11-29, en une session, sans intervention humaine pendant la production (hors déverrouillage de la clé GPG pour signer les commits). Tokens et coût non mesurables depuis la session : non rapportés.
+- Pipeline : Blender 4.5.17 LTS en ligne de commande (~18 s par construction complète avec rendus de revue) ; `lineup.py` lit désormais les GLB livrés dans `public/models` (aventurier compris) et écrit `lineup.json` (contrôle de réimport : 1 maillage, 1 matériau, z min = 0 pour les treize modèles).
+
+### Points à arbitrer lors de la validation
+
+1. Les accessoires inférés : bande de backlog qui traîne derrière Prudence ; bouton porté sur la paume par Borborygme ; Hermine bras croisés ; nuage qui s'échappe du bocal de Zélie.
+2. Le « LIVRÉ » en relief n'est lisible qu'en gros plan (planche, portrait) ; le garder tel quel ou l'agrandir.
+3. Mémoire GPU estimée ~64 Mio pour les douze textures 1024 px (choix validé) : à confirmer sur le matériel des étudiants.

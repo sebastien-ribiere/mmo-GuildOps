@@ -26,11 +26,13 @@ const assets = new Map([
   // Modèles 3D validés (pipeline Blender du dépôt d'assets) : GLB autonomes, texture embarquée.
   ...['CH_Adventurer.glb', 'PR_Crate.glb', 'PR_MayorHat.glb', 'PR_Bridge.glb', 'CH_GerardDev.glb', 'CH_JeanMichelSRE.glb', 'CH_MerlindaQA.glb',
     'CH_PrudenceProductOwner.glb', 'CH_AliceUX.glb', 'CH_ArchibaldPlatform.glb',
-    'CH_BorborygmeRelease.glb', 'CH_HermineSecOps.glb', 'CH_GastonFinOps.glb']
+    'CH_BorborygmeRelease.glb', 'CH_HermineSecOps.glb', 'CH_GastonFinOps.glb',
+    'CH_LeonDataOps.glb', 'CH_ZelieCloudOps.glb', 'CH_ClovisScrum.glb']
     .map(f => ['/models/' + f, [new URL('models/' + f, root), 'model/gltf-binary']]),
   // Portraits du registre et des rencontres, rendus depuis les figurines (DA V2) : images locales.
   ...['gerard-dev', 'jean-michel-sre', 'merlinda-qa', 'prudence-productowner', 'alice-ux', 'archibald-platform',
-    'borborygme-release', 'hermine-secops', 'gaston-finops'].map(id => ['/portraits/' + id + '.webp', [new URL('portraits/' + id + '.webp', root), 'image/webp']]),
+    'borborygme-release', 'hermine-secops', 'gaston-finops',
+    'leon-dataops', 'zelie-cloudops', 'clovis-scrum'].map(id => ['/portraits/' + id + '.webp', [new URL('portraits/' + id + '.webp', root), 'image/webp']]),
   ['/lore/portraits.js', [new URL('lore/portraits.js', root), js]]
 ]);
 function json(res, status, data) {
