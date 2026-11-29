@@ -1,0 +1,139 @@
+{
+ "asset_name": "CH_JeanMichelSRE",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 524872,
+  "sha256": "378321a99057f06dfb3c8967b4fd4f10806d4759c18e5c6460b779ef09ca5f09",
+  "triangles": 9608,
+  "triangles_before_decimate": 9608,
+  "decimate_target": null,
+  "triangles_by_part_source": {
+   "Shoe1": 360,
+   "Leg1": 220,
+   "Shoe-1": 360,
+   "Leg-1": 220,
+   "Coat": 1360,
+   "CoatHem": 240,
+   "Collar": 128,
+   "Button0": 64,
+   "Button1": 64,
+   "Button2": 64,
+   "Button3": 64,
+   "Belt": 240,
+   "Gear": 96,
+   "Tooth0": 12,
+   "Tooth1": 12,
+   "Tooth2": 12,
+   "Tooth3": 12,
+   "Tooth4": 12,
+   "Tooth5": 12,
+   "Pouch": 108,
+   "SleeveR": 360,
+   "CuffR": 96,
+   "ShoulderR": 168,
+   "SleeveL": 360,
+   "CuffL": 96,
+   "ShoulderL": 168,
+   "HandR": 168,
+   "LoupeHandle": 32,
+   "LoupeRim": 288,
+   "LoupeGlass": 180,
+   "HandL": 168,
+   "ThumbL": 80,
+   "BotBody": 168,
+   "BotHead": 168,
+   "BotEye": 100,
+   "BotEyeRim": 96,
+   "BotAntenna": 24,
+   "BotBulb": 64,
+   "BotLeg1": 32,
+   "BotArm1": 24,
+   "BotLeg-1": 32,
+   "BotArm-1": 24,
+   "BotKey": 24,
+   "BotKeyLoop": 80,
+   "Neck": 20,
+   "Head": 520,
+   "Nose": 280,
+   "Ear1": 120,
+   "Eye1": 144,
+   "Pupil1": 64,
+   "Brow1": 42,
+   "Tuft1": 120,
+   "TuftTip1": 80,
+   "Ear-1": 120,
+   "Eye-1": 144,
+   "Pupil-1": 64,
+   "Brow-1": 42,
+   "Tuft-1": 120,
+   "TuftTip-1": 80,
+   "HairBack": 168,
+   "Mouth": 36,
+   "Goatee": 224,
+   "Goggle1": 112,
+   "GoggleLens1": 80,
+   "Goggle-1": 112,
+   "GoggleLens-1": 80,
+   "GoggleStrap": 176
+  },
+  "vertices_blender": 4972,
+  "meshes": 1,
+  "materials": 1,
+  "draw_calls": 1,
+  "textures": [
+   {
+    "name": "T_CH_JeanMichelSRE_BaseColor",
+    "role": "baseColor (sRGB)",
+    "px": [
+     1024,
+     1024
+    ],
+    "embedded_format": "JPEG",
+    "png_source_bytes": 991441
+   }
+  ],
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "bounds_blender_zup": {
+   "min": [
+    -0.3575,
+    -0.4689,
+    0.0
+   ],
+   "max": [
+    0.2251,
+    0.1688,
+    1.2753
+   ]
+  },
+  "height": 1.2753,
+  "height_hint": "grand et maigre, ~1,30 u (aventurier : 1,22 u)",
+  "origin": "au sol (z = 0), centre de l'empreinte entre les pieds",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z (conversion par l'exporteur)",
+   "node_transform": "identité"
+  },
+  "rig": null,
+  "animations": 0
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » de la peinture en texture couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS"
+ },
+ "build_seconds": 1.2,
+ "review": {
+  "planche": "review/CH_JeanMichelSRE_planche.webp",
+  "portrait_jeu": "../../../public/portraits/",
+  "captures_jeu": "../../preuves-figurines/"
+ }
+}

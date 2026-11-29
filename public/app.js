@@ -81,9 +81,19 @@ function el(tag, cls, ...children) {
 }
 const initials = name => String(name).split(/[\s-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const hue = id => [...String(id)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+// Portraits peints (lore/portraits.js), chargés à part comme l'habillage : sans eux, blasons à initiales.
+let portraits = null;
+import('./lore/portraits.js').then(m => { portraits = m; if (player) render(); })
+  .catch(e => console.warn('[GuildOps] Portraits indisponibles :', e?.message || e));
 function crest(node, { id, name, kind = 'hero', iconName }) {
   node.dataset.kind=kind; node.style.setProperty('--crest-hue', hue(id||name||'x'));
-  node.replaceChildren(iconName ? icon(iconName) : initials(name||'?'));
+  const fallback = iconName ? icon(iconName) : initials(name||'?');
+  if (portraits && kind==='hero' && !iconName) {
+    if (node.dataset.portrait===id && node.querySelector('img')) return;   // déjà affiché : pas de rechargement
+    return portraits.fillCrest(node, id, fallback);
+  }
+  delete node.dataset.portrait;
+  node.replaceChildren(fallback);
 }
 const placeById = id => (world.places||[]).find(p=>p.id===id);
 const targetName = id => id==='guildmaster' ? world.npc.name : placeById(id)?.name || id;

@@ -1,0 +1,1295 @@
+{
+ "note": "3 passes de tests/e2e/figurines.mjs, même serveur volatil local, Chrome 157 headless (ANGLE/SwiftShader, rendu logiciel). Captures : passe 3, PNG converties en WebP q92 sans retouche.",
+ "runs": [
+  {
+   "base": "http://127.0.0.1:8131",
+   "date": "2026-11-28T22:26:39.102Z",
+   "results": [
+    {
+     "mode": "avant",
+     "viewport": "1366x768",
+     "settledMs": 683,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 94
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 94
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 3
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 3
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed"
+     },
+     "drawCalls": 337,
+     "triangles": 86255,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 2.1,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1366x768",
+     "settledMs": 791,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 6
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 5
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 5
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 3
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 1
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded"
+     },
+     "drawCalls": 337,
+     "triangles": 121035,
+     "textures": 43,
+     "geometries": 233,
+     "renderMs": {
+      "median": 1,
+      "max": 2.2,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "avant",
+     "viewport": "1920x1080",
+     "settledMs": 760,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 99
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 99
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 99
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 103
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 102
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 3
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed"
+     },
+     "drawCalls": 337,
+     "triangles": 86255,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1.9,
+      "max": 3.3,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1920x1080",
+     "settledMs": 913,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 8
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 10
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 7
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 2
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded"
+     },
+     "drawCalls": 337,
+     "triangles": 121035,
+     "textures": 43,
+     "geometries": 233,
+     "renderMs": {
+      "median": 1,
+      "max": 2.1,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "base": "http://127.0.0.1:8131",
+   "date": "2026-11-28T22:27:14.878Z",
+   "results": [
+    {
+     "mode": "avant",
+     "viewport": "1366x768",
+     "settledMs": 672,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 94
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 95
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 97
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 3
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed"
+     },
+     "drawCalls": 337,
+     "triangles": 86255,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 2,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1366x768",
+     "settledMs": 785,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 6
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 2
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded"
+     },
+     "drawCalls": 337,
+     "triangles": 121035,
+     "textures": 43,
+     "geometries": 233,
+     "renderMs": {
+      "median": 1,
+      "max": 1.9,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "avant",
+     "viewport": "1920x1080",
+     "settledMs": 766,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 92
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 93
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 94
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 95
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 4
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed"
+     },
+     "drawCalls": 337,
+     "triangles": 86255,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 2.3,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-avant-gerard.png",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-avant-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-avant-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-avant-merlinda.png",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1920x1080",
+     "settledMs": 946,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 10
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 6
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 2
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded"
+     },
+     "drawCalls": 337,
+     "triangles": 121035,
+     "textures": 43,
+     "geometries": 233,
+     "renderMs": {
+      "median": 1,
+      "max": 2,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-apres-gerard.png",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-apres-jean-michel.png",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-apres-atelier-gerard-jean-michel.png",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-apres-merlinda.png",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "base": "http://127.0.0.1:8131",
+   "date": "2026-11-28T22:27:50.882Z",
+   "results": [
+    {
+     "mode": "avant",
+     "viewport": "1366x768",
+     "settledMs": 640,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 90
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 90
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 90
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 92
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 92
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 3
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 4
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed"
+     },
+     "drawCalls": 337,
+     "triangles": 86255,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 1.9,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-avant-gerard.webp",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-avant-jean-michel.webp",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-avant-atelier-gerard-jean-michel.webp",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-avant-merlinda.webp",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1366x768",
+     "settledMs": 791,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 6
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 6
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 6
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 1
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 1
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded"
+     },
+     "drawCalls": 337,
+     "triangles": 121035,
+     "textures": 43,
+     "geometries": 233,
+     "renderMs": {
+      "median": 0.9,
+      "max": 2.1,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1366x768-apres-gerard.webp",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1366x768-apres-jean-michel.webp",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1366x768-apres-atelier-gerard-jean-michel.webp",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1366x768-apres-merlinda.webp",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "mode": "avant",
+     "viewport": "1920x1080",
+     "settledMs": 707,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 0,
+       "ms": 94
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 0,
+       "ms": 95
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 0,
+       "ms": 95
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 98
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 96
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 4
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 2
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "failed",
+      "jean-michel-sre": "failed",
+      "merlinda-qa": "failed"
+     },
+     "drawCalls": 337,
+     "triangles": 86255,
+     "textures": 40,
+     "geometries": 230,
+     "renderMs": {
+      "median": 1,
+      "max": 2.5,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-avant-gerard.webp",
+       "crest": {
+        "portrait": null,
+        "text": "GD"
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-avant-jean-michel.webp",
+       "crest": {
+        "portrait": null,
+        "text": "JM"
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-avant-atelier-gerard-jean-michel.webp",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-avant-merlinda.webp",
+       "crest": {
+        "portrait": null,
+        "text": "MQ"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "apres",
+     "viewport": "1920x1080",
+     "settledMs": 977,
+     "glb": [
+      {
+       "file": "/models/CH_GerardDev.glb",
+       "bytes": 625512,
+       "ms": 8
+      },
+      {
+       "file": "/models/CH_JeanMichelSRE.glb",
+       "bytes": 524872,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_MerlindaQA.glb",
+       "bytes": 635640,
+       "ms": 9
+      },
+      {
+       "file": "/models/CH_Adventurer.glb",
+       "bytes": 207048,
+       "ms": 6
+      },
+      {
+       "file": "/models/PR_Crate.glb",
+       "bytes": 14008,
+       "ms": 3
+      },
+      {
+       "file": "/models/PR_MayorHat.glb",
+       "bytes": 15240,
+       "ms": 2
+      },
+      {
+       "file": "/models/PR_Bridge.glb",
+       "bytes": 40524,
+       "ms": 1
+      }
+     ],
+     "figurines": {
+      "gerard-dev": "loaded",
+      "jean-michel-sre": "loaded",
+      "merlinda-qa": "loaded"
+     },
+     "drawCalls": 337,
+     "triangles": 121035,
+     "textures": 43,
+     "geometries": 233,
+     "renderMs": {
+      "median": 1.1,
+      "max": 2.7,
+      "n": 24
+     },
+     "shots": [
+      {
+       "spot": "gerard",
+       "at": {
+        "x": 12,
+        "y": 5
+       },
+       "file": "1920x1080-apres-gerard.webp",
+       "crest": {
+        "portrait": "gerard-dev",
+        "text": ""
+       }
+      },
+      {
+       "spot": "jean-michel",
+       "at": {
+        "x": 15,
+        "y": 3
+       },
+       "file": "1920x1080-apres-jean-michel.webp",
+       "crest": {
+        "portrait": "jean-michel-sre",
+        "text": ""
+       }
+      },
+      {
+       "spot": "atelier-gerard-jean-michel",
+       "at": {
+        "x": 13,
+        "y": 7
+       },
+       "file": "1920x1080-apres-atelier-gerard-jean-michel.webp",
+       "crest": {
+        "portrait": null,
+        "text": ""
+       }
+      },
+      {
+       "spot": "merlinda",
+       "at": {
+        "x": 4,
+        "y": 12
+       },
+       "file": "1920x1080-apres-merlinda.webp",
+       "crest": {
+        "portrait": "merlinda-qa",
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

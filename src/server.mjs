@@ -24,7 +24,11 @@ const assets = new Map([
   ...['loaders/GLTFLoader.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js']
     .map(f => ['/vendor/three/addons/' + f, [new URL('../examples/jsm/' + f, three), js]]),
   // Modèles 3D validés (pipeline Blender du dépôt d'assets) : GLB autonomes, texture embarquée.
-  ...['CH_Adventurer.glb', 'PR_Crate.glb', 'PR_MayorHat.glb', 'PR_Bridge.glb'].map(f => ['/models/' + f, [new URL('models/' + f, root), 'model/gltf-binary']])
+  ...['CH_Adventurer.glb', 'PR_Crate.glb', 'PR_MayorHat.glb', 'PR_Bridge.glb', 'CH_GerardDev.glb', 'CH_JeanMichelSRE.glb', 'CH_MerlindaQA.glb']
+    .map(f => ['/models/' + f, [new URL('models/' + f, root), 'model/gltf-binary']]),
+  // Portraits du registre et des rencontres, rendus depuis les figurines (DA V2) : images locales.
+  ...['gerard-dev', 'jean-michel-sre', 'merlinda-qa'].map(id => ['/portraits/' + id + '.webp', [new URL('portraits/' + id + '.webp', root), 'image/webp']]),
+  ['/lore/portraits.js', [new URL('lore/portraits.js', root), js]]
 ]);
 function json(res, status, data) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });

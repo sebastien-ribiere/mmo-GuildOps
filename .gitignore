@@ -2,3 +2,11 @@ node_modules/
 .env
 coverage/
 artifacts/
+# Sorties régénérées par les scripts de figurines (docs/assets/*/build) : seuls scripts, sources, manifestes et planches sont suivis.
+docs/assets/CH_*/export/
+docs/assets/CH_*/textures/
+docs/assets/CH_*/review/*.png
+docs/assets/_figurines/review/*.png
+__pycache__/
+*.blend1
+assets-3d/

@@ -8,6 +8,14 @@ import { PLACE_TUNICS, RESIDENTS, toScene } from './scene-model.js';
 import { BUILDINGS, TILES, tilesOf } from './village-map.js';
 
 const MODELS = { adventurer: '/models/CH_Adventurer.glb', crate: '/models/PR_Crate.glb', hat: '/models/PR_MayorHat.glb', bridge: '/models/PR_Bridge.glb' };
+// Figurines peintes (DA V2, docs/22 du dépôt formateur) : un modèle propre par membre de la guilde,
+// chargé à part. Tant qu'il manque (chargement en cours ou échec), le personnage garde la variante
+// recolorée de l'aventurier, ou les primitives si l'aventurier manque aussi : rendu seulement.
+export const FIGURINES = Object.freeze({
+  'gerard-dev': '/models/CH_GerardDev.glb',
+  'jean-michel-sre': '/models/CH_JeanMichelSRE.glb',
+  'merlinda-qa': '/models/CH_MerlindaQA.glb'
+});
 // Maître de guilde : même modèle que l'aventurier, palette recolorée (case de palette -> couleur).
 // Tunique or #C99A50 (fiche de direction artistique), cheveux gris pour un personnage plus âgé.
 const MASTER_SWATCHES = { 2: '#B8B2A6', 3: '#8A857B', 4: '#C99A50', 5: '#9C7436', 6: '#6E5126' };
@@ -72,6 +80,8 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
   let view = null, crates = [];               // décalages du cadrage (repère caméra) ; caisses à remplacer par le GLB
   const places = new Map();                  // cibles de quête (docs/18), créées à la première frame qui les décrit
   let variantOf = null;                      // fabrique de variantes du modèle aventurier, une fois chargé
+  const figurines = new Map();               // id -> scène GLB de la figurine chargée
+  const figurineState = Object.fromEntries(Object.keys(FIGURINES).map(id => [id, 'pending']));
   let hatModel = null, hatState = 'pending';  // PR_MayorHat.glb, chargé à part : son absence ne touche pas les personnages
   const hats = [];                           // supports de chapeau (arbre, maire) : contenu primitif ou GLB
   let bridgeModel = null, bridgeState = 'pending';   // PR_Bridge.glb, chargé à part, comme le chapeau
@@ -143,9 +153,32 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     return t;
   }
 
+  // Copie de la figurine chargée pour un personnage, sinon null (on garde alors le corps actuel).
+  function figurineOf(id) {
+    const model = figurines.get(id);
+    return model ? prepare(model.clone(true)) : null;
+  }
+  // Chaque figurine est indépendante : un GLB manquant ne touche ni les autres ni l'aventurier.
+  function loadFigurines(loader) {
+    return Promise.all(Object.entries(FIGURINES).map(async ([id, url]) => {
+      try {
+        const gltf = await loader.loadAsync(url);
+        if (destroyed || lost) return;
+        figurines.set(id, gltf.scene);
+        figurineState[id] = 'loaded';
+        const actor = places.get(id) || residents.find(r => r.id === id);
+        if (actor) swapBody(actor, figurineOf(id));
+      } catch (error) {
+        figurineState[id] = 'failed';
+        console.warn(`Figurine ${id} indisponible, variante de l'aventurier conservée :`, error?.message || error);
+      }
+    }));
+  }
+
   let models = 'pending', destroyed = false;
   async function loadModels() {
     const loader = new GLTFLoader();
+    const pendingFigurines = loadFigurines(loader);
     try {
       const [adventurer, crate] = await Promise.all([loader.loadAsync(MODELS.adventurer), loader.loadAsync(MODELS.crate)]);
       if (destroyed || lost) return;
@@ -162,9 +195,10 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       };
       variantOf = variant;
       swapBody(actors.player, prepare(adventurer.scene));
-      for (const [id, a] of places) if (a.kind === 'npc') swapBody(a, variant(tuniqueSwatches(id)));
+      // Une figurine déjà posée (GLB arrivé avant l'aventurier) est conservée telle quelle.
+      for (const [id, a] of places) if (a.kind === 'npc' && !figurines.has(id)) swapBody(a, variant(tuniqueSwatches(id)));
       swapBody(actors.npc, variant(MASTER_SWATCHES));
-      for (const r of residents) swapBody(r, variant({ 4: r.tunic[0], 5: r.tunic[1], 6: r.tunic[2] }));
+      for (const r of residents) if (!figurines.has(r.id)) swapBody(r, variant({ 4: r.tunic[0], 5: r.tunic[1], 6: r.tunic[2] }));
       // Caisses de décor devant la guilde, hors des cases jouables (aucune collision).
       for (const [x, y, z, r] of [[1.95, 0, -1.3, 0.35], [6.05, 0, -1.35, -0.2], [6.1, 0.56, -1.38, 0.25]]) {
         const c = prepare(crate.scene.clone(true));
@@ -184,6 +218,9 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       models = 'failed';
       console.warn('Modèles 3D indisponibles, primitives conservées :', error?.message || error);
     }
+    draw();
+    await pendingFigurines;
+    if (destroyed || lost) return;
     draw();
     try {
       const hat = await loader.loadAsync(MODELS.hat);
@@ -342,7 +379,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
     a.marker = marker;
     const at = toScene(p.x, p.y);
     a.group.position.set(at.x, 0, at.z);
-    if (p.kind === 'npc' && variantOf) swapBody(a, variantOf(tuniqueSwatches(p.id)));
+    if (p.kind === 'npc') { const body = figurineOf(p.id) || variantOf?.(tuniqueSwatches(p.id)); if (body) swapBody(a, body); }
     places.set(p.id, a);
     return a;
   }
@@ -554,6 +591,7 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       const p = toScene(r.x, r.y);
       a.group.position.set(p.x, 0, p.z);
       a.tunic = r.tunic;
+      a.id = r.id;
       setLabel(a, r.label, 2.05);   // même hauteur que le maître de guilde : lisible au contact du joueur
       return a;
     });
@@ -641,8 +679,8 @@ export function createRenderer3D(canvas, { onContextLost } = {}) {
       draw();
     },
     resize,
-    stats: () => ({ lastRenderMs, renders, models, hat: hatState, bridge: bridgeState, residents: residents.length, size, camera: view?.target ? { x: view.target.x, z: view.target.z } : null,
-      places: [...places].map(([id, a]) => ({ id, marker: a.marker.visible, repaired: Boolean(a.repaired), ...(a.hat ? { hat: a.hat.visible } : {}), ...(a.bridge ? { creak: a.bridge.loose } : {}) })), dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+    stats: () => ({ lastRenderMs, renders, models, figurines: { ...figurineState }, hat: hatState, bridge: bridgeState, residents: residents.length, size, camera: view?.target ? { x: view.target.x, z: view.target.z } : null,
+      places: [...places].map(([id, a]) => ({ id, marker: a.marker.visible, repaired: Boolean(a.repaired), ...(a.hat ? { hat: a.hat.visible } : {}), ...(a.bridge ? { creak: a.bridge.loose } : {}) })), dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries }),
     destroy() {
       destroyed = true;
       observer.disconnect();
