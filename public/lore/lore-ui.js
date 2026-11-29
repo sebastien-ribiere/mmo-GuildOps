@@ -32,7 +32,10 @@ function icon(name) {
   svg.append(use); return svg;
 }
 const initials = name => name.split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-// Teinte stable par ID : blason sans image (aucun portrait repris, voir docs/heritage-narratif.md).
+// Teinte stable par ID : blason sans image (aucun portrait repris, voir docs/heritage-narratif.md) ;
+// les membres dotés d'une figurine peinte (DA V2) affichent son portrait, rendu depuis le modèle.
+// Module chargé à part : s'il manque, le registre garde ses blasons à initiales.
+const portraits = import('./portraits.js').catch(() => null);
 const hue = id => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
 // Dialogue natif : Échap et clic hors du cadre ferment ; le focus revient au bouton d'ouverture.
@@ -57,7 +60,11 @@ function registry() {
     const spot = spotOf.get(h.id);
     const presence = h.id === GUILDMASTER_ID ? 'Maître de guilde · ' + spot : onBoard.has(h.id) ? 'Cible de quête · ' + spot : spot ? 'Au village · ' + spot : null;
     return el('li', { class: 'lore-hero', 'data-hero': h.id },
-      el('span', { class: 'crest lore-crest', 'aria-hidden': 'true', textContent: initials(h.name), style: `--crest-hue:${hue(h.id)}` }),
+      (() => {
+        const c = el('span', { class: 'crest lore-crest', 'aria-hidden': 'true', textContent: initials(h.name), style: `--crest-hue:${hue(h.id)}` });
+        portraits.then(m => m?.fillCrest(c, h.id, initials(h.name)));
+        return c;
+      })(),
       el('div', {},
         el('h3', { textContent: h.name }),
         el('p', { class: 'lore-role', textContent: h.mmoRole }),

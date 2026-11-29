@@ -1,0 +1,140 @@
+{
+ "asset_name": "CH_GerardDev",
+ "direction_artistique": "V2 livre illustré + figurines peintes (docs/22 du dépôt formateur)",
+ "status": "review",
+ "technical": {
+  "format": "glTF 2.0 binaire (GLB) autonome, sans extension, sans Draco ni meshopt",
+  "bytes": 625512,
+  "sha256": "9f01c436e654966a6d3e257352cd807e168f5f1fd620806562736f0d9470ffd9",
+  "triangles": 11912,
+  "triangles_before_decimate": 11912,
+  "decimate_target": null,
+  "triangles_by_part_source": {
+   "Boot1": 528,
+   "BootCuff1": 160,
+   "Leg1": 264,
+   "Boot-1": 528,
+   "BootCuff-1": 160,
+   "Leg-1": 264,
+   "Torso": 1080,
+   "Hem": 312,
+   "Collar": 216,
+   "Belt": 312,
+   "Buckle": 108,
+   "BuckleIn": 108,
+   "Pouch": 108,
+   "PouchFlap": 108,
+   "Wrench": 32,
+   "WrenchHead": 120,
+   "SleeveR": 264,
+   "ForearmR": 280,
+   "BracerR": 140,
+   "ShoulderR": 168,
+   "SleeveL": 264,
+   "ForearmL": 280,
+   "BracerL": 140,
+   "ShoulderL": 168,
+   "HandR": 252,
+   "ThumbR": 100,
+   "HandL": 252,
+   "ThumbL": 100,
+   "Handle": 120,
+   "Grip0": 96,
+   "Grip1": 96,
+   "Grip2": 96,
+   "Grip3": 96,
+   "HammerHead": 192,
+   "HammerBand-0.1": 180,
+   "HammerBand0.1": 180,
+   "Patch": 108,
+   "HammerWedge": 100,
+   "Neck": 24,
+   "Head": 520,
+   "Nose": 224,
+   "Chin": 144,
+   "Ear1": 168,
+   "Cheek1": 168,
+   "Eye1": 144,
+   "Pupil1": 64,
+   "Brow1": 42,
+   "Stache1": 64,
+   "Ear-1": 168,
+   "Cheek-1": 168,
+   "Eye-1": 144,
+   "Pupil-1": 64,
+   "Brow-1": 42,
+   "Stache-1": 64,
+   "Mouth": 48,
+   "Teeth": 36,
+   "HairBack": 196,
+   "Sideburn1": 100,
+   "Sideburn-1": 100,
+   "Helmet": 528,
+   "Brim": 336,
+   "Crest": 60,
+   "Rivet0": 36,
+   "Rivet1": 36,
+   "Rivet2": 36,
+   "Rivet3": 36,
+   "Rivet4": 36,
+   "Rivet5": 36
+  },
+  "vertices_blender": 6113,
+  "meshes": 1,
+  "materials": 1,
+  "draw_calls": 1,
+  "textures": [
+   {
+    "name": "T_CH_GerardDev_BaseColor",
+    "role": "baseColor (sRGB)",
+    "px": [
+     1024,
+     1024
+    ],
+    "embedded_format": "JPEG",
+    "png_source_bytes": 1107807
+   }
+  ],
+  "pbr": {
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "normal_map": false
+  },
+  "bounds_blender_zup": {
+   "min": [
+    -0.4107,
+    -0.2852,
+    0.0
+   ],
+   "max": [
+    0.54,
+    0.2152,
+    1.1407
+   ]
+  },
+  "height": 1.1407,
+  "height_hint": "trapu, ~1,05 u + casque (aventurier : 1,22 u)",
+  "origin": "au sol (z = 0), centre de l'empreinte entre les pieds",
+  "orientation": {
+   "blender": "Z haut, face avant -Y",
+   "gltf_threejs": "Y haut, face avant +Z (conversion par l'exporteur)",
+   "node_transform": "identité"
+  },
+  "rig": null,
+  "animations": 0
+ },
+ "provenance": {
+  "method": "géométrie et peinture 100 % procédurales (bpy), cuisson Cycles « Emit » de la peinture en texture couleur",
+  "external_assets": [],
+  "generators": [],
+  "network": false,
+  "build_script": "build/build.py + ../_figurines/figurine.py",
+  "blender": "4.5.17 LTS"
+ },
+ "build_seconds": 1.5,
+ "review": {
+  "planche": "review/CH_GerardDev_planche.webp",
+  "portrait_jeu": "../../../public/portraits/",
+  "captures_jeu": "../../preuves-figurines/"
+ }
+}
